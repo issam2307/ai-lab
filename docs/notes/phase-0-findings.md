@@ -96,3 +96,10 @@ Not fully verified: the agent and skill field tables came from truncated page fe
 - Q2: integrity script in Python 3, stdlib only.
 - Q3: narrow brownfield scope accepted.
 - Q4: layout accepted — repo is marketplace `ai-lab`, plugin in `plugins/ai-lab/`.
+
+## 6. Verified by experiment (2026-10-16, Claude Code 2.1.301)
+
+- `${CLAUDE_PLUGIN_ROOT}` is substituted in a plugin skill's body, inside `` !`…` `` injection commands, **and in `allowed-tools`**.
+- An `allowed-tools` Bash rule matches only if the command is written exactly the same way: `Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/x.py *)` matches the unquoted `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/x.py args`, but not the quoted `python3 "${CLAUDE_PLUGIN_ROOT}/…"`. AI LAB therefore calls the checker unquoted, which assumes no spaces in the plugin cache path.
+- An `` !`…` `` injection that isn't permitted makes the skill fail to load.
+- In headless `claude -p`, a slash command such as `/plugin:skill` is handled locally and the model doesn't run. Dry runs invoke skills in natural language, with `--allowedTools "Skill" … --` (the `--` is required, or the flag swallows the prompt).

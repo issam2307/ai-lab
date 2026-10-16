@@ -3,8 +3,8 @@
 | Transition | Who | When |
 |---|---|---|
 | (new) → `draft` | any skill or producing agent | on creation |
-| `draft` → `in-review` | the phase skill | at gate time, after `lab_check.py check` passes for the artifact (no placeholders, no `[NEEDS CLARIFICATION]`) |
-| `in-review` → `approved` | the phase skill, **only** on the owner's explicit approval answer at the gate | same step appends the gate-log row with `id@version` and the owner's words; version becomes `1.0` (first approval) |
+| `draft` → `in-review` | the phase skill, with `lab_check.py open-gate` | it refuses artifacts with placeholders or `[NEEDS CLARIFICATION]` |
+| `in-review` → `approved` | the phase skill, with `lab_check.py gate`, **only** on the owner's explicit approval answer | the same command appends the gate-log row with `id@version` and the owner's words; version becomes `1.0` (first approval) |
 | `in-review` → `draft` | the phase skill | owner rejects or asks for changes |
 | `approved` → `in-review` | `change-request` only | MAJOR version bump; the reason is the CR ID |
 | any → `superseded` | `change-request` only | replacement exists; file is kept, never deleted |

@@ -7,6 +7,10 @@ Subcommands:
   items    List work items with readiness-to-start information.
   impact   List everything that depends on, traces to, or mentions the given IDs.
   next-id  Print the next free ID for a prefix (WI, ADR, CR, R, NFR, ...).
+  summary  State, last gates, integrity errors and work items in one report (always exits 0).
+  set        Set front-matter keys in one file (never status=approved).
+  open-gate  Move a phase's artifacts to in-review and the state to awaiting-gate (refuses markers/placeholders).
+  gate       Record the owner's gate decision atomically: statuses, versions, gate-log row, phase, next action.
 
 Exit codes: 0 ok, 1 errors found (check) or bad input, 2 internal error.
 """
@@ -39,7 +43,8 @@ LIFECYCLE_TYPES = (
     "threat-model", "adr", "quality", "backlog", "work-item", "conventions", "change-request",
     "release", "retro",
 )
-GATE_APPROVALS = ("approved", "approved-with-changes")
+GATE_APPROVALS = ("approved", "approved-with-changes", "go-with-conditions")
+GATE_DECISIONS = GATE_APPROVALS + ("rejected", "skipped", "no-go", "tier-change")
 
 PREFIX_WIDTH = {"G": 2, "M": 2, "C": 2, "R": 3, "NFR": 3, "A": 3, "Q": 3, "KC": 2, "RISK": 3,
                 "T": 3, "EP": 2, "MS": 2, "WI": 3, "ADR": 4, "CR": 3}
@@ -680,7 +685,7 @@ class Lab:
                 elif d.status not in ("approved", "superseded"):
                     self.add("error", d, "phase", f"{p['id']} is complete but artifact status is '{d.status}'")
         # coverage: every requirement covered by ≥1 work item once planning is reached
-        if cur_i >= ids.index("4-planning"):
+        if cur_i >= ids.index("4-planning") and self.work_items():
             covered = set()
             for d in self.work_items():
                 if d.status != "superseded":
@@ -837,6 +842,194 @@ def cmd_next_id(args):
     return 0
 
 
+
+FM_LINE_RE = re.compile(r"^([A-Za-z_][\w-]*):(.*)$")
+
+
+def set_front_matter(path: Path, updates: dict) -> None:
+    """Rewrite front-matter keys in place, preserving order and the body. Adds missing keys at the end."""
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---\n"):
+        raise ValueError(f"{path}: no front-matter")
+    end = text.find("\n---", 3)
+    lines = text[4:end].split("\n")
+    done = set()
+    for i, line in enumerate(lines):
+        m = FM_LINE_RE.match(line)
+        if m and m.group(1) in updates:
+            lines[i] = f"{m.group(1)}: {updates[m.group(1)]}"
+            done.add(m.group(1))
+    for k, v in updates.items():
+        if k not in done:
+            lines.append(f"{k}: {v}")
+    path.write_text("---\n" + "\n".join(lines) + text[end:], encoding="utf-8")
+
+
+def find_by_id(root: Path, fid: str) -> Path | None:
+    for p in root.rglob("*.md"):
+        fm, _, _ = split_front_matter(p.read_text(encoding="utf-8"))
+        if fm and fm.get("id") == fid:
+            return p
+    return None
+
+
+def today() -> str:
+    return _dt.date.today().isoformat()
+
+
+def cmd_set(args):
+    path = Path(args.file)
+    if not path.exists():
+        print(f"not found: {path}", file=sys.stderr)
+        return 1
+    updates = {}
+    for kv in args.pairs:
+        k, sep, v = kv.partition("=")
+        if not sep:
+            print(f"expected key=value, got {kv!r}", file=sys.stderr)
+            return 1
+        if k == "status" and v == "approved":
+            print("refused: status=approved is set only by `gate` with the owner's words", file=sys.stderr)
+            return 1
+        if k == "status" and v not in STATUSES:
+            print(f"status must be one of {STATUSES}", file=sys.stderr)
+            return 1
+        if k == "status" and v == "in-review":
+            print("refused: use `open-gate` to move artifacts to in-review (it checks markers)", file=sys.stderr)
+            return 1
+        updates[k] = v
+    fm, _, _ = split_front_matter(path.read_text(encoding="utf-8"))
+    if fm is not None and "last_updated" in fm and "last_updated" not in updates:
+        updates["last_updated"] = today()
+    set_front_matter(path, updates)
+    print(f"updated {path}: {', '.join(f'{k}={v}' for k, v in updates.items())}")
+    return 0
+
+
+def cmd_open_gate(args):
+    root = Path(args.root)
+    state = root / "state.md"
+    problems, paths = [], []
+    for fid in [a for a in args.artifacts.split(",") if a]:
+        p = find_by_id(root, fid)
+        if not p:
+            problems.append(f"{fid}: no artifact with this id")
+            continue
+        text = p.read_text(encoding="utf-8")
+        fm, body, _ = split_front_matter(text)
+        if fm.get("status") not in ("draft", "in-review"):
+            problems.append(f"{fid}: status is {fm.get('status')}, expected draft")
+        if "{{" in body:
+            problems.append(f"{fid}: placeholders left")
+        if CLARIFY_RE.search(body):
+            problems.append(f"{fid}: [NEEDS CLARIFICATION] markers left")
+        paths.append(p)
+    if problems:
+        print("refused — fix first:\n" + "\n".join(f"- {x}" for x in problems), file=sys.stderr)
+        return 1
+    for p in paths:
+        set_front_matter(p, {"status": "in-review", "last_updated": today()})
+    set_front_matter(state, {"phase_status": "awaiting-gate", "open_gates": f"[{args.gate}]",
+                             "last_updated": today()})
+    lab = Lab(root)
+    lab.run()
+    errors = [f for f in lab.findings if f.severity == "error"]
+    for f in errors:
+        print(f"ERROR {f.where} [{f.code}] {f.message}")
+    print(f"opened {args.gate}: {', '.join(a for a in args.artifacts.split(',') if a)} → in-review; "
+          f"lab_check {len(errors)} error(s)")
+    return 1 if errors else 0
+
+
+def cmd_gate(args):
+    root = Path(args.root)
+    state = root / "state.md"
+    if args.decision not in GATE_DECISIONS:
+        print(f"decision must be one of {GATE_DECISIONS}", file=sys.stderr)
+        return 1
+    words = (args.words or "").strip()
+    if not words:
+        print("refused: --words must quote the owner's answer", file=sys.stderr)
+        return 1
+    fids = [a for a in (args.artifacts or "").split(",") if a]
+    tokens, problems, plan = [], [], []
+    for fid in fids:
+        p = find_by_id(root, fid)
+        if not p:
+            problems.append(f"{fid}: no artifact with this id")
+            continue
+        fm, _, _ = split_front_matter(p.read_text(encoding="utf-8"))
+        ver = str(fm.get("version", "0.1"))
+        if args.decision in GATE_APPROVALS:
+            if fm.get("status") != "in-review":
+                problems.append(f"{fid}: status is {fm.get('status')}, must be in-review (run open-gate)")
+            major = int(ver.split(".")[0]) if VERSION_RE.match(ver) else 0
+            ver = "1.0" if major < 1 else ver
+            plan.append((p, {"status": "approved", "version": ver, "last_updated": today()}))
+        elif args.decision == "rejected":
+            plan.append((p, {"status": "draft", "last_updated": today()}))
+        tokens.append(f"{fid}@{ver}")
+    if problems:
+        print("refused:\n" + "\n".join(f"- {x}" for x in problems), file=sys.stderr)
+        return 1
+    for p, upd in plan:
+        set_front_matter(p, upd)
+    row = f"| {args.gate} | {today()} | {args.decision} | {', '.join(tokens) or '—'} | \"{words.strip(chr(34))}\" |"
+    text = state.read_text(encoding="utf-8").rstrip("\n") + "\n" + row + "\n"
+    state.write_text(text, encoding="utf-8")
+    upd = {"open_gates": "[]", "last_updated": today()}
+    if args.decision in GATE_APPROVALS or args.decision == "skipped":
+        if args.next_phase:
+            upd["phase"] = args.next_phase
+        upd["phase_status"] = "in-progress"
+    elif args.decision == "rejected":
+        upd["phase_status"] = "in-progress"
+    elif args.decision == "no-go":
+        upd["phase_status"] = "done"
+    if args.next_action:
+        upd["next_action"] = '"' + args.next_action.replace('"', "'") + '"'
+    set_front_matter(state, upd)
+    lab = Lab(root)
+    lab.run()
+    errors = [f for f in lab.findings if f.severity == "error"]
+    for f in errors:
+        print(f"ERROR {f.where} [{f.code}] {f.message}")
+    print(f"recorded {row}\nlab_check {len(errors)} error(s)")
+    return 1 if errors else 0
+
+
+def cmd_summary(args):
+    root = Path(args.root)
+    state = root / "state.md"
+    if not state.exists():
+        print("NO_LAB: docs/lab/state.md not found")
+        return 0
+    fm, body, _ = split_front_matter(state.read_text(encoding="utf-8"))
+    print("## State")
+    for k, v in (fm or {}).items():
+        print(f"{k}: {', '.join(v) if isinstance(v, list) else v}")
+    rows = [line for line in body.splitlines() if line.startswith("| GATE")]
+    print("\n## Last gate-log rows")
+    print("\n".join(rows[-3:]) if rows else "(none)")
+    lab = Lab(root)
+    lab.run()
+    errors = [f for f in lab.findings if f.severity == "error"]
+    warnings = [f for f in lab.findings if f.severity == "warning"]
+    print(f"\n## Integrity: {len(errors)} error(s), {len(warnings)} warning(s)")
+    for f in errors[:20]:
+        print(f"ERROR {f.where} [{f.code}] {f.message}")
+    if len(errors) > 20:
+        print(f"... {len(errors) - 20} more")
+    for f in warnings[:10]:
+        print(f"WARNING {f.where} [{f.code}] {f.message}")
+    if len(warnings) > 10:
+        print(f"... {len(warnings) - 10} more warnings")
+    if lab.work_items():
+        print("\n## Work items")
+        cmd_items(argparse.Namespace(root=args.root, json=False))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="lab_check.py", description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -860,10 +1053,28 @@ def main(argv=None):
     n = sub.add_parser("next-id", help="next free ID for a prefix")
     n.add_argument("prefix")
     n.add_argument("--root", default="docs/lab")
+    sm = sub.add_parser("summary", help="state + integrity + items, always exit 0")
+    sm.add_argument("--root", default="docs/lab")
+    st = sub.add_parser("set", help="set front-matter keys in a file")
+    st.add_argument("file")
+    st.add_argument("pairs", nargs="+", metavar="key=value")
+    og = sub.add_parser("open-gate", help="artifacts → in-review, state → awaiting-gate")
+    og.add_argument("gate")
+    og.add_argument("--artifacts", required=True, help="comma-separated artifact ids")
+    og.add_argument("--root", default="docs/lab")
+    g = sub.add_parser("gate", help="record the owner's gate decision")
+    g.add_argument("gate")
+    g.add_argument("--decision", required=True)
+    g.add_argument("--artifacts", default="")
+    g.add_argument("--words", required=True, help="the owner's answer, verbatim")
+    g.add_argument("--next-phase")
+    g.add_argument("--next-action")
+    g.add_argument("--root", default="docs/lab")
     args = ap.parse_args(argv)
     try:
         return {"check": cmd_check, "render": cmd_render, "items": cmd_items,
-                "impact": cmd_impact, "next-id": cmd_next_id}[args.cmd](args)
+                "impact": cmd_impact, "next-id": cmd_next_id, "summary": cmd_summary,
+                "set": cmd_set, "open-gate": cmd_open_gate, "gate": cmd_gate}[args.cmd](args)
     except Exception as exc:  # noqa: BLE001
         print(f"lab_check internal error: {exc!r}", file=sys.stderr)
         return 2

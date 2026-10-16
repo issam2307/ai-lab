@@ -29,9 +29,9 @@ Owner writes each confirmation by hand.
 Alternatives: platform auto-reply. Verdict: go.
 
 ## Kill criteria
-| ID | Kill criterion (measurable) | Check by |
-|---|---|---|
-| KC-01 | API forbids automated messages | WI-001 |
+| ID | Kill criterion (measurable) | Tests assumption | Check by |
+|---|---|---|---|
+| KC-01 | API forbids automated messages | A-001 | WI-001 |
 
 ## Go / no-go
 Go, 2026-10-16.

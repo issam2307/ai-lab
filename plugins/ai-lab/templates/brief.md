@@ -7,7 +7,7 @@ depends_on: [discovery]
 last_updated: {{YYYY-MM-DD}}
 ---
 <!-- tier: lite -->
-<!-- budget: 70 -->
+<!-- budget: 110 -->
 <!-- /tier -->
 <!-- tier: standard full -->
 <!-- budget: 150 -->

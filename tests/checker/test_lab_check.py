@@ -204,6 +204,60 @@ class LabCheckMutations(unittest.TestCase):
         self.assertIn("R-001", data["impacted"])
         self.assertIn("WI-001", data["impacted"])  # via R-001
 
+    # -- gate commands
+    def test_set_refuses_approved_and_in_review(self):
+        rc, _, err = run(self.tmp, "set", "docs/lab/04-plan/quality.md", "status=approved")
+        self.assertEqual(rc, 1)
+        self.assertIn("refused", err)
+        rc, _, err = run(self.tmp, "set", "docs/lab/04-plan/quality.md", "status=in-review")
+        self.assertEqual(rc, 1)
+
+    def test_set_updates_key_and_date(self):
+        self.edit("docs/lab/04-plan/quality.md", "last_updated: 2026-10-16", "last_updated: 2026-01-01")
+        rc, out, _ = run(self.tmp, "set", "docs/lab/04-plan/quality.md", "version=0.2")
+        self.assertEqual(rc, 0, out)
+        text = (self.tmp / "docs/lab/04-plan/quality.md").read_text()
+        self.assertIn("version: 0.2", text)
+        self.assertNotIn("2026-01-01", text)
+
+    def test_open_gate_refuses_markers(self):
+        self.edit("docs/lab/04-plan/quality.md", "Sizing rules apply.", "Sizing rules apply. [NEEDS CLARIFICATION: which?]")
+        rc, _, err = run(self.tmp, "open-gate", "GATE-4", "--artifacts", "quality")
+        self.assertEqual(rc, 1)
+        self.assertIn("NEEDS CLARIFICATION", err)
+
+    def test_open_gate_then_gate_approves_atomically(self):
+        rc, out, err = run(self.tmp, "open-gate", "GATE-4", "--artifacts", "quality")
+        self.assertEqual(rc, 0, out + err)
+        rc, out, err = run(self.tmp, "gate", "GATE-4", "--decision", "approved", "--artifacts", "quality",
+                           "--words", "ok ship it", "--next-phase", "5-enablement", "--next-action", "/ai-lab:generate-team")
+        self.assertEqual(rc, 0, out + err)
+        q = (self.tmp / "docs/lab/04-plan/quality.md").read_text()
+        self.assertIn("status: approved", q)
+        self.assertIn("version: 1.0", q)
+        st = (self.tmp / "docs/lab/state.md").read_text()
+        self.assertIn('| GATE-4 |', st)
+        self.assertIn("quality@1.0", st)
+        self.assertIn('"ok ship it"', st)
+        self.assertIn("phase: 5-enablement", st)
+        self.assertIn("phase_status: in-progress", st)
+
+    def test_gate_refuses_without_words_or_review(self):
+        rc, _, err = run(self.tmp, "gate", "GATE-4", "--decision", "approved", "--artifacts", "quality", "--words", " ")
+        self.assertEqual(rc, 1)
+        rc, _, err = run(self.tmp, "gate", "GATE-4", "--decision", "approved", "--artifacts", "quality", "--words", "yes")
+        self.assertEqual(rc, 1)  # still draft: open-gate not run
+        self.assertIn("in-review", err)
+
+    def test_go_with_conditions_counts_as_approval(self):
+        self.edit("docs/lab/state.md", "| GATE-1 | 2026-10-16 | approved |", "| GATE-1 | 2026-10-16 | go-with-conditions |")
+        rc, out, _ = run(self.tmp, "check")
+        self.assertEqual(rc, 0, out)
+
+    def test_no_coverage_noise_before_items(self):
+        (self.tmp / WI).unlink()
+        self.assertNotIn("coverage", self.codes("warning") | self.codes())
+
     def test_next_id(self):
         rc, out, _ = run(self.tmp, "next-id", "WI")
         self.assertEqual(out.strip(), "WI-002")

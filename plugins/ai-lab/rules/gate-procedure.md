@@ -1,14 +1,24 @@
 # Gate procedure
 
-Every phase skill ends with this procedure. `<root>` = the plugin root path given in the skill body.
+Every phase skill ends with this procedure. `LAB` = the checker command defined at the top of the skill (unquoted).
 
-1. **Mechanical check.** Run `python3 "<root>/scripts/lab_check.py" check`. Fix every error the skill owns; anything owned by another phase → report and stop. Warnings are listed in the gate summary.
-2. **Reviews.** Invoke the reviewer agents that `rules/tiers.json` → `reviewers` lists for this phase and tier, by full name (`ai-lab:<agent>`). Save each report as a record in `docs/lab/reviews/` (template `review.md`). Present findings to the owner in priority order; apply the fixes the owner accepts; turn the rest into `Q-nnn`, `RISK-nnn` (accepted) or `[NEEDS CLARIFICATION]`.
-3. **In review.** Set every artifact of this phase to `status: in-review`. Re-run `check`; it must pass with zero errors.
+1. **Mechanical check.** Run `LAB check`. Fix every error the skill owns; anything owned by another phase → report and stop. Warnings are listed in the gate summary.
+2. **Reviews.** Invoke the reviewer agents that `rules/tiers.json` → `reviewers` lists for this phase and tier, by full name (`ai-lab:<agent>`). Save each report as a record in `docs/lab/reviews/` (template `review.md`) — except the `idea-challenger` report in `discover`, which *is* `challenge.md` (or the Challenge section of `discovery.md` at Lite). Present findings to the owner in priority order; apply the fixes the owner accepts; turn the rest into `Q-nnn`, `RISK-nnn` (accepted) or `[NEEDS CLARIFICATION]`.
+   **At most two passes per reviewer per gate.** A second pass is run only if the first returned FAIL (or blockers were fixed). After the second pass, present all remaining findings as **one** decision: fix now (and open the gate without a third pass) · accept them as risks · defer them as `Q-nnn`.
+3. **In review.** `LAB open-gate GATE-n --artifacts <id,id>` — it refuses artifacts that still contain placeholders or `[NEEDS CLARIFICATION]`, sets them to `in-review`, and sets the state to `awaiting-gate`. It must report zero errors.
 4. **Gate summary.** Write `docs/lab/reviews/gate-<phase>-<n>.md` (template `gate-summary.md`): one page — decisions, open questions, accepted risks, artifacts with versions. Show it to the owner.
-5. **Ask.** One `AskUserQuestion`: "Approve GATE-n for <id@version, …>?" — options: Approve (Recommended only if zero errors and no blocking question), Approve with changes, Reject.
-6. **Record.**
-   - Approve → set listed artifacts `status: approved`, `version` to `1.0` if first approval; append the gate-log row (owner's words verbatim); set `phase` to the next phase, `phase_status: in-progress`, `next_action`.
-   - Approve with changes → apply the stated changes, re-run steps 1, 3, 4, then record as `approved-with-changes`.
-   - Reject → set artifacts back to `draft`, append a `rejected` row with the reason, set `next_action`.
-7. **Skip.** A phase listed as `skippable` for the tier may be skipped only by asking the owner explicitly; record a `skipped` row.
+5. **Ask.** One `AskUserQuestion`: "Approve GATE-n for <id, …>?" — options: Approve (Recommended only if zero errors and no blocking question), Approve with changes, Reject. GATE-1 offers Go · Go with conditions · No-go · Reject instead.
+6. **Record — only with the gate command,** never by editing statuses or the gate log by hand:
+   ```
+   LAB gate GATE-n --decision <decision> --artifacts <id,id> --words "<owner's answer, verbatim>" --next-phase <phase> --next-action "<command — reason>"
+   ```
+   It sets statuses and versions (`1.0` at first approval), appends the gate-log row, and updates `phase`, `phase_status`, `open_gates`, `next_action` in one step, then runs `check`.
+   | Owner's answer | `--decision` | `--next-phase` |
+   |---|---|---|
+   | Approve | `approved` | next phase |
+   | Approve with changes | apply the changes, rerun steps 1, 3, 4, then `approved-with-changes` | next phase |
+   | Go with conditions (GATE-1) | record the conditions in the artifact first, then `go-with-conditions` | next phase |
+   | Reject | `rejected` (artifacts back to `draft`) | — |
+   | No-go (GATE-1) | `no-go` (state `done`; restart only through `change-request`) | — |
+7. **Skip.** A phase listed as `skippable` for the tier may be skipped only by asking the owner explicitly: `LAB gate GATE-n --decision skipped --words "…" --next-phase <phase after it>`.
+8. **Superseding an earlier decision.** When work in this phase changes a decision recorded in an already-approved artifact (a kill criterion, a condition, a scope line), do not edit that artifact. Write a line `Supersedes: <ID or file#anchor> — <new rule>` in this phase's artifact, list it under "Decisions made" in the gate summary, and make sure the owner's gate answer confirms it. Changes outside the current phase's flow go through `change-request`.

@@ -35,10 +35,11 @@ last_updated: {{YYYY-MM-DD}}
 {{assumptions attacked, fatal flaws, alternatives, verdict}}
 
 ## Kill criteria
-| ID | Kill criterion (measurable) | Check by |
-|---|---|---|
+| ID | Kill criterion (measurable) | Tests assumption | Check by |
+|---|---|---|---|
 <!-- /tier -->
 
 ## Go / no-go
-<!-- Filled at the gate: decision, conditions, date. -->
+<!-- optional -->
+<!-- Filled after the owner answers GATE-1: decision, conditions, date. -->
 {{decision}}
