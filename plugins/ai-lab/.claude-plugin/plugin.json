@@ -1,0 +1,24 @@
+{
+  "name": "ai-lab",
+  "displayName": "AI LAB",
+  "version": "0.1.0-dev",
+  "description": "Takes any project (SaaS, gen-AI pipeline, digital product, automation, brownfield) from raw description to delivery through owner-approved gates, and generates the project's own execution team.",
+  "author": {
+    "name": "Issam Zouaoui"
+  },
+  "repository": "https://github.com/issam2307/ai-lab",
+  "keywords": [
+    "product",
+    "lifecycle",
+    "spec-driven",
+    "planning",
+    "quality-gates"
+  ],
+  "userConfig": {
+    "lab_repo_path": {
+      "type": "directory",
+      "title": "AI LAB repository path (optional)",
+      "description": "Local clone of the ai-lab repo. When set, /ai-lab:retrospective appends lab-scoped lessons to docs/lessons/inbox.md there. Leave empty to promote lessons manually."
+    }
+  }
+}

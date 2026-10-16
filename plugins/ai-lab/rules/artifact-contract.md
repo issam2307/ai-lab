@@ -1,0 +1,125 @@
+# Artifact contract
+
+Single reference for the format of everything AI LAB writes in a target project. `scripts/lab_check.py` enforces it; skills and agents cite it instead of restating it.
+
+## 1. Layout (target project)
+
+```
+docs/lab/
+├── state.md                     type: state     — phase, tier, profiles, next action, gate log
+├── risks.md                     type: risks     — RISK-nnn register (Standard/Full; Lite keeps risks in brief)
+├── deferred.md                  type: log       — out-of-scope findings awaiting triage
+├── lessons.md                   type: log       — retrospective lessons
+├── 00-intake/intake.md          type: intake
+├── 00-intake/onboarding.md      type: onboarding (brownfield)
+├── 01-discovery/discovery.md    type: discovery
+├── 01-discovery/challenge.md    type: challenge (Standard/Full)
+├── 02-definition/brief.md       type: brief
+├── 02-definition/nfr.md         type: nfr (Standard/Full)
+├── 03-design/design.md          type: design
+├── 03-design/ux.md              type: ux (profiles with ux: true)
+├── 03-design/threat-model.md    type: threat-model (Full)
+├── decisions/ADR-nnnn-<slug>.md type: adr
+├── 04-plan/quality.md           type: quality   — DoR + DoD
+├── 04-plan/backlog.md           type: backlog (Standard/Full)
+├── 04-plan/items/WI-nnn-<slug>.md type: work-item
+├── 05-enablement/conventions.md type: conventions
+├── changes/CR-nnn-<slug>.md     type: change-request
+├── reviews/<subject>-<kind>-<n>.md  type: review   (record)
+├── evidence/<WI>-<n>.md         type: evidence (record)
+└── 07-delivery/release-<version>.md type: release · retro-<n>.md type: retro
+```
+
+Required files per phase and tier: `rules/tiers.json`.
+
+## 2. Front-matter
+
+Every file starts with a YAML front-matter block. Only this YAML subset is allowed: `key: value`, inline lists `[a, b]`, quoted strings. No nesting, no multi-line values.
+
+**Lifecycle artifacts** (every type except `state`, `log`, `review`, `evidence`):
+
+| Key | Rule |
+|---|---|
+| `id` | Stable, unique. File-level IDs: lowercase type name for singletons (`brief`, `nfr`, `design`…); numeric ID for repeated types (`WI-004`, `ADR-0002`, `CR-001`). Never reused, never renamed. |
+| `type` | One of the types in §1. |
+| `status` | `draft` → `in-review` → `approved` → `superseded`. See `rules/status-rules.md`. |
+| `version` | `MAJOR.MINOR`. Starts `0.1`. Becomes `1.0` at first approval; any change to an approved artifact bumps MAJOR. |
+| `depends_on` | List of file-level IDs (or `path#anchor`) this artifact was derived from. |
+| `last_updated` | `YYYY-MM-DD`. |
+
+**Work items** add: `profile` (one profile name), `epic` (`EP-nn` or `none`), `traces` (≥1 `R-nnn`/`NFR-nnn`), `kind` (`new` | `modify` | `fix`), `execution` (`todo` | `in-progress` | `delivered` | `accepted` | `rejected`), `risk_flags` (subset of `irreversible`, `intent-gap`, `wide-footprint`, `personal-data`, `money`, `external-party`), `files` (list of paths), `size` (`S` | `M`).
+
+**Records** (`review`, `evidence`): `id`, `type`, `subject` (the ID reviewed), `kind` (`readiness` | `acceptance` | `gate` | `audit` | `challenge`), `verdict`, `date`. Records are append-only and have no `status`.
+
+## 3. Inline IDs
+
+| Prefix | Defined in | Must reference (same row/section) |
+|---|---|---|
+| `G-nn` goal | brief | — |
+| `M-nn` metric | brief | `G` |
+| `R-nnn` requirement | brief | `G` |
+| `C-nn` constraint | brief | — |
+| `NFR-nnn` | nfr (or brief at Lite) | `G` or `C` |
+| `A-nnn` assumption, `Q-nnn` question | discovery (any artifact may add) | — |
+| `KC-nn` kill criterion | challenge / discovery | — |
+| `RISK-nnn` | risks (brief at Lite) | — |
+| `T-nnn` threat | threat-model | `NFR`, `ADR` or `RISK` |
+| `EP-nn` epic, `MS-nn` milestone | backlog | `EP` → `R` or `NFR` |
+
+An inline ID is **defined** where it is the first cell of a table row (`| R-004 | … |`) or starts a heading (`### R-004 …`). It is **referenced** anywhere else. The row (or the section up to the next heading of same or higher level) is the definition's scope for the "must reference" rule.
+
+Acceptance criteria (`AC-n`) are local to a work item and not indexed globally.
+
+## 4. Links
+
+- Cross-artifact references use IDs (`R-004`, `ADR-0002`) or relative Markdown links with anchors: `[data model](../03-design/design.md#data-model)`.
+- Anchors follow GitHub slug rules: lowercase, punctuation removed except `-`, spaces → `-`.
+- Every link to a `.md` file inside `docs/lab/` must resolve, anchor included.
+
+## 5. Templates
+
+Templates live in `${CLAUDE_PLUGIN_ROOT}/templates/` and are instantiated **only** with:
+
+```
+python3 "<plugin root>/scripts/lab_check.py" render <template> --tier <tier> --profiles <p1,p2>
+```
+
+Markers inside templates:
+
+| Marker | Meaning |
+|---|---|
+| `<!-- tier: standard full -->` … `<!-- /tier -->` | Kept only for the listed tiers. |
+| `<!-- profile: saas automation -->` … `<!-- /profile -->` | Kept only if one of the listed profiles is active. |
+| `<!-- budget: 80 -->` | Line budget of the instantiated artifact (warning above it). Removed at render. |
+| `<!-- optional -->` on the line after a `##` heading | Section may stay empty. Every other `##` section is required non-empty. |
+| `{{…}}` | Placeholder. Must be gone before `in-review`. |
+| `<!-- … -->` (other) | Writing guidance. May stay; ignored by checks. |
+
+## 6. Clarification markers
+
+Write `[NEEDS CLARIFICATION: <question>]` wherever information is missing. Never guess. An artifact containing a marker cannot move to `in-review`.
+
+## 7. State file
+
+```yaml
+---
+type: state
+schema_version: 1
+lab_version: 0.1.0
+project: <slug>
+mode: greenfield | brownfield
+tier: lite | standard | full
+profiles: [<profile>, …]
+phase: 0-intake | 1-discovery | 2-definition | 3-design | 4-planning | 5-enablement | 6-execution | 7-delivery
+phase_status: in-progress | awaiting-gate | done
+open_gates: [GATE-n, …]
+next_action: "<one command + one reason>"
+last_updated: YYYY-MM-DD
+---
+```
+
+Body: `## Gate log` table, append-only:
+
+`| Gate | Date | Decision | Artifacts (id@version) | Owner's words |`
+
+Decision is one of `approved`, `approved-with-changes`, `rejected`, `skipped`, `tier-change`. Every `approved` artifact's `id@version` must appear in an `approved` or `approved-with-changes` row.

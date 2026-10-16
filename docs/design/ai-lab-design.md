@@ -179,10 +179,12 @@ size: S                        # S | M (L is not allowed — split)
 | `G-nn` | goal | brief | — |
 | `M-nn` | success metric | brief | G |
 | `R-nnn` | functional requirement | brief | G |
+| `C-nn` | constraint | brief | — |
 | `NFR-nnn` | non-functional requirement | nfr | G or a constraint |
 | `KC-nn` | kill criterion | challenge | — |
 | `A-nnn`, `Q-nnn` | assumption, open question | discovery | — |
-| `RISK-nnn` | risk | risks | R / NFR / A (optional) |
+| `RISK-nnn` | risk | risks (brief at Lite) | — |
+| `T-nnn` | threat | threat-model | NFR / ADR / RISK |
 | `ADR-nnnn` | decision | decisions/ | R / NFR |
 | `EP-nn` | epic | backlog | R |
 | `WI-nnn` | work item | items/ | R or NFR |
@@ -267,15 +269,16 @@ Phase 6 loops per item; phases 4–7 can loop per milestone.
 ```yaml
 name: genai-pipeline
 unit_of_work: pipeline step or experiment
-item_template: templates/work-items/genai-pipeline.md
-size_limit: "one pipeline step or one experiment with one hypothesis; ≤1 workflow file changed"
-design_sections: [pipeline-graph, models-and-assets, compute-budget, evaluation]
+max_files: 4
+size_guide: "one pipeline step or one experiment testing one hypothesis"
 ux: false
+executor_roles: [pipeline-engineer, evaluator]
+verification_types: [reproducible-run, eval-metric, visual-review, unit-test]
 ```
 
 Body sections (fixed headings): `Discovery prompts`, `NFR & compliance checklist`, `Design sections`, `Verification types`, `DoD additions`, `Executor roles`, `Known pitfalls`.
 
-Initial profiles: `saas`, `genai-pipeline`, `digital-product`, `automation`. **Combining:** `profiles: [saas, automation]` — checklists and DoD additions are unioned; each work item picks one `profile`, which selects its template. **Adding a profile** = add a profile file + a work-item template; `lab_check.py` discovers profiles from the directory; no agent or skill changes.
+Initial profiles: `saas`, `genai-pipeline`, `digital-product`, `automation`. **Combining:** `profiles: [saas, automation]` — checklists and DoD additions are unioned; each work item picks one `profile`, which selects its template. **Adding a profile** = add a profile file and its `<!-- profile: name -->` blocks in the shared templates (`work-item.md`, `design.md`); `lab_check.py` discovers profiles from the directory; no agent or skill changes. *(Phase 2 refinement: one template per artifact type with profile blocks, instead of one work-item template per profile — avoids duplicating the common sections four times.)*
 
 ## 7. Work items
 
@@ -338,9 +341,9 @@ plugins/ai-lab/
 ├── .claude-plugin/plugin.json           # name ai-lab, version 0.1.0, userConfig.lab_repo_path
 ├── agents/   (7)
 ├── skills/   (13, each SKILL.md < 500 lines)
-├── templates/   artifacts + work-items/<profile>.md + generated/{agent,deliver-skill}.md
+├── templates/   one per artifact type (tier/profile blocks) + generated/{agent,deliver-skill}.md (Phase 5)
 ├── profiles/    saas.md genai-pipeline.md digital-product.md automation.md
-├── rules/       sizing.md question-protocol.md status-rules.md failure-behavior.md
+├── rules/       artifact-contract.md tiers.json gate-procedure.md sizing.md question-protocol.md status-rules.md failure-behavior.md
 └── scripts/lab_check.py
 docs/design/  docs/notes/  docs/lessons/inbox.md
 tests/fixtures/<project>/docs/lab/…
@@ -357,8 +360,9 @@ README.md  CHANGELOG.md
 | Artifact drift from code during execution | Acceptance requires evidence per AC; `change-request` is the only path to edit approved artifacts; JIT readiness re-checks linked anchors. |
 | Schema changes break existing projects | `schema_version` in state; migrations documented in CHANGELOG. |
 
-## 14. Open questions for the owner
+## 14. Owner decisions (2026-10-16)
 
-1. **Model per agent.** Proposal: `inherit` everywhere. Alternative: pin reviewers (`idea-challenger`, `gap-auditor`, `readiness-reviewer`, `acceptance-reviewer`) to the strongest model and producers to inherit.
-2. **Generated deliver skill name** `<slug>-deliver` coexists with your global `orchestrator` agent. Should generated projects instead get a project-level `orchestrator` that overrides the global one (your AGENTS.md resolution rule)?
-3. **Lessons promotion:** manual copy (default) or enable the optional `lab_repo_path` automation in 0.1.0?
+1. Every agent uses `model: inherit`.
+2. Each generated project gets a `<slug>-deliver` skill (not a project-level `orchestrator` override).
+3. Lessons promotion is automated in 0.1.0 through `userConfig.lab_repo_path` (type `directory`); empty value → manual promotion.
+4. Earlier (Phase 0): agents invoked by full name; Python 3 stdlib script; narrow brownfield scope; marketplace + `plugins/ai-lab/` layout; only the main thread spawns agents.
