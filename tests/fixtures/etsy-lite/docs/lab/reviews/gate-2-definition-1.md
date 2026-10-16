@@ -18,25 +18,42 @@ date: 2026-10-16
 | brief | 0.1 | [brief](../02-definition/brief.md) |
 
 ## Decisions made in this phase
-- **GATE-1 conditions are met.** KC-01: a saved Claude Project took 19 and 23 min, so the build goes ahead (Q-017). KC-02: the non-text steps take 7 min, so the target for the text steps is now ≤ 3 min (Q-018, M-02). KC-03: Etsy disclosure covers AI-made *items*, not listing text, so the criterion is not triggered (Q-016, Q-020, NFR-001).
-- **KC-04 passed in the pre-test**: 8 of 13 AI tags matched Etsy autocomplete on 3 listings, so tags stay "must" (Q-019, R-004).
-- **Goals**: G-01, a listing in ≤ 10 min end to end; G-02, no drop in quality (voice and tags).
-- **Requirements**: 6 must (R-001 to R-006), 2 should (R-007, R-008), 1 could (R-009); the cut was confirmed (Q-023). The AI-disclosure line was dropped because all products are the owner's own Canva designs (Q-021).
-- **Quality bar**: Etsy terms re-checked at release (NFR-001), ≤ €20 a month (NFR-002), a draft in ≤ 60 s (NFR-003, Q-022), API key kept out of git (NFR-004), clean failure (NFR-005).
+- **Build authorised (C-01).** KC-01 passed: median 8 of 13 tags kept. KC-02 says build: the baseline median was 14 min, about 7 of which went on template reformatting. That cause was on the list you wrote on 2026-10-16 before baseline listing 1 ([Test results](../02-definition/brief.md#test-results)).
+- **Goals.**
+  - G-01: review ≤ 9 min (M-01).
+  - G-02: paste-ready drafts (M-03, M-04, M-07).
+  - G-03: AI cost ≤ €20 and an average saving of ≥ 5 min per listing each month (M-05, M-06).
+- **Requirements (13): 12 must, 1 could.**
+  - The tool reads notes.txt and the PDF (R-002).
+  - The tool fixes the template layout; the model writes only the section content (R-004).
+  - Etsy format check with blocking flags (R-005).
+  - Cost guard at €15 (R-011).
+  - No brand names unless they are in notes.txt (R-012).
+  - Only facts found in the inputs (R-013).
+  - No AI-use line (R-010).
+  - Saving drafts to files (R-009) is the only could.
+- **Not in v1:** image ordering, Etsy API or publishing, keyword data or a pasted keyword list (Q-014).
+- **Constraints.**
+  - Build capped at 2–3 days. At 24 h, ship the musts and drop R-009 first (C-08).
+  - A 30-min Etsy Writing Assistant trial before the build starts (C-10).
+  - Etsy's rules are re-verified at plan (C-09).
+- **Supersedes:** discovery KC-03. The check-by date stays 2026-12-18. With fewer than 10 tool-drafted listings by then, decide on those available if there are ≥ 5, otherwise extend once to 2027-01-31 (C-07). **Your approval confirms this.**
 
 ## Open questions
 <!-- optional -->
-- None blocking. All of Q-016 to Q-023 are answered.
+- None blocking. Q-012 (Writing Assistant) runs as the C-10 trial before the build.
 
 ## Risks to accept
 <!-- optional -->
-- RISK-005: running cost above €20 a month; already accepted at GATE-1, measured on the first 3 runs.
-- RISK-006: no "why now", so the build may stall; already accepted at GATE-1.
-- Top open risk (mitigated, not accepted): RISK-001, the 3-minute text budget may be out of reach; KC-05 stops the project if so.
+- RISK-001 (payback ~19–29 months), RISK-003 (Etsy's AI rules confirmed by your reading only) and RISK-005 (PDFs sent to the AI provider, on condition of a no-training provider). All three were accepted by you on 2026-10-16.
+- Mitigated: RISK-002 (tags borderline), RISK-004 (single provider), RISK-006 (PDF cost), RISK-007 (thin PDF text).
 
 ## Check and review results
-`lab_check`: 0 errors, 1 warning. The brief is 90 lines against a 70-line budget; it keeps the full answer log and source links. Reviewers: none at Lite for definition (`tiers.json`).
+- **lab_check:** 0 errors, 1 warning. The warning is that brief.md is 128 lines against a budget of 110, because of the Test results and audit fixes.
+- **Reviewers:** ai-lab:gap-auditor.
+  - [Pass 1](definition-audit-1.md): FAIL, with 2 blockers, both fixed.
+  - [Pass 2](definition-audit-2.md): CONCERNS, with 0 blockers. All 12 findings were fixed by your "fix now" decision.
+  - No third pass.
 
 ## Owner decision
-Approved, 2026-10-16: "Good brief." brief → approved 1.0.
-Design phase skipped (Lite, skippable): "It is one small script, no design doc needed." GATE-3 logged as `skipped`; next is `/ai-lab:plan`.
+**Approved** on 2026-10-16. In the owner's words: "Approved, including the KC-03 change." This confirms the Supersedes line for KC-03. Design is not skipped ("a) Run design"). The brief is approved at version 1.0, and the next phase is 3-design.

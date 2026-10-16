@@ -22,6 +22,7 @@ Read the tier and profiles from `state.md`. Read the "Discovery prompts" and "Kn
 ## Procedure
 
 ### 1. Open or resume
+Start with `LAB summary` — it shows the state, the last gates and integrity problems. Do not list or print files with shell commands; read the artifacts you need with Read.
 - If `docs/lab/01-discovery/discovery.md` is missing: `LAB render discovery --tier <tier> --profiles <list> --out docs/lab/01-discovery/discovery.md`; fill the title and **Problem** from the intake.
 - If it exists: read it and continue from the first incomplete step below (interview log rows → challenge → kill criteria → gate). Tell the owner where you are resuming.
 

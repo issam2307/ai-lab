@@ -827,18 +827,18 @@ def cmd_impact(args):
 
 
 def cmd_next_id(args):
-    pre = args.prefix.upper().rstrip("-")
-    if pre not in PREFIX_WIDTH:
-        print(f"unknown prefix {pre}; known: {sorted(PREFIX_WIDTH)}", file=sys.stderr)
-        return 1
     root = Path(args.root)
-    pat = re.compile(rf"\b{re.escape(pre)}-(\d{{{PREFIX_WIDTH[pre]}}})\b")
-    best = 0
+    corpus = ""
     if root.is_dir():
-        for p in root.rglob("*.md"):
-            for m in pat.finditer(p.name + "\n" + p.read_text(encoding="utf-8")):
-                best = max(best, int(m.group(1)))
-    print(f"{pre}-{best + 1:0{PREFIX_WIDTH[pre]}d}")
+        corpus = "\n".join(p.name + "\n" + p.read_text(encoding="utf-8") for p in root.rglob("*.md"))
+    for raw in args.prefix:
+        pre = raw.upper().rstrip("-")
+        if pre not in PREFIX_WIDTH:
+            print(f"unknown prefix {pre}; known: {sorted(PREFIX_WIDTH)}", file=sys.stderr)
+            return 1
+        pat = re.compile(rf"\b{re.escape(pre)}-(\d{{{PREFIX_WIDTH[pre]}}})\b")
+        best = max((int(m.group(1)) for m in pat.finditer(corpus)), default=0)
+        print(f"{pre}-{best + 1:0{PREFIX_WIDTH[pre]}d}")
     return 0
 
 
@@ -1051,7 +1051,7 @@ def main(argv=None):
     m.add_argument("--root", default="docs/lab")
     m.add_argument("--json", action="store_true")
     n = sub.add_parser("next-id", help="next free ID for a prefix")
-    n.add_argument("prefix")
+    n.add_argument("prefix", nargs="+", help="one or more prefixes, e.g. G R NFR")
     n.add_argument("--root", default="docs/lab")
     sm = sub.add_parser("summary", help="state + integrity + items, always exit 0")
     sm.add_argument("--root", default="docs/lab")

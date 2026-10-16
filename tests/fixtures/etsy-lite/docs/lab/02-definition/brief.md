@@ -10,89 +10,127 @@ last_updated: 2026-10-16
 # Brief — PaperNest Listing Drafter
 
 ## Problem and value
-The owner of the Etsy shop PaperNest Studio spends about 45 minutes writing the title, 13 tags and description for each new printable product, about 10 a month or 7.5 hours (Q-004, Q-006). A saved Claude Project with the style content still took 19 and 23 minutes per listing, because files had to be re-uploaded, tags fixed and the output reformatted to the owner's template (Q-017). The non-text steps take 7 minutes (Q-018), so the text steps must drop from about 12–16 minutes to 3 minutes or less to reach the 10-minute target. The tool reads the product folder and the stored shop style, and produces paste-ready text that needs only a light review.
+<!-- Two to four sentences: who, problem, why now, what changes for them. -->
+The owner of PaperNest Studio (Etsy printables) spends about 45 min per new listing: about 6 min ordering mockup images and about 39 min on the title, 13 tags and description. A no-build chat project with the style file cut text review to a median of 14 min (KC-02, listings 2–3). About 7 of those 14 min went on reformatting to the shop template, which is on the pre-written script-fixable list. Re-attaching files took about 2 more min of setup outside the timer. A local drafter that reads the product folder (notes.txt + PDF) and fixes the template layout itself should bring review to ≤ 9 min, at ~10 listings/month (Q-001, Q-013).
 
 ## Goals
 | ID | Goal (outcome, not feature) | Horizon |
 |---|---|---|
-| G-01 | A new listing takes the owner 10 minutes or less end to end, review and pasting included. | First 5 real listings after the tool is usable |
-| G-02 | Listing quality does not drop: the text is in the shop's voice and the tags match real Etsy search terms. | Same 5 listings |
+| G-01 | The owner reviews a drafted listing's text in a few minutes instead of rewriting it — at least 5 min faster than the chat-project baseline (KC-03) | first 10 tool-drafted listings, by 2026-12-18 |
+| G-02 | Every draft is paste-ready: it follows the shop template and Etsy's format rules, with no per-listing setup (no re-explaining style, no re-attaching files) | from the first release |
+| G-03 | The drafter stays worth running each month: AI cost ≤ €20 and an average saving of ≥ 5 min per listing; build effort is covered by the accepted RISK-001 | monthly, from the first invoice |
 
 ## Success metrics
+<!-- Window for M-01–M-04 and M-07: the first 10 tool-drafted listings, then each month. -->
 | ID | Metric | Target | Measured how | Goal |
 |---|---|---|---|---|
-| M-01 | Average end-to-end time per listing | ≤ 10 min over the first 5 real listings (KC-05) | Owner times each listing and logs it | G-01 |
-| M-02 | Average time to review, edit and paste title, tags and description | ≤ 3 min (restated target, Q-018) | Same log, text steps timed separately | G-01 |
-| M-03 | Tool-suggested tags found in Etsy search autocomplete | ≥ 7 of 13 per listing on average (KC-04 pre-test: 8 of 13, Q-019) | Owner checks each tag in the Etsy search bar on the first 3 drafts | G-02 |
-| M-04 | Drafts rated "in my voice, light edits only" | ≥ 4 of the first 5 (A-009) | Owner rates each draft yes/no in the same log | G-02 |
+| M-01 | Median text-review time per listing | ≤ 9 min (= baseline 14 − 5, KC-03; also meets Q-005) | Owner times each review (text only, setup and images excluded), one line per listing in a review log | G-01 |
+| M-02 | Drafted tags kept unchanged | median ≥ 8 of 13 (pilot level). 7–8 → watch only; < 7 → RISK-002 trigger | Owner counts the unchanged tags per listing in the review log | G-01 |
+| M-03 | Drafts that reach Etsy with no format error and no blocking flag | 100 % (a flagged draft counts as a miss) | Review log: flag shown yes/no, and Etsy accepted the paste yes/no | G-02 |
+| M-04 | Description edits per listing | median ≤ 2 (one PDF-attached baseline listing; re-baseline per RISK-007) | Owner counts edit spots in the description during review | G-02 |
+| M-05 | Monthly AI usage cost | ≤ €20 in every month (KC-04) | AI provider's billing page, checked monthly | G-03 |
+| M-06 | Average saving per listing in the month | ≥ 5 min (14 − review time). Two months in a row below → change request or retire | Review log, monthly | G-03 |
+| M-07 | Listings that needed per-listing setup (re-explaining style, re-attaching files) | 0 | Review log column "setup needed? yes/no" | G-02 |
 
 ## Users and actors
-- Owner (only user): runs the tool on one product folder, reviews the draft, pastes it into Etsy by hand.
-- AI model provider: drafts the text from the folder content and the style file; never touches Etsy.
+- Owner (sole user): runs the drafter on one product folder, reviews the draft and pastes it into Etsy by hand. The owner also refreshes the style file and the checker's limits whenever Etsy changes its rules.
+- AI model provider (hosted API): writes the draft text from the folder content and the style file.
 
 ## Requirements
+<!-- Functional only. Each traces to a goal. Write what, not how. -->
 | ID | Requirement | Priority (must/should/could) | Goal |
 |---|---|---|---|
-| R-001 | Draft a listing from one product folder (`notes.txt`, the PDF(s)) without the owner re-uploading files or re-explaining the shop. | must | G-01 |
-| R-002 | Use the shop style the owner fills once (description template plus 3–5 best past listings with their tags) for every draft. | must | G-02 |
-| R-003 | Draft a title that fits Etsy's title limit (C-06). | must | G-01 |
-| R-004 | Draft exactly 13 distinct tags that each fit Etsy's tag rules (C-06), informed by `notes.txt` and the best past tags. | must | G-02 |
-| R-005 | Draft a description that follows the owner's description template section by section. | must | G-02 |
-| R-006 | Present title, tags and description as three separate blocks, each copyable in one action and pasteable into Etsy without reformatting. | must | G-01 |
-| R-007 | Save the draft next to the product so the owner can reopen it later. | should | G-01 |
-| R-008 | Say clearly when `notes.txt` is missing or lacks the product, target buyer or page count, instead of inventing them. | should | G-02 |
-| R-009 | Redraft one block (title, tags or description) without redrafting the others. | could | G-01 |
+| R-001 | Given one product folder, produce a draft title, exactly 13 tags and a description in one run | must | G-01 |
+| R-002 | Use the folder's notes.txt and its product PDF(s) as the product input (the PDF cut description edits from 6 to 2 in the baseline) | must | G-01 |
+| R-003 | Use one stored style reference (3–5 example listings + the description template, Q-010) for every run, with no per-listing re-entry | must | G-02 |
+| R-004 | The description contains every heading of the owner's template, in template order, each with content under it. The tool fixes the layout; the model writes only the section content. Flag any missing section | must | G-02 |
+| R-005 | Check every draft against Etsy's format rules (13 tags; each tag ≤ 20 chars, letters/numbers/spaces, apostrophe or hyphen only inside a tag; title ≤ 140 chars). Fix violations where possible; show any remaining one as a blocking flag on its field | must | G-02 |
+| R-006 | Present title, tags (comma-separated) and description as separately copyable blocks | must | G-01 |
+| R-007 | When notes.txt is absent, stop and name the missing file. When no PDF is present, draft from notes.txt and say so | must | G-02 |
+| R-008 | Record per draft the AI usage (tokens and estimated cost) so the month's total can be checked | must | G-03 |
+| R-009 | Save each draft as a file in the product folder, so it can be re-opened without a new run | could | G-01 |
+| R-010 | Never add an AI-use disclosure or a "created with AI" claim to a draft (Q-015). If any product is ever created with AI, revisit through a change request | must | G-02 |
+| R-011 | Refuse a run once the month's logged AI cost reaches €15, and say so | must | G-03 |
+| R-012 | Never put third-party brand or app names (e.g. GoodNotes, Notability) in title, tags or description unless notes.txt lists them | must | G-02 |
+| R-013 | State only product facts found in notes.txt or the PDF (page count, sizes, format, compatibility). Flag any number that differs from notes.txt | must | G-02 |
 
 ## Scope
-- R-001 to R-008 in this delivery; R-009 if time allows within C-03 (cut confirmed, Q-023).
+- In this delivery: R-001 – R-013 within C-08. R-009 is dropped first if the cap is reached.
 
 ## Non-goals
-- Publishing to Etsy, the Etsy API, or any automatic upload (C-01); mockup ordering, file uploads, other listing fields (Q-015).
-- Search-volume or SEO data (tag quality is checked through M-03); an AI-disclosure line, since all products are the owner's own Canva designs (Q-021).
-- Rejected at GATE-1: copying listings by hand, the saved Claude Project (19 and 23 min, Q-017), buying a tool (ListsGenie, ListingLoom). More than one user or shop.
+- Ordering mockup images. Stays manual (~6 min, Q-006). No image or vision input.
+- Publishing to Etsy, the Etsy API, or any automated listing change. The owner pastes by hand.
+- Live keyword or SEO-tool data (Q-007), and a pasted keyword list (Q-014). Revisit through a change request if M-02 drops below 7 on 3 listings in a row.
+- The chat project as the main path, and "don't build". KC-02 says build (C-01), subject to the C-10 trial.
+- Paid listing tools (BetterListing). Pricing, renewals, customer messages, multiple shops or users.
 
 ## Constraints
 | ID | Constraint | Source |
 |---|---|---|
-| C-01 | Draft only. The owner reviews and pastes every listing; the tool never publishes and does not use the Etsy API. | intake, Q-011 |
-| C-02 | Running cost is at most €20 a month. | Q-008 |
-| C-03 | Usable after about two weekends of building, with a few owner hours a week. | Q-012 |
-| C-04 | Input is the existing product folder: PDF(s), 5–8 mockup JPGs, `notes.txt`. Mockups are not read in this scope. | Q-005, Q-015 |
-| C-05 | Stop if Etsy restricts or penalises AI-written listing text; a disclosure rule alone means disclose and continue (GATE-1 condition 3). | KC-03, Q-014 |
-| C-06 | Etsy limits: title ≤ 140 characters; ≤ 13 tags of ≤ 20 characters, letters, numbers and spaces only ([How to Create a Listing](https://help.etsy.com/hc/en-us/articles/115015628707-How-to-Create-a-Listing), [How to Use Tags](https://help.etsy.com/hc/en-us/articles/360000336307-How-to-Use-Tags-to-Get-Found-in-Search), via search index 2026-10-16). | Etsy Help Center |
-| C-07 | Runs on the owner's own computer, single user, shop style in a local file (inferred from Q-011). | Q-011 |
+| C-01 | Build authorised by KC-01 and KC-02 ([Test results](#test-results)). The script-fixable list was written on 2026-10-16, before baseline listing 1. If that order proves wrong, KC-02 means "do not build" and the brief reverts to the chat project | Q-017 |
+| C-02 | v1 drafts text only: title, 13 tags, description | GATE-1 condition 2, Q-006 |
+| C-03 | Human in the loop: the drafter only drafts; the owner reviews and publishes by hand | intake, discovery |
+| C-04 | AI running cost ≤ €20/month; above it → stop or switch to a cheaper setup | Q-008, KC-04 |
+| C-05 | Runs locally from a terminal on Windows with WSL; the owner installs Python packages and holds the API key | Q-009 |
+| C-06 | No external keyword data (SEO tools, live search data); input is the folder plus the style file | Q-007 |
+| C-07 | Retire the drafter if the median review over the first 10 tool-drafted listings is not ≤ 9 min, by 2026-12-18. With fewer than 10 by then: decide on the listings available if there are ≥ 5, otherwise extend once to 2027-01-31 | KC-03, round 2 |
+| C-08 | Build effort ≤ 2–3 days (≈ 16–24 h, the owner's two weekends). At 24 h: stop and ship what passes the musts, dropping R-009 first | Q-016, round 3 |
+| C-09 | Etsy format rules are hard-coded in the checker. At plan, re-verify them against the cited Etsy Help pages (extra title rules; how the form treats a bad tag, 12 tags, or a comma paste) | audit-1 #9, audit-2 #5 |
+| C-10 | Before the build starts: a 30-min Etsy Writing Assistant trial on one listing (Q-012). Tags written by hand count toward the time. Review ≤ 9 min → reconsider the build through a change request. Feature unavailable → skip and note | audit-1 #15, audit-2 #9 |
+
+Supersedes: discovery.md#kill-criteria KC-03 — check-by stays 2026-12-18. With fewer than 10 tool-drafted listings by then, decide on those available if there are ≥ 5, otherwise extend once to 2027-01-31 (C-07).
+
+## Test results
+All on 2026-10-16, in this order: script-fixable list (morning), then the Etsy reading, then baseline listings 1–3, then the tag pilot (Q-017).
+
+| Test | Result | Decision |
+|---|---|---|
+| Script-fixable list | (1) tag count/length errors, (2) re-attaching files or pasting notes each time, (3) reformatting to the description template | — |
+| KC-02 baseline, text review only | listing 1 18 min (prompt tuning), listing 2 14 min, listing 3 14 min. Median of 2–3 = 14 min. Main edit cause on 2 and 3: template reformatting, ~7 of 14 min. Re-attaching files ~2 min, untimed | build (cause 3) |
+| KC-01 tag pilot (products outside the style file) | 8, 9 and 7 of 13 tags kept, median 8 | pass |
+| PDF comparison (A-004) | description edits 6 → 2 with the PDF attached | R-002 |
+| Image ordering, timed once | ~6 min | stays manual |
+| Etsy rules (A-006) | owner read the Creativity Standards and the AI policy: no restriction on AI-assisted listing text | NFR-001 |
 
 ## Quality bar
+<!-- Lite replaces nfr.md with the few NFRs that matter. Each traces to a G or C. -->
 | ID | Requirement (measurable) | Traces | Verification |
 |---|---|---|---|
-| NFR-001 | Platform terms: the tool only drafts text that the seller reviews (C-01). Etsy's [Seller Policy](https://www.etsy.com/legal/sellers/) requires disclosure only when an *item* is made with AI; no restriction on AI-assisted listing text was found (Q-016, closed by Q-020; KC-03 not triggered). | C-05, C-01 | Owner re-reads the Seller Policy and [Creativity Standards](https://www.etsy.com/legal/creativity) at release-readiness |
-| NFR-002 | Cost per draft × 10 listings ≤ €20 a month; at 10× volume (100 listings) the owner is warned before exceeding €20. | C-02 | Provider usage dashboard after the first 3 real drafts (A-005) |
-| NFR-003 | One draft is ready ≤ 60 s after starting it. | G-01, Q-022 | Timed on the first 5 drafts |
-| NFR-004 | The provider API key is never stored in the project folder or in git. | C-07 | Search the repo and history for the key before release |
-| NFR-005 | On any failure (missing file, provider error) the tool shows one plain message and leaves any earlier draft unchanged. | G-01 | Dry run with `notes.txt` removed and with the network off |
+| NFR-001 | Platform terms: the drafter makes zero calls to Etsy and never publishes. The AI disclosure applies to items *created* with AI ([Seller Policy](https://www.etsy.com/legal/sellers/), [Creativity Standards](https://www.etsy.com/legal/creativity); the owner read both on 2026-10-16; direct fetch here returned 403). Brand names may draw IP complaints ([Trademark Policy](https://www.etsy.com/legal/trademarks/), [Seller Handbook](https://www.etsy.com/seller-handbook/article/1075628311049)) → R-012. Listings must represent items accurately (Seller Policy) → R-013 | C-03 | Code review: the only outbound host is the AI provider. Tests: R-010, R-012, R-013 (a number differing from notes.txt gets flagged) |
+| NFR-002 | No draft reaches the owner with an unflagged violation of Etsy's limits: 13 tags, ≤ 20 chars each, allowed characters; title ≤ 140 ([Etsy Help — tags](https://help.etsy.com/hc/en-us/articles/360000336307-How-to-Use-Tags-to-Get-Found-in-Search), [Etsy Help — create a listing](https://help.etsy.com/hc/en-us/articles/115015628707-How-to-Create-a-Listing)) | G-02 | Unit tests on the checker: 12 and 14 tags, a 21-char tag, a leading hyphen, a 141-char title. M-03 in real use |
+| NFR-003 | Monthly AI cost ≤ €20 at ~10 listings/month and at 2×. Guard at €15 on the logged estimate (R-011), plus a hard spend limit at the provider if it offers one. Logged total reconciled with the provider bill monthly (currency converted). Model, unit price (pricing-page URL) and PDF text cap are set at design from pilot measurement | C-04 | Pilot: tokens and cost per draft on the 3 pilot folders × volume. Monthly bill vs log |
+| NFR-004 | API key kept outside the repository (environment or user config), never printed or written to logs or drafts | C-05 | `git grep` for the key pattern; .gitignore check; run log inspection |
+| NFR-005 | On AI-provider error, timeout, or missing notes.txt: exit with a clear message, no partial draft, and no overwrite of an existing draft. A re-run on the same folder gives a new draft and nothing else | G-02 | Dry-run tests: missing notes.txt, simulated API failure, re-run on the same folder |
+| NFR-006 | One draft ready in ≤ 2 min wall-clock for the largest pilot folder (by pages) | G-01 | Timed on the 3 pilot folders |
+| NFR-007 | Style file, run log and drafts stay in the owner's local folders, which are covered by a backup the owner confirms exists. Provider retention of inputs and ownership of outputs are checked at design, with the terms cited | C-05 | Owner confirms the backup at plan; design review of the provider terms URL |
+
+Not applicable (automation checklist): Etsy rate limits (no Etsy API); provider rate limits are verified at design on the chosen provider's rate-limit page. Customer personal data / GDPR (only the owner's own files). Authentication and OAuth (local single-user tool, one API key, NFR-004). Alerting, daily report and kill switch (run on demand, nothing scheduled; R-011 acts as the cost kill switch).
 
 ## Risks
 | ID | Risk | Likelihood | Impact | Response |
 |---|---|---|---|---|
-| RISK-001 | The text steps cannot drop from 12–16 min (Claude Project test) to 3 min, so G-01 fails. | medium | high | Mitigate: R-001, R-004, R-006 target the three frictions seen in the test; stop under KC-05. |
-| RISK-002 | Tool tags are weaker than the owner's own (A-004); the pre-test matched 8 of 13 (Q-019). | low | medium | Mitigate: best past tags in the style file (R-002); M-03 check on the first 3 drafts. |
-| RISK-003 | Etsy's policy changes, or the Q-016 evidence is weaker than it looks (no URL kept; direct fetch blocked). | low | high | Mitigate: re-check at release-readiness (NFR-001); KC-03 stays active. |
-| RISK-004 | `notes.txt` is too thin to draft from (A-002). | medium | medium | Mitigate: R-008 names the missing facts; the owner extends the notes. |
-| RISK-005 | Running cost exceeds €20 a month (A-005). | low | low | Accept (owner, GATE-1): measure on the first 3 runs (NFR-002). |
-| RISK-006 | No "why now": the build stalls because nothing forces it. | medium | low | Accept (owner, GATE-1). |
+| RISK-001 | Payback: against the chat project, the drafter saves only ≥ 5 min/listing (~50 min/month at ~10/month, Q-013). A 16–24 h build (C-08) pays back in ~19–29 months | high | medium | Accept (owner, 2026-10-16), with the build capped by C-08 |
+| RISK-002 | Tag quality is borderline: the pilot passed with 8 against a floor of 7, on 3 products only. Real use may fall below and turn review back into keyword research | medium | high | Mitigate: track M-02 per listing; under 7 on 3 listings in a row → change request (keyword list, Q-014) |
+| RISK-003 | Etsy's AI rules are confirmed only by the owner's reading and search summaries (direct fetch 403). The policy may change | low | medium | Accept (owner, 2026-10-16); the owner re-reads them if Etsy announces a policy change |
+| RISK-004 | Single AI provider: outage, price change or model retirement stops drafting | low | low | Mitigate: model name and provider in config; the chat project stays the manual fallback |
+| RISK-005 | Product PDFs (the owner's paid IP) are sent to a third-party AI provider | medium | medium | Accept (owner, 2026-10-16), on condition that design chooses a provider whose API terms exclude training on inputs (cited; retention per NFR-007) |
+| RISK-006 | Long planner PDFs inflate tokens and cost (NFR-003) or exceed the model's context | medium | medium | Mitigate: send extracted text only, with a page cap set from the largest pilot PDF |
+| RISK-007 | Extracted PDF text may be too thin to repeat the whole-PDF gain (6 → 2 edits), because the chat project read the full PDF | medium | medium | Mitigate: on the pilot folders, measure the characters extracted and the description edits; if M-04 > 2, re-baseline it through a change request |
 
 ## Assumptions carried
 <!-- optional -->
-A-008 false → KC-05 stops the project (RISK-001). A-009 false → M-04 fails; add example listings to the style file before stopping.
+<!-- A-nnn from discovery still unproven, and what happens if false. -->
+- Still open: A-001 (≤ 10-min review: decided by M-01 and C-07) · A-008 (€20 budget: proven when NFR-003 measures per-draft cost).
+- Resolved or replaced: A-002 (KC-01 passed; watched by RISK-002) · A-004 (R-002; residual risk RISK-007) · A-005 (accepted RISK-001, M-06) · A-006 (RISK-003) · A-009 (confirmed by cause 3).
 
 ## Open questions
-| ID | Question | Answer | Date |
+<!-- optional -->
+| ID | Question | Answer / blocks | Date |
 |---|---|---|---|
-| Q-016 | Etsy's official rules on AI-written listing text? | Owner, logged in: no restriction; AI disclosure covers items, not descriptions. No URL kept. | 2026-10-16 |
-| Q-017 | KC-01: time with a saved Claude Project? | 19 and 23 min; build is still worth it (KC-01 not triggered). | 2026-10-16 |
-| Q-018 | KC-02: time for the non-text steps? | 7 min, so the text steps must take ≤ 3 min. | 2026-10-16 |
-| Q-019 | KC-04: AI tags in Etsy autocomplete? | Done on 3 listings: 8 of 13 on average; tags stay must (KC-04 not triggered). | 2026-10-16 |
-| Q-020 | Close Q-016 / KC-03 on current evidence? | Yes, with a re-check at release-readiness. | 2026-10-16 |
-| Q-021 | Are any products made with AI tools? | No, all the owner's own Canva designs; the disclosure-line requirement is dropped. | 2026-10-16 |
-| Q-022 | Maximum wait for one draft? | 60 s. | 2026-10-16 |
-| Q-023 | Must/should/could cut? | As proposed. | 2026-10-16 |
+| Q-012 | Has the owner tried Etsy's Writing Assistant? | To be run before the build (C-10) | 2026-10-16 |
+| Q-013 | Volume over the next 6 months? | About 10 a month | 2026-10-16 |
+| Q-014 | Pasted keyword list in v1? | No (Non-goals) | 2026-10-16 |
+| Q-015 | Are any products created with AI? | None are | 2026-10-16 |
+| Q-016 | Build timebox? | 2–3 days, "that is my two weekends" | 2026-10-16 |
+| Q-017 | Dates of the tests? | All on 2026-10-16: list (morning) → Etsy reading → baseline 1–3 → tag pilot; "2026-10-17" was a slip | 2026-10-16 |
+| — | Audit decisions | Round 2: 1a, 2a, 3a, 4a, all four fixes accepted. Round 3: audit-2 findings "fix now" (2a) | 2026-10-16 |

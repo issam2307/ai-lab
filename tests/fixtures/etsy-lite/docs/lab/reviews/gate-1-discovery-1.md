@@ -3,7 +3,7 @@ id: gate-1-discovery-1
 type: review
 subject: GATE-1
 kind: gate
-verdict: approved-with-changes
+verdict: go-with-conditions
 reviewer: owner
 date: 2026-10-16
 ---
@@ -18,36 +18,38 @@ date: 2026-10-16
 | discovery | 0.1 | [discovery](../01-discovery/discovery.md) |
 
 ## Decisions made in this phase
-- **The problem is confirmed.** It takes about 45 minutes per listing at about 10 listings a month, roughly 7.5 hours a month (Q-004). Titles and tags are the slowest part, then the description (Q-006).
-- **The target is 10 minutes or less per listing**, review and pasting included (Q-009).
-- **The tool's input** is the existing product folder: PDF(s), 5–8 mockups and `notes.txt` (Q-005).
-- **Keywords** are suggested by AI from `notes.txt` and the best past tags, and the owner edits them (Q-010).
-- **Shop style** comes from a local style file filled once, with no Etsy API (Q-011).
-- **Scope** is title, tags and description only. Mockup ordering stays manual (Q-015).
-- **Budget and time:** up to €20 a month to run (Q-008), and about two weekends to build (Q-012).
-- **If Etsy requires disclosure**, the owner discloses and continues. The owner stops only if Etsy restricts or penalises AI-written text (Q-014).
-- **Challenger verdict: go-with-conditions.** The owner chose "test it first" on A-003, A-008, A-004 and A-007, and accepted the cost risk (A-005).
-- **All five kill criteria are kept:** KC-01 (Claude Project test), KC-02 (timing the manual steps), KC-03 (Etsy policy), KC-04 (tag quality), KC-05 (final time check).
-
-## Proposed conditions (if "Go with conditions")
-1. Run KC-01, the Claude Project test on the next 2 listings, by 2026-10-23. If both take 10 minutes or less, don't build.
-2. Run KC-02, timing the next listing by sub-step, and restate the 10-minute target for the steps the tool touches.
-3. Settle Q-016 / KC-03, Etsy's official policy on AI-written listing text, before the build starts.
+- Problem: about 45 min per listing, at about 10 new products a month (Q-001). Most of the time goes on keywords, the title and the 13 tags (Q-003). Success means a review of **10 min or less** per listing (Q-005).
+- v1 drafts **text only**: title, 13 tags and description. You keep ordering mockup images by hand (Q-006).
+- Tag and keyword ideas come from notes.txt and past listings only, with no keyword data (Q-007). Running cost is capped at about **€20/month** (Q-008). The tool is a terminal tool on Windows with WSL (Q-009). The style reference is 3–5 of your best listings plus the description template (Q-010).
+- **Building is conditional.** A no-build chat project with the style file runs first, on 3 real listings. 10 min is the only threshold, and the timer covers text review only. A miss above 10 min allows a build only if the main edit cause is on the script-fixable list written *before* the baseline ([Problem](../01-discovery/discovery.md#problem)).
+- Tests to run before any build:
+  - the tag pilot on 3 published products that are not in the style file;
+  - one baseline listing drafted with the PDF attached, to compare against notes.txt alone (A-004);
+  - you read Etsy's Creativity Standards and its AI policy (A-006);
+  - a one-off timing of image ordering, to split the 45-min baseline.
+- Kill criteria, all kept by you on 2026-10-16:
+  - **KC-01** tag pilot: stop if fewer than 7 of 13 drafted tags are kept unchanged. Check by 2026-10-23.
+  - **KC-02** build gate. Check by 2026-10-30.
+  - **KC-03** tool value, only if built. Check by 2026-12-18.
+  - **KC-04** running cost above €20 in any month.
+- Challenger verdict, both passes: **go-with-conditions**. Its most likely outcome is that nothing gets built, either because the chat project is enough or because tags fail on both paths.
 
 ## Open questions
 <!-- optional -->
-- **Q-016:** what Etsy's official rules say about AI-written listing text. It doesn't block GATE-1, but it blocks the build (KC-03).
+- Q-012: have you tried Etsy's Writing Assistant? Not blocking; handled in /ai-lab:define.
+- Q-013: target volume and "why now"? Not blocking; handled in /ai-lab:define.
+- Q-014: should the tool accept a pasted keyword list if tags are weak? Not blocking; handled in /ai-lab:define, and only matters if KC-01 is borderline.
 
 ## Risks to accept
 <!-- optional -->
-Lite keeps risks in the brief, so `/ai-lab:define` carries these forward:
-- **AI running cost under €20 a month** is unmeasured and accepted; it will be measured on the first 3 runs (A-005).
-- **A short `notes.txt` may be too thin** to draft from (A-002). This is tested together with KC-01.
-- **No "why now"**: the cost is a steady annoyance, not a deadline.
+- **Payback, accepted by you on 2026-10-16.** About 6 h/month saved against a build of unknown size. You accepted this because KC-02 decides whether anything gets built. Lite has no risk register, so /ai-lab:define carries this into the brief.
+- **Low-confidence assumptions still open:**
+  - A-002: tags without keyword data. Tested by KC-01.
+  - A-006: Etsy's AI rules. You check them before the baseline.
+  - A-009: a miss is script-fixable. Tested by KC-02.
 
 ## Check and review results
-- **`lab_check`:** 0 errors and 0 warnings.
-- **idea-challenger:** go-with-conditions. The report is in the [Challenge section](../01-discovery/discovery.md#challenge).
+lab_check: errors 0, warnings 0 · reviewers: ai-lab:idea-challenger, two passes, both **go-with-conditions**. Its report is the [Challenge](../01-discovery/discovery.md#challenge) section of discovery.md.
 
 ## Owner decision
-Go with conditions, 2026-10-16: "Agreed — I run the tests first." The three proposed conditions are recorded in [Go / no-go](../01-discovery/discovery.md#go--no-go). discovery → approved 1.0.
+Go with conditions on 2026-10-16. In the owner's words: "Agreed — I run the tests first." The four conditions are recorded in [Go / no-go](../01-discovery/discovery.md#go--no-go). Discovery is approved at version 1.0 and the project moves to the definition phase.

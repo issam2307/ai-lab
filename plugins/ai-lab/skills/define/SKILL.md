@@ -24,6 +24,7 @@ Files by tier: **Lite** → `brief.md` only (its Quality bar and Risks sections 
 ## Procedure
 
 ### 1. Open or resume
+Start with `LAB summary` — it shows the state, the last gates and integrity problems. Do not list or print files with shell commands; read the artifacts you need with Read.
 Render whichever files are missing (`LAB render brief|nfr --tier <tier> --profiles <list> --out docs/lab/02-definition/<file>.md`). If drafts exist, read them and continue from the first incomplete step; tell the owner where you resume.
 
 ### 2. Draft the brief from what is known — before asking anything
@@ -35,7 +36,7 @@ Derive from intake, discovery, challenge, and the GATE-1 conditions:
 - **Constraints** `C-nn` — GATE-1 conditions, budget, deadline, mandated platforms, owner time.
 - **Lite:** **Quality bar** (`NFR-nnn`, the 3–6 that matter, each citing a G or C) and **Risks** (`RISK-nnn`, carried from discovery).
 
-Use `LAB next-id <PREFIX>` for every new ID. Where information is missing, write `[NEEDS CLARIFICATION: …]` — never a guess.
+Use `LAB next-id <PREFIX> [<PREFIX> …]` (several prefixes in one call) for every new ID. Where information is missing, write `[NEEDS CLARIFICATION: …]` — never a guess.
 
 ### 3. Owner rounds on the brief
 Under `question-protocol.md`, ask only what changes the brief, highest impact first: numeric targets for metrics, the must/should/could cut, scope edges and non-goals, constraint values. Prefer proposing a value with its reasoning and asking the owner to confirm or pick another. Update the brief after every round.

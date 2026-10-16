@@ -18,28 +18,27 @@ date: 2026-10-16
 | intake | 0.1 | [intake](../00-intake/intake.md) |
 
 ## Decisions made in this phase
-- **Mode is greenfield.** The repo holds only `.git`, with no commits and no source files.
-- **Profile is automation** (Q-001). The tool automates one Etsy listing-generation step: product folder in, draft listing out.
-- **Tier is Lite** (Q-002). No money, no personal data of others, no scale, no regulated domain, no irreversible action, and the scope is small.
-- **Slug is `papernest-listing-drafter`** (Q-003).
-
-## What Lite implies for the next phases
-Source: `rules/tiers.json`.
-- **1 Discovery:** `discovery.md`, including an idea-challenger review in its Challenge section and kill criteria.
-- **2 Definition:** `brief.md` only. NFRs and risks go inside the brief, and there is no reviewer.
-- **3 Design:** nothing required. The phase can be skipped if you confirm it.
-- **4 Planning:** `quality.md` (DoR + DoD), with a readiness-reviewer check on each work item.
-- **5 Enablement:** `conventions.md`.
-- **6 Execution and 7 Delivery:** no extra artifacts and no reviewers.
-- **Automation-profile checks** that discovery and definition will cover: Etsy terms and AI-content disclosure, LLM cost per run, failure handling and dry-run mode.
+- Mode: **greenfield**. Evidence: the repo has no commits and no files outside `.git/`.
+- Profiles: **automation** only. The owner chose this on 2026-10-16; the tool automates one shop step, listing generation.
+- Tier: **lite**. The owner confirmed this on 2026-10-16. Every Lite criterion fires: the tool is internal and small (one user, the owner), it is reversible (it drafts text the owner reviews and pastes by hand), it touches no one else's personal data, it moves no money, and the work is about two weeks or less. No Full criterion fires: no money, no third-party personal data, no customers at scale, no regulated domain, no irreversible actions.
+- Project slug: **papernest-listing-drafter**.
+- What Lite implies for the next phases (from `rules/tiers.json`):
+  - Discovery: `discovery.md`, with the idea-challenger's report as its Challenge section.
+  - Definition: `brief.md` only, which also holds the NFRs and risks. The gap-auditor reviews it.
+  - Design: may be skipped, but only with the owner's explicit confirmation.
+  - Planning: `quality.md` (Definition of Ready and Definition of Done). The readiness-reviewer checks it.
+  - Enablement: `conventions.md`.
 
 ## Open questions
 <!-- optional -->
-- None blocking. Discovery will ask what a product folder contains.
+- None.
+
+## Risks to accept
+<!-- optional -->
+- None at this gate.
 
 ## Check and review results
-- `lab_check`: 0 errors and 0 warnings. An earlier intake line-budget warning was fixed.
-- No reviewers are assigned to GATE-0.
+lab_check: errors 0, warnings 0 · reviewers: none at GATE-0
 
 ## Owner decision
-Approved 2026-10-16: "Looks right, go ahead." intake → approved 1.0.
+Approved on 2026-10-16. In the owner's words: "Approve. Looks right, go ahead." The intake is now approved at version 1.0, and the project has moved to the discovery phase.

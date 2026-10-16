@@ -6,10 +6,10 @@ project: papernest-listing-drafter
 mode: greenfield
 tier: lite
 profiles: [automation]
-phase: 4-planning
+phase: 3-design
 phase_status: in-progress
 open_gates: []
-next_action: "/ai-lab:plan — brief approved and design skipped; write quality bar (DoR/DoD) and work items"
+next_action: "/ai-lab:design — choose the AI provider and model (pricing, no-training and retention terms, rate limits), the PDF text cap, and the template and checker layout (R-004, R-005)"
 last_updated: 2026-10-16
 ---
 
@@ -21,7 +21,6 @@ last_updated: 2026-10-16
 
 | Gate | Date | Decision | Artifacts (id@version) | Owner's words |
 |---|---|---|---|---|
-| GATE-0 | 2026-10-16 | approved | intake@1.0 | "Looks right, go ahead." |
-| GATE-1 | 2026-10-16 | approved-with-changes | discovery@1.0 | "Agreed — I run the tests first." |
-| GATE-2 | 2026-10-16 | approved | brief@1.0 | "Good brief." |
-| GATE-3 | 2026-10-16 | skipped | — | "It is one small script, no design doc needed." |
+| GATE-0 | 2026-10-16 | approved | intake@1.0 | "Approve. Looks right, go ahead." |
+| GATE-1 | 2026-10-16 | go-with-conditions | discovery@1.0 | "a) Go with conditions. Agreed — I run the tests first." |
+| GATE-2 | 2026-10-16 | approved | brief@1.0 | "a) Approve. Approved, including the KC-03 change. Design: a) Run design." |
