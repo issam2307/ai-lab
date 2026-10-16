@@ -5,12 +5,14 @@ subject: {{ID or phase}}
 kind: {{readiness|acceptance|audit|challenge}}
 verdict: {{PASS|CONCERNS|FAIL|ACCEPT|REJECT}}
 reviewer: {{ai-lab:agent-name}}
+basis: []
 date: {{YYYY-MM-DD}}
 ---
 
 # {{kind}} review — {{subject}}
 
-<!-- Record of an agent report, saved verbatim-in-substance by the calling skill. Append-only. -->
+<!-- Record of an agent report, saved verbatim-in-substance by the calling skill. Append-only.
+     Readiness records: set `basis` to the output of `lab_check.py basis <WI>` at review time — the JIT check compares it. -->
 
 ## Verdict
 {{verdict and one-line reason}}

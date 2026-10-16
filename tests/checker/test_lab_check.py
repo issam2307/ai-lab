@@ -227,9 +227,9 @@ class LabCheckMutations(unittest.TestCase):
         self.assertIn("NEEDS CLARIFICATION", err)
 
     def test_open_gate_then_gate_approves_atomically(self):
-        rc, out, err = run(self.tmp, "open-gate", "GATE-4", "--artifacts", "quality")
+        rc, out, err = run(self.tmp, "open-gate", "GATE-4", "--artifacts", "quality,backlog")
         self.assertEqual(rc, 0, out + err)
-        rc, out, err = run(self.tmp, "gate", "GATE-4", "--decision", "approved", "--artifacts", "quality",
+        rc, out, err = run(self.tmp, "gate", "GATE-4", "--decision", "approved", "--artifacts", "quality,backlog",
                            "--words", "ok ship it", "--next-phase", "5-enablement", "--next-action", "/ai-lab:generate-team")
         self.assertEqual(rc, 0, out + err)
         q = (self.tmp / "docs/lab/04-plan/quality.md").read_text()
@@ -262,6 +262,155 @@ class LabCheckMutations(unittest.TestCase):
         rc, out, _ = run(self.tmp, "next-id", "WI")
         self.assertEqual(out.strip(), "WI-002")
 
+
+    # -- Phase 4: backlog, coverage, readiness, item approval
+    BACKLOG = """---
+id: backlog
+type: backlog
+status: {status}
+version: 0.1
+depends_on: [brief, quality]
+last_updated: 2026-10-16
+---
+
+# Backlog — Sample shop
+
+## Delivery order
+| Wave | Item | Epic | Depends on | Size |
+|---|---|---|---|---|
+{rows}
+
+## Coverage
+| Requirement | Work items |
+|---|---|
+{coverage}
+"""
+
+    def write_backlog(self, rows="| 1 | WI-001 | none | — | S |", coverage="| R-001 | WI-001 |", status="draft"):
+        (self.tmp / "docs/lab/04-plan/backlog.md").write_text(
+            self.BACKLOG.format(rows=rows, coverage=coverage, status=status))
+
+    def add_item(self, n, depends="[brief]", flags="[]", extra=""):
+        src = (self.tmp / WI).read_text()
+        src = src.replace("id: WI-001", f"id: WI-00{n}").replace("# WI-001:", f"# WI-00{n}:")
+        src = src.replace("depends_on: [brief]", f"depends_on: {depends}").replace("risk_flags: []", f"risk_flags: {flags}")
+        (self.tmp / f"docs/lab/04-plan/items/WI-00{n}-x.md").write_text(src + extra)
+
+    def add_readiness(self, wi, verdict="PASS", basis=None, n=1):
+        if basis is None:
+            _, out, _ = run(self.tmp, "basis", wi)
+            basis = out.split(":", 1)[1].strip()
+        (self.tmp / "docs/lab/reviews").mkdir(exist_ok=True)
+        (self.tmp / f"docs/lab/reviews/{wi}-readiness-{n}.md").write_text(
+            f"---\nid: {wi}-readiness-{n}\ntype: review\nsubject: {wi}\nkind: readiness\nverdict: {verdict}\n"
+            f"reviewer: ai-lab:readiness-reviewer\nbasis: {basis}\ndate: 2026-10-16\n---\n\n# r\n")
+
+    def test_backlog_order_missing_item(self):
+        self.write_backlog(rows="| 1 | WI-009 | none | — | S |", status="in-review")
+        self.assertError("order")
+
+    def test_backlog_order_dependency_wave(self):
+        self.add_item(2, depends="[brief, WI-001]")
+        self.write_backlog(rows="| 1 | WI-001 | none | — | S |\n| 1 | WI-002 | none | WI-001 | S |", status="in-review")
+        self.assertError("order")
+        self.write_backlog(rows="| 1 | WI-001 | none | — | S |\n| 2 | WI-002 | none | WI-001 | S |", status="in-review")
+        self.assertNotIn("order", self.codes())
+
+    def test_coverage_error_when_backlog_in_review_and_deferral_exempts(self):
+        self.edit(WI, "traces: [R-001, NFR-001]", "traces: [NFR-001]")
+        self.write_backlog(coverage="| R-001 | — |", status="in-review")
+        self.assertIn("coverage", self.codes())
+        self.write_backlog(coverage="| R-001 | deferred — Q-001 owner answer |", status="in-review")
+        self.assertNotIn("coverage", self.codes() | self.codes("warning"))
+
+    def test_epic_must_be_defined(self):
+        self.edit(WI, "epic: none", "epic: EP-07")
+        self.edit(WI, "status: draft", "status: in-review")
+        self.assertError("wi-field")
+
+    def test_approved_item_needs_readiness(self):
+        self.edit(WI, "status: draft\nversion: 0.1", "status: approved\nversion: 1.0")
+        self.edit("docs/lab/state.md", '| GATE-3 | 2026-10-16 | skipped | — | "skip design" |',
+                  '| GATE-3 | 2026-10-16 | skipped | — | "skip design" |\n| READY | 2026-10-16 | approved | WI-001@1.0 | "yes" |')
+        self.assertError("readiness")
+
+    def test_approve_items_requires_readiness_then_records_row(self):
+        rc, _, err = run(self.tmp, "approve-items", "--items", "WI-001", "--words", "yes")
+        self.assertEqual(rc, 1)
+        self.assertIn("readiness", err)
+        self.add_readiness("WI-001")
+        rc, out, err = run(self.tmp, "approve-items", "--items", "WI-001", "--words", "Approve WI-001")
+        self.assertEqual(rc, 0, out + err)
+        st = (self.tmp / "docs/lab/state.md").read_text()
+        self.assertIn('| READY |', st)
+        self.assertIn("WI-001@1.0", st)
+        self.assertIn("phase: 4-planning", st)  # approve-items never moves the phase
+
+    def test_risk_flagged_item_is_approved_alone(self):
+        self.add_item(2, flags="[money]", extra="\n## Rollback\nRevert the job and refund by hand.\n")
+        self.add_readiness("WI-001")
+        self.add_readiness("WI-002")
+        rc, _, err = run(self.tmp, "approve-items", "--items", "WI-001,WI-002", "--words", "yes")
+        self.assertEqual(rc, 1)
+        self.assertIn("alone", err)
+        rc, out, err = run(self.tmp, "approve-items", "--items", "WI-002", "--words", "Approve WI-002")
+        self.assertEqual(rc, 0, out + err)
+
+    def test_risk_flagged_item_in_shared_row_is_flagged(self):
+        self.add_item(2, flags="[money]", extra="\n## Rollback\nRevert.\n")
+        self.add_readiness("WI-002")
+        self.edit("docs/lab/04-plan/items/WI-002-x.md", "status: draft\nversion: 0.1", "status: approved\nversion: 1.0")
+        self.edit("docs/lab/state.md", '| GATE-3 | 2026-10-16 | skipped | — | "skip design" |',
+                  '| GATE-3 | 2026-10-16 | skipped | — | "skip design" |\n| GATE-4 | 2026-10-16 | approved | quality@1.0, WI-002@1.0 | "yes" |')
+        self.assertIn("risk-approval", self.codes())
+
+    def test_jit_ready_then_stale_after_major_change(self):
+        self.add_readiness("WI-001")
+        run(self.tmp, "approve-items", "--items", "WI-001", "--words", "yes")
+        rc, out, _ = run(self.tmp, "jit", "WI-001")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("READY WI-001", out)
+        # the brief changes after approval (CR): MAJOR bump
+        self.edit("docs/lab/02-definition/brief.md", "version: 1.0", "version: 2.0")
+        self.edit("docs/lab/state.md", "brief@1.0", "brief@1.0, brief@2.0")
+        rc, out, _ = run(self.tmp, "jit", "WI-001")
+        self.assertEqual(rc, 1)
+        self.assertIn("brief@1.0 → brief@2.0", out)
+        self.assertIn("stale-readiness", self.codes("warning"))
+
+    def test_jit_first_approval_is_not_a_change(self):
+        self.add_readiness("WI-001")  # basis records quality@0.1
+        rc, out, err = run(self.tmp, "open-gate", "GATE-4", "--artifacts", "quality,backlog,WI-001")
+        self.assertEqual(rc, 0, out + err)
+        rc, out, err = run(self.tmp, "gate", "GATE-4", "--decision", "approved", "--artifacts", "quality,backlog,WI-001",
+                           "--words", "approve", "--next-phase", "5-enablement")
+        self.assertEqual(rc, 0, out + err)
+        rc, out, _ = run(self.tmp, "jit", "WI-001")
+        self.assertEqual(rc, 0, out)
+
+    def test_jit_blocks_on_unaccepted_dependency(self):
+        self.add_item(2, depends="[brief, WI-001]")
+        self.add_readiness("WI-002")
+        run(self.tmp, "approve-items", "--items", "WI-002", "--words", "yes")
+        rc, out, _ = run(self.tmp, "jit", "WI-002")
+        self.assertEqual(rc, 1)
+        self.assertIn("dependency WI-001 is todo", out)
+
+    def test_gate_refuses_items_without_readiness(self):
+        run(self.tmp, "open-gate", "GATE-4", "--artifacts", "quality,WI-001")
+        rc, _, err = run(self.tmp, "gate", "GATE-4", "--decision", "approved", "--artifacts", "quality,WI-001",
+                         "--words", "approve")
+        self.assertEqual(rc, 1)
+        self.assertIn("readiness", err)
+
+    def test_adr_must_trace(self):
+        (self.tmp / "docs/lab/decisions").mkdir()
+        (self.tmp / "docs/lab/decisions/ADR-0001-x.md").write_text(
+            "---\nid: ADR-0001\ntype: adr\nstatus: in-review\nversion: 0.1\ndepends_on: [brief]\n"
+            "last_updated: 2026-10-16\n---\n\n# ADR-0001: Use cron\n\n## Context\nWe need a schedule.\n\n"
+            "## Options\n| Option | Pros | Cons | Cost / reversibility |\n|---|---|---|---|\n| cron | simple | none | low |\n\n"
+            "## Decision\ncron\n\n## Consequences\nnone\n")
+        self.assertError("trace")
 
 if __name__ == "__main__":
     unittest.main()

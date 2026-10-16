@@ -11,6 +11,9 @@ Subcommands:
   set        Set front-matter keys in one file (never status=approved).
   open-gate  Move a phase's artifacts to in-review and the state to awaiting-gate (refuses markers/placeholders).
   gate       Record the owner's gate decision atomically: statuses, versions, gate-log row, phase, next action.
+  approve-items  Approve ready work items outside a phase gate (one gate-log row; risk-flagged items alone).
+  basis      Print the id@version of every lab artifact a work item relies on (stored in readiness records).
+  jit        Just-in-time check before starting an item: approved, readiness current, dependencies accepted.
 
 Exit codes: 0 ok, 1 errors found (check) or bad input, 2 internal error.
 """
@@ -60,7 +63,9 @@ DEFINED_IN = {
 }
 SHARED_PREFIXES = ("A", "Q")
 # A definition's row/section must reference at least one ID with one of these prefixes.
-TRACE_RULES = {"M": ("G",), "R": ("G",), "NFR": ("G", "C"), "T": ("NFR", "ADR", "RISK"), "EP": ("R", "NFR")}
+TRACE_RULES = {"M": ("G",), "R": ("G",), "NFR": ("G", "C"), "T": ("NFR", "ADR", "RISK"), "EP": ("R", "NFR"),
+               "MS": ("G", "M")}
+READY_VERDICTS = ("PASS", "CONCERNS")
 WI_REQUIRED_KEYS = ("profile", "epic", "traces", "kind", "execution", "risk_flags", "files", "size")
 
 TABLE_SEP_RE = re.compile(r"^\s*\|[\s:|-]+\|\s*$")
@@ -316,6 +321,7 @@ class Lab:
         self.profiles = {p.stem: split_front_matter(p.read_text(encoding="utf-8"))[0] or {}
                          for p in PROFILES_DIR.glob("*.md")}
         self.approvals: set[str] = set()
+        self.approval_row_size: dict[str, int] = {}  # token -> number of artifacts in its approving row
         self.gate_rows: list[list[str]] = []
 
     # -- helpers
@@ -383,8 +389,10 @@ class Lab:
                 continue
             self.gate_rows.append(cells)
             if cells[2] in GATE_APPROVALS:
-                for m in APPROVAL_TOKEN_RE.finditer(cells[3]):
-                    self.approvals.add(f"{m.group(1)}@{m.group(2)}")
+                toks = [f"{m.group(1)}@{m.group(2)}" for m in APPROVAL_TOKEN_RE.finditer(cells[3])]
+                for t in toks:
+                    self.approvals.add(t)
+                    self.approval_row_size[t] = min(len(toks), self.approval_row_size.get(t, len(toks)))
 
     # -- per-document structure
     def check_doc(self, doc: Doc):
@@ -494,6 +502,12 @@ class Lab:
                 self.defs.setdefault(fid, (doc, 0, " ".join(map(str, doc.fm.get("traces", [])))))
 
     def check_traces_and_refs(self):
+        for doc in self.docs:
+            if doc.type == "adr":
+                refs = [r for r in ID_RE.findall("\n".join(doc.lines[i] for i in content_lines(doc.lines, 0, len(doc.lines))))
+                        if prefix_of(r) in ("R", "NFR", "C") and r in self.defs]
+                if not refs:
+                    self.add(self.soft(doc), doc, "trace", f"{doc.fm.get('id')} must reference a defined R, NFR or C")
         for id_, (doc, i, scope) in self.defs.items():
             need = TRACE_RULES.get(prefix_of(id_))
             if not need:
@@ -589,7 +603,24 @@ class Lab:
                 self.add(sev, doc, "S3", "files must list the likely files/components")
             elif pdata and str(pdata.get("max_files", "")).isdigit() and len(files) > int(pdata["max_files"]):
                 self.add(sev, doc, "S3", f"{len(files)} files exceeds profile max_files={pdata['max_files']} — split")
+            epic = fm.get("epic")
+            if epic and epic != "none" and (not ID_RE.fullmatch(str(epic)) or epic not in self.defs):
+                self.add(sev, doc, "wi-field", f"epic '{epic}' is not a defined EP-nn (use 'none' when there are no epics)")
             self.check_acceptance_criteria(doc)
+            fid = fm.get("id")
+            if doc.status == "approved":
+                rr = self.records(fid, "readiness")
+                if not rr or rr[-1].fm.get("verdict") not in READY_VERDICTS:
+                    self.add("error", doc, "readiness", "approved without a PASS/CONCERNS readiness record")
+                token = f"{fid}@{fm.get('version')}"
+                if flags and self.approval_row_size.get(token, 1) > 1:
+                    self.add("error", doc, "risk-approval",
+                             f"risk_flags {flags}: must be approved alone in its own gate-log row (approve-items)")
+                if fm.get("execution") in ("todo", "rejected") and rr:
+                    stale = self.stale_basis(doc, rr[-1])
+                    if stale:
+                        self.add("warning", doc, "stale-readiness",
+                                 "readiness basis changed: " + ", ".join(stale) + " — rerun /ai-lab:check-readiness")
             kind = fm.get("kind")
             if kind in ("modify", "fix"):
                 sec = next((s for s in doc.sections if s.level == 2 and s.title == "Behavior"), None)
@@ -622,6 +653,85 @@ class Lab:
                 if not ar or ar[-1].fm.get("verdict") != "ACCEPT":
                     self.add("error", doc, "execution", "accepted without an ACCEPT acceptance record")
         self.check_cycles(items)
+
+    def basis(self, doc: Doc):
+        """id@version of every lab artifact the item links to, traces to, or depends on (excluding work items)."""
+        out = set()
+
+        def add(d):
+            if d is not None and d is not doc and d.fm.get("id") and d.type not in NON_LIFECYCLE + ("work-item",):
+                out.add(f"{d.fm.get('id')}@{d.fm.get('version')}")
+        for line in doc.lines:
+            for target in LINK_RE.findall(line):
+                if re.match(r"^[a-z]+:", target) or not target.partition("#")[0]:
+                    continue
+                tgt = (doc.path.parent / target.partition("#")[0]).resolve()
+                add(next((d for d in self.docs if d.path.resolve() == tgt), None))
+        for t in doc.fm.get("traces") or []:
+            if t in self.defs:
+                add(self.defs[t][0])
+        for dep in doc.fm.get("depends_on") or []:
+            if isinstance(dep, str) and not dep.startswith("WI-"):
+                add(self.by_file_id.get(dep.split("#")[0]))
+        add(self.by_file_id.get("quality"))
+        return sorted(out)
+
+    def stale_basis(self, doc: Doc, record: Doc):
+        recorded = record.fm.get("basis") or []
+        if not isinstance(recorded, list) or not recorded:
+            return ["no basis recorded"]
+        def major(tok):  # first approval (0.x → 1.0) changes no content; later changes bump MAJOR
+            v = tok.split("@")[-1]
+            return max(1, int(v.split(".")[0])) if VERSION_RE.match(v) else v
+        cur = {t.split("@")[0]: t for t in self.basis(doc)}
+        old = {t.split("@")[0]: t for t in recorded}
+        return [f"{old[k]} → {cur[k]}" for k in sorted(old) if k in cur and major(cur[k]) != major(old[k])]
+
+    def check_backlog(self):
+        backlogs = [d for d in self.docs if d.type == "backlog"]
+        if not backlogs:
+            return
+        bl = backlogs[0]
+        sev = self.soft(bl)
+        items = {d.fm.get("id"): d for d in self.work_items() if d.status != "superseded"}
+        sec = next((s for s in bl.sections if s.level == 2 and s.title == "Delivery order"), None)
+        if not sec:
+            return
+        waves = {}
+        for n, i in enumerate(content_lines(bl.lines, sec.start + 1, sec.end)):
+            s = bl.lines[i].strip()
+            if not s.startswith("|"):
+                continue
+            cells = [c.strip() for c in s.strip("|").split("|")]
+            ids = ID_RE.findall(cells[1]) if len(cells) > 1 else []
+            wi = next((x for x in ids if x.startswith("WI-")), None)
+            if not wi:
+                continue
+            m = re.search(r"\d+", cells[0])
+            waves[wi] = (int(m.group()) if m else n, i)
+            if wi not in items:
+                self.add(sev, bl, "order", f"{wi} is in the delivery order but has no work item", i)
+        for wi, d in items.items():
+            if wi not in waves:
+                self.add(sev, bl, "order", f"{wi} is missing from the delivery order", sec.start)
+                continue
+            for dep in d.fm.get("depends_on") or []:
+                if isinstance(dep, str) and dep in waves and waves[dep][0] >= waves[wi][0]:
+                    self.add(sev, bl, "order", f"{wi} (wave {waves[wi][0]}) must come after its dependency "
+                             f"{dep} (wave {waves[dep][0]})", waves[wi][1])
+
+    def deferred_requirements(self):
+        """R IDs explicitly deferred in a backlog Coverage table row (the row mentions 'deferred')."""
+        out = set()
+        for bl in (d for d in self.docs if d.type == "backlog"):
+            sec = next((s for s in bl.sections if s.level == 2 and s.title == "Coverage"), None)
+            if not sec:
+                continue
+            for i in range(sec.start + 1, sec.end):
+                s = bl.lines[i]
+                if s.strip().startswith("|") and re.search(r"\bdeferred\b", s, re.I):
+                    out.update(r for r in ID_RE.findall(s) if prefix_of(r) == "R")
+        return out
 
     def check_acceptance_criteria(self, doc: Doc):
         sev = self.soft(doc)
@@ -686,14 +796,16 @@ class Lab:
                     self.add("error", d, "phase", f"{p['id']} is complete but artifact status is '{d.status}'")
         # coverage: every requirement covered by ≥1 work item once planning is reached
         if cur_i >= ids.index("4-planning") and self.work_items():
-            covered = set()
+            covered = self.deferred_requirements()
             for d in self.work_items():
                 if d.status != "superseded":
                     covered.update(d.fm.get("traces") or [])
+            backlog_strict = any(d.type == "backlog" and d.strict for d in self.docs)
             for id_, (doc, i, _) in self.defs.items():
                 if prefix_of(id_) == "R" and id_ not in covered:
-                    sev = "error" if cur_i > ids.index("4-planning") else "warning"
-                    self.add(sev, doc, "coverage", f"{id_} is not covered by any work item", i)
+                    sev = "error" if (cur_i > ids.index("4-planning") or backlog_strict) else "warning"
+                    self.add(sev, doc, "coverage",
+                             f"{id_} is not covered by any work item (or marked deferred in the backlog Coverage table)", i)
 
     def run(self):
         if not self.load():
@@ -705,6 +817,7 @@ class Lab:
         self.check_traces_and_refs()
         self.check_links()
         self.check_work_items()
+        self.check_backlog()
         self.check_phases()
 
 
@@ -953,6 +1066,8 @@ def cmd_gate(args):
         return 1
     fids = [a for a in (args.artifacts or "").split(",") if a]
     tokens, problems, plan = [], [], []
+    if args.decision in GATE_APPROVALS:
+        problems += item_approval_problems(root, fids)
     for fid in fids:
         p = find_by_id(root, fid)
         if not p:
@@ -998,6 +1113,128 @@ def cmd_gate(args):
     return 1 if errors else 0
 
 
+def item_approval_problems(root: Path, fids, drafts_ok=False):
+    """Work items may be approved only with a current PASS/CONCERNS readiness record; risk-flagged items alone."""
+    wis = [f for f in fids if f.startswith("WI-")]
+    if not wis:
+        return []
+    lab = Lab(root)
+    lab.run()
+    problems = []
+    for fid in wis:
+        doc = lab.by_file_id.get(fid)
+        if not doc or doc.type != "work-item":
+            problems.append(f"{fid}: no work item with this id")
+            continue
+        rr = lab.records(fid, "readiness")
+        if not rr or rr[-1].fm.get("verdict") not in READY_VERDICTS:
+            problems.append(f"{fid}: latest readiness record is not PASS/CONCERNS — run /ai-lab:check-readiness")
+        elif lab.stale_basis(doc, rr[-1]):
+            problems.append(f"{fid}: readiness basis changed ({', '.join(lab.stale_basis(doc, rr[-1]))}) — review again")
+        if (doc.fm.get("risk_flags") or []) and len(fids) > 1:
+            problems.append(f"{fid}: risk_flags {doc.fm.get('risk_flags')} — approve it alone (approve-items --items {fid})")
+        allowed = ("draft", "in-review") if drafts_ok else ("in-review",)
+        if doc.status not in allowed:
+            problems.append(f"{fid}: status is {doc.status}, must be {' or '.join(allowed)}")
+    return problems
+
+
+def cmd_approve_items(args):
+    root = Path(args.root)
+    state = root / "state.md"
+    words = (args.words or "").strip()
+    if not words:
+        print("refused: --words must quote the owner's answer", file=sys.stderr)
+        return 1
+    fids = [a for a in args.items.split(",") if a]
+    if not fids or any(not f.startswith("WI-") for f in fids):
+        print("refused: --items takes work-item ids only (WI-nnn,...)", file=sys.stderr)
+        return 1
+    problems = item_approval_problems(root, fids, drafts_ok=True)
+    paths = []
+    for fid in fids:
+        p = find_by_id(root, fid)
+        if not p:
+            continue
+        _, body, _ = split_front_matter(p.read_text(encoding="utf-8"))
+        if "{{" in body:
+            problems.append(f"{fid}: placeholders left")
+        if CLARIFY_RE.search(body):
+            problems.append(f"{fid}: [NEEDS CLARIFICATION] markers left")
+        paths.append((fid, p))
+    if problems:
+        print("refused:\n" + "\n".join(f"- {x}" for x in problems), file=sys.stderr)
+        return 1
+    tokens = []
+    for fid, p in paths:
+        fm, _, _ = split_front_matter(p.read_text(encoding="utf-8"))
+        ver = str(fm.get("version", "0.1"))
+        ver = ver if VERSION_RE.match(ver) and int(ver.split(".")[0]) >= 1 else "1.0"
+        set_front_matter(p, {"status": "approved", "version": ver, "last_updated": today()})
+        tokens.append(f"{fid}@{ver}")
+    row = f"| {args.gate} | {today()} | approved | {', '.join(tokens)} | \"{words.strip(chr(34))}\" |"
+    state.write_text(state.read_text(encoding="utf-8").rstrip("\n") + "\n" + row + "\n", encoding="utf-8")
+    set_front_matter(state, {"last_updated": today()})
+    lab = Lab(root)
+    lab.run()
+    errors = [f for f in lab.findings if f.severity == "error"]
+    for f in errors:
+        print(f"ERROR {f.where} [{f.code}] {f.message}")
+    print(f"recorded {row}\nlab_check {len(errors)} error(s)")
+    return 1 if errors else 0
+
+
+def cmd_basis(args):
+    lab = Lab(Path(args.root))
+    lab.run()
+    out = {}
+    for fid in args.items:
+        doc = lab.by_file_id.get(fid)
+        if not doc or doc.type != "work-item":
+            print(f"no work item {fid}", file=sys.stderr)
+            return 1
+        out[fid] = lab.basis(doc)
+    for fid, b in out.items():
+        print(f"{fid}: [{', '.join(b)}]")
+    return 0
+
+
+def cmd_jit(args):
+    """Just-in-time readiness: may this item start now? Exit 0 READY, 1 NOT READY."""
+    lab = Lab(Path(args.root))
+    lab.run()
+    doc = lab.by_file_id.get(args.item)
+    if not doc or doc.type != "work-item":
+        print(f"NOT READY {args.item}\n- no work item with this id")
+        return 1
+    reasons = []
+    fm = doc.fm
+    if doc.status != "approved":
+        reasons.append(f"status is {doc.status} (must be approved) → /ai-lab:check-readiness {args.item}")
+    if fm.get("execution") not in ("todo", "rejected"):
+        reasons.append(f"execution is {fm.get('execution')} (must be todo, or rejected for rework)")
+    rr = lab.records(args.item, "readiness")
+    if not rr or rr[-1].fm.get("verdict") not in READY_VERDICTS:
+        reasons.append(f"no PASS/CONCERNS readiness record → /ai-lab:check-readiness {args.item}")
+    else:
+        stale = lab.stale_basis(doc, rr[-1])
+        if stale:
+            reasons.append(f"linked artifacts changed since readiness ({', '.join(stale)}) → /ai-lab:check-readiness {args.item}")
+    items = {d.fm.get("id"): d for d in lab.work_items()}
+    for dep in fm.get("depends_on") or []:
+        if isinstance(dep, str) and dep.startswith("WI-"):
+            ex = items[dep].fm.get("execution") if dep in items else "missing"
+            if ex != "accepted":
+                reasons.append(f"dependency {dep} is {ex} (must be accepted)")
+    own = [f for f in lab.findings if f.severity == "error" and f.where.split(":")[0] == doc.rel]
+    reasons += [f"lab_check [{f.code}] {f.message}" for f in own]
+    if reasons:
+        print(f"NOT READY {args.item}\n" + "\n".join(f"- {r}" for r in reasons))
+        return 1
+    print(f"READY {args.item} — basis [{', '.join(lab.basis(doc))}]")
+    return 0
+
+
 def cmd_summary(args):
     root = Path(args.root)
     state = root / "state.md"
@@ -1008,7 +1245,7 @@ def cmd_summary(args):
     print("## State")
     for k, v in (fm or {}).items():
         print(f"{k}: {', '.join(v) if isinstance(v, list) else v}")
-    rows = [line for line in body.splitlines() if line.startswith("| GATE")]
+    rows = [line for line in body.splitlines() if line.startswith(("| GATE", "| READY"))]
     print("\n## Last gate-log rows")
     print("\n".join(rows[-3:]) if rows else "(none)")
     lab = Lab(root)
@@ -1070,11 +1307,23 @@ def main(argv=None):
     g.add_argument("--next-phase")
     g.add_argument("--next-action")
     g.add_argument("--root", default="docs/lab")
+    ai = sub.add_parser("approve-items", help="approve ready work items outside a phase gate")
+    ai.add_argument("--items", required=True, help="comma-separated WI ids (a risk-flagged item alone)")
+    ai.add_argument("--words", required=True, help="the owner's answer, verbatim")
+    ai.add_argument("--gate", default="READY", help="gate-log label (default READY)")
+    ai.add_argument("--root", default="docs/lab")
+    b = sub.add_parser("basis", help="id@version of the artifacts work items rely on")
+    b.add_argument("items", nargs="+")
+    b.add_argument("--root", default="docs/lab")
+    j = sub.add_parser("jit", help="may this item start now? exit 0 READY / 1 NOT READY")
+    j.add_argument("item")
+    j.add_argument("--root", default="docs/lab")
     args = ap.parse_args(argv)
     try:
         return {"check": cmd_check, "render": cmd_render, "items": cmd_items,
                 "impact": cmd_impact, "next-id": cmd_next_id, "summary": cmd_summary,
-                "set": cmd_set, "open-gate": cmd_open_gate, "gate": cmd_gate}[args.cmd](args)
+                "set": cmd_set, "open-gate": cmd_open_gate, "gate": cmd_gate,
+                "approve-items": cmd_approve_items, "basis": cmd_basis, "jit": cmd_jit}[args.cmd](args)
     except Exception as exc:  # noqa: BLE001
         print(f"lab_check internal error: {exc!r}", file=sys.stderr)
         return 2

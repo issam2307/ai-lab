@@ -1,0 +1,70 @@
+---
+name: check-readiness
+description: Check AI LAB work items against the Definition of Ready - run lab_check, have the readiness-reviewer agent judge each item (could an executor deliver it using only what it links, without inventing a decision?), record a readiness verdict per item, and on the owner's explicit approval mark ready items approved. Also the just-in-time check before an item starts (approved, readiness still current, dependencies accepted). Use when the owner asks whether items are ready, to approve work items, or before starting an item. Arguments - WI ids, "all", or "jit WI-nnn". Do not use to write or split items (use /ai-lab:plan) or to accept delivered work (use /ai-lab:review-acceptance).
+argument-hint: "[WI-nnn … | all | jit WI-nnn]"
+allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *)
+---
+
+# AI LAB — check-readiness
+
+`LAB` = `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py` — type it unquoted, exactly as written.
+Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — `sizing.md`, `question-protocol.md`, `failure-behavior.md`, `status-rules.md`, `artifact-contract.md` (§8).
+
+## Requires
+| Input | Condition |
+|---|---|
+| `docs/lab/state.md` | phase `4-planning` or later |
+| `docs/lab/04-plan/quality.md` | exists |
+| Work items named in `$ARGUMENTS` | exist |
+
+Otherwise stop with the `BLOCKED` report.
+
+**Modes** (from `$ARGUMENTS`):
+- `jit WI-nnn` → **JIT mode** (step J).
+- `WI-nnn …` → review those items. `all` or empty → every item with `status: draft` or `in-review`, plus approved items whose readiness is stale (`stale-readiness` warning).
+- **Called from `/ai-lab:plan`** ("plan mode") → steps 1–4 only: no approval question, GATE-4 approves the items.
+
+## Procedure
+
+### 1. Mechanical check
+`LAB check`. Item errors (S2–S8, links, traces) are fixed before any agent is spent: in plan mode they go back to the planner; otherwise list them with the fix (`/ai-lab:plan` before GATE-4, `/ai-lab:change-request` after) and drop those items from this run.
+
+### 2. Review
+Invoke **`ai-lab:readiness-reviewer`** (Agent tool, `subagent_type: "ai-lab:readiness-reviewer"`) with at most 8 items per call (several calls in parallel for more):
+> Tier: <tier>. Profiles: <list>. Items: <paths>. lab_check output: <paste the lines about these items, or "clean">. Judge each item and return your report in your fixed output format.
+
+### 3. Record
+For each item: `LAB basis <WI-nnn> [<WI-nnn> …]` (several items in one call), then write `docs/lab/reviews/<WI-nnn>-readiness-<n>.md` from `${CLAUDE_PLUGIN_ROOT}/templates/review.md` (kind `readiness`, `n` = next free number for that item, `reviewer: ai-lab:readiness-reviewer`, `basis:` the list printed for that item, verdict and findings from the report). Records are append-only: a re-review is a new record, never an edit.
+
+### 4. Present
+One table: item · verdict · top finding · fix with. Then the summary line. FAIL items cannot be approved; CONCERNS items can, with the concern named in the approval question.
+
+### 5. Approve (standalone mode only)
+Ask with `AskUserQuestion`:
+- One question for all PASS and CONCERNS items **without** `risk_flags` (multiSelect: the items to approve; CONCERNS items say their concern in the option description).
+- **One question per item with `risk_flags`** — Approve · Not yet — naming its flags and its Rollback in one line. Risk-flagged items get the owner's explicit approval individually (`sizing.md`, per-item escalation).
+Record only what the owner selected, with their words:
+- `LAB approve-items --items <WI-a,WI-b> --words "<owner's answer, verbatim>"` for the multiSelect answer;
+- `LAB approve-items --items <WI-x> --words "…"` once per approved risk-flagged item.
+Unselected items stay as they are. Never approve an item by inference.
+
+### J. JIT mode (before an item starts)
+1. `LAB jit <WI-nnn>`.
+2. `READY` → reply in one line and stop. Nothing is written.
+3. `NOT READY` only because linked artifacts changed since readiness → run steps 2–4 for this one item. A new PASS/CONCERNS record with the current `basis` clears it (the item stays approved; its text did not change). A FAIL means the item must change → `/ai-lab:change-request`; do not start it.
+4. `NOT READY` for any other reason (dependency not accepted, not approved, item errors) → reply with the reasons and the skill that fixes each. Do not start the item.
+
+### 6. Report
+At most 6 lines: verdicts, items approved (and by which answer), items still blocked and the fix for each, next command (`LAB summary` → the next startable item, or `/ai-lab:plan` to fix FAIL items).
+
+## Output contract
+| File | Written | Notes |
+|---|---|---|
+| `docs/lab/reviews/<WI>-readiness-<n>.md` | one per reviewed item | record with `basis` |
+| item front-matter `status`, `version` | by `LAB approve-items` only | standalone mode, on the owner's answer |
+| `docs/lab/state.md` gate log | by `LAB approve-items` | `READY` rows |
+
+## Stop conditions
+- No `quality.md` or no items → `BLOCKED`: run `/ai-lab:plan`.
+- Reviewer blocked → report what it needs, stop.
+- The owner approves nothing → record nothing; report the items left in draft.

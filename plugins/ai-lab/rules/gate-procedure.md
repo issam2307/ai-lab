@@ -20,5 +20,6 @@ Every phase skill ends with this procedure. `LAB` = the checker command defined 
    | Go with conditions (GATE-1) | record the conditions in the artifact first, then `go-with-conditions` | next phase |
    | Reject | `rejected` (artifacts back to `draft`) | — |
    | No-go (GATE-1) | `no-go` (state `done`; restart only through `change-request`) | — |
+   **Work items** in `--artifacts` must have a current PASS/CONCERNS readiness record; a risk-flagged item is never in a multi-artifact row — approve it first, alone, with `LAB approve-items --items <WI> --gate GATE-n --words "…"`.
 7. **Skip.** A phase listed as `skippable` for the tier may be skipped only by asking the owner explicitly: `LAB gate GATE-n --decision skipped --words "…" --next-phase <phase after it>`.
 8. **Superseding an earlier decision.** When work in this phase changes a decision recorded in an already-approved artifact (a kill criterion, a condition, a scope line), do not edit that artifact. Write a line `Supersedes: <ID or file#anchor> — <new rule>` in this phase's artifact, list it under "Decisions made" in the gate summary, and make sure the owner's gate answer confirms it. Changes outside the current phase's flow go through `change-request`.

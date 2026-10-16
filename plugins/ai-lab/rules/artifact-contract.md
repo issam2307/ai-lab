@@ -49,7 +49,7 @@ Every file starts with a YAML front-matter block. Only this YAML subset is allow
 
 **Work items** add: `profile` (one profile name), `epic` (`EP-nn` or `none`), `traces` (≥1 `R-nnn`/`NFR-nnn`), `kind` (`new` | `modify` | `fix`), `execution` (`todo` | `in-progress` | `delivered` | `accepted` | `rejected`), `risk_flags` (subset of `irreversible`, `intent-gap`, `wide-footprint`, `personal-data`, `money`, `external-party`), `files` (list of paths), `size` (`S` | `M`).
 
-**Records** (`review`, `evidence`): `id`, `type`, `subject` (the ID reviewed), `kind` (`readiness` | `acceptance` | `gate` | `audit` | `challenge`), `verdict`, `date`. Records are append-only and have no `status`.
+**Records** (`review`, `evidence`): `id`, `type`, `subject` (the ID reviewed), `kind` (`readiness` | `acceptance` | `gate` | `audit` | `challenge`), `verdict`, `date`. Readiness records add `basis` — the `id@version` list printed by `lab_check.py basis <WI>` at review time. Records are append-only and have no `status`.
 
 ## 3. Inline IDs
 
@@ -64,7 +64,7 @@ Every file starts with a YAML front-matter block. Only this YAML subset is allow
 | `KC-nn` kill criterion | challenge / discovery | — |
 | `RISK-nnn` | risks (brief at Lite) | — |
 | `T-nnn` threat | threat-model | `NFR`, `ADR` or `RISK` |
-| `EP-nn` epic, `MS-nn` milestone | backlog | `EP` → `R` or `NFR` |
+| `EP-nn` epic, `MS-nn` milestone | backlog | `EP` → `R` or `NFR`; `MS` → `G` or `M` |
 
 An inline ID is **defined** where it is the first cell of a table row (`| R-004 | … |`) or starts a heading (`### R-004 …`). It is **referenced** anywhere else. The row (or the section up to the next heading of same or higher level) is the definition's scope for the "must reference" rule.
 
@@ -122,7 +122,7 @@ Body: `## Gate log` table, append-only:
 
 `| Gate | Date | Decision | Artifacts (id@version) | Owner's words |`
 
-Decision is one of `approved`, `approved-with-changes`, `go-with-conditions`, `rejected`, `skipped`, `no-go`, `tier-change`. Rows are appended only by `lab_check.py gate`. Every `approved` artifact's `id@version` must appear in an `approved` or `approved-with-changes` row.
+Decision is one of `approved`, `approved-with-changes`, `go-with-conditions`, `rejected`, `skipped`, `no-go`, `tier-change`. Rows are appended only by `lab_check.py gate` and `lab_check.py approve-items` (work items approved outside a phase gate; label `READY`). Every `approved` artifact's `id@version` must appear in an `approved` or `approved-with-changes` row.
 
 ## 8. Working with artifacts
 

@@ -90,7 +90,8 @@
       "skill": "plan",
       "required": {
         "lite": [
-          "04-plan/quality.md"
+          "04-plan/quality.md",
+          "04-plan/backlog.md"
         ],
         "standard": [
           "04-plan/quality.md",
