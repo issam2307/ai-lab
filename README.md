@@ -62,13 +62,25 @@ claude plugin install ai-lab@ai-lab --scope project
 
 ## 4. Optional: automatic lesson promotion
 
-`/ai-lab:retrospective` can append lessons that concern AI LAB itself to `docs/lessons/inbox.md` in your local clone of this repo. To turn that on, tell the plugin where the clone is:
+`/ai-lab:retrospective` can append lessons that concern AI LAB itself to `docs/lessons/inbox.md` in your local clone of this repo. To turn that on, tell the plugin where the clone is. The easiest way is during install, as part of step 2 of section 1:
+
+```bash
+claude plugin install ai-lab@ai-lab --scope project --config lab_repo_path=/home/issam/dev/AI-Lab
+```
+
+If the plugin is already installed, use this instead:
 
 ```bash
 echo '{"lab_repo_path": "/home/issam/dev/AI-Lab"}' | claude plugin configure ai-lab@ai-lab --values-stdin
 ```
 
-You can also set it in Claude Code with `/plugin configure ai-lab@ai-lab`. Leave it empty if you prefer to copy lessons by hand.
+You can also set it in Claude Code with `/plugin configure ai-lab@ai-lab`.
+
+Good to know:
+- The value is saved in your **user** settings (`~/.claude/settings.json` → `pluginConfigs`), so you set it once per machine and every project uses it.
+- `configure` only works while the plugin is installed in at least one place.
+- Uninstalling the plugin from its **last** project erases the value, so set it again on the next install.
+- Leave it empty if you prefer to copy lessons by hand.
 
 ---
 
