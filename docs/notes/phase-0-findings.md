@@ -89,3 +89,10 @@ Not fully verified: the agent and skill field tables came from truncated page fe
   - Other options are Node, or no script with LLM-only checks.
 - **Q3.** Do you accept the narrower brownfield scope from 3.1?
 - **Q4.** Is the layout in 1.1 fine? The repo becomes the marketplace `ai-lab`, the plugin sits at `plugins/ai-lab/`, and you install it with `claude plugin marketplace add issam2307/ai-lab`.
+
+## 5. Owner decisions (2026-10-16)
+
+- Q1: AI LAB skills invoke their agents by full name (`ai-lab:<agent>`); global agents stay for non-AI-LAB projects. Additional rule from the owner: **only the main-thread orchestrator spawns agents** — no AI LAB agent and no generated execution agent gets the `Agent` tool.
+- Q2: integrity script in Python 3, stdlib only.
+- Q3: narrow brownfield scope accepted.
+- Q4: layout accepted — repo is marketplace `ai-lab`, plugin in `plugins/ai-lab/`.
