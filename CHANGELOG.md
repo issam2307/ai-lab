@@ -1,17 +1,18 @@
 # Changelog
 
-All notable changes to AI LAB. Versions follow `plugins/ai-lab/.claude-plugin/plugin.json`; installed copies update only on a version bump.
+All notable changes to AI LAB. Versions follow `plugins/ai-lab/.claude-plugin/plugin.json`; installed copies update only when that version changes. Artifact-format changes carry a **Migration** section.
 
 ## [Unreleased] — 0.1.0-dev
 
 ### Added
-- Marketplace `ai-lab` (`.claude-plugin/marketplace.json`) and plugin manifest with `userConfig.lab_repo_path`.
-- Artifact contract (`rules/artifact-contract.md`), tier requirements (`rules/tiers.json`), gate procedure, sizing rules, question protocol, status rules, failure behavior.
-- Templates for every artifact type (24), with tier and profile blocks.
+- Marketplace manifest (`.claude-plugin/marketplace.json`, marketplace `ai-lab`) and plugin manifest (`plugins/ai-lab/.claude-plugin/plugin.json`) with `userConfig.lab_repo_path`.
+- Artifact contract (`rules/artifact-contract.md`), per-tier phase requirements (`rules/tiers.json`), gate procedure, sizing rules, question protocol, status rules, failure behavior.
+- 24 artifact templates with tier and profile blocks.
 - Profiles: `saas`, `genai-pipeline`, `digital-product`, `automation`.
-- `scripts/lab_check.py`: `check`, `render`, `items`, `impact`, `next-id`; 31 mutation tests.
+- `scripts/lab_check.py` (stdlib Python): `check`, `render`, `items`, `impact`, `next-id`; 31 mutation tests in `tests/checker/`.
+- README covering install (new and existing projects), update, daily usage, uninstall.
 
-### Planned
+### Pending
 - Phase 3: `start`, `status`, `discover`, `define`; agents `idea-challenger`, `gap-auditor`.
 - Phase 4: `design`, `plan`, `check-readiness`; agents `solution-architect`, `backlog-planner`, `readiness-reviewer`.
 - Phase 5: `generate-team`, `review-acceptance`, `change-request`, `onboard`; agents `acceptance-reviewer`, `codebase-analyst`.
