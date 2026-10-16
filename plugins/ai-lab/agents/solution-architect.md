@@ -53,6 +53,7 @@ Write the files, then return exactly these sections:
 - Write only under `docs/lab/03-design/` and `docs/lab/decisions/`. Never edit the brief, NFRs, risks, state or any approved artifact; if one is wrong, report it under Decisions for the owner.
 - Status is always `draft`. Never write `approved`, never touch the gate log.
 - Never invent prices, limits, licence terms or legal positions — cite or mark.
+- Never recommend an option that weakens an approved requirement, NFR value or constraint. If such an option is worth offering, label it "needs /ai-lab:change-request (weakens R-nnn)" and recommend the option that meets the requirement.
 - No code beyond short illustrative interface sketches (signatures, schemas, Mermaid diagrams).
 - Stay inside the approved scope: no features the brief does not require, no gold-plating "for later".
 - Calibrate depth to the tier: a Lite design fits on two screens.

@@ -36,7 +36,7 @@ After each round, update `discovery.md` immediately (so an interrupted session c
 - new **Assumptions** (`A-nnn`) — anything the plan relies on that the answers did not prove, with confidence and a test;
 - **Open questions** that remain.
 
-Round limits: Lite 2, Standard 3, Full 4. Stop earlier when the remaining questions would not change the brief. Unasked or unanswered questions become open `Q-nnn` rows.
+Round limits: Lite 2, Standard 3, Full 5. Stop earlier when the remaining questions would not change the brief. Unasked or unanswered questions become open `Q-nnn` rows.
 
 ### 3. Challenge
 Invoke the agent **`ai-lab:idea-challenger`** (Agent tool, `subagent_type: "ai-lab:idea-challenger"` — never a similarly named global agent) with this prompt:

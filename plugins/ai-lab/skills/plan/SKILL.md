@@ -46,10 +46,12 @@ Show the owner, in ≤ 15 lines: items by wave (ID, title, size, flags), milesto
 - every **coverage gap**: deliver (another item) · defer (`deferred — Q-nnn` in Coverage, plus a `Supersedes:` line in the backlog if the brief had it in scope) · drop through `/ai-lab:change-request`. Deferring an in-scope requirement is the owner's call, never yours.
 - Full tier: the milestone cut, if the planner proposed alternatives.
 Record each answer as a `Q-nnn` row (`LAB next-id Q`) in the backlog's **Planning decisions** table, and apply it through the planner's revise pass (step 6).
+Implementation details the planner fixed *inside* the design's boundaries (a function signature, a file name, a message text) stay in the items as "Planner decisions" — the readiness review checks them, the owner sees them at GATE-4. Anything that changes an approved artifact (a design rule, a DoR timing, an NFR verification) is a `Supersedes:` question under `gate-procedure.md` step 8 — never "stated and not contested".
 
 ### 6. Readiness on every item
 Follow `${CLAUDE_PLUGIN_ROOT}/skills/check-readiness/SKILL.md` steps 1–4 in **plan mode** on all items (no approval question). Then:
-- FAIL and CONCERNS findings, owner changes from step 5 → **one** planner `revise` pass with the full list, then re-review only the changed items (pass 2).
+- **Before revising**, show the verdict table and ask one multiSelect question: which CONCERNS items to accept as they are (each option names its concern). Accepted CONCERNS items are not revised and not re-reviewed.
+- FAIL items, the blocker/major findings of the CONCERNS items the owner did not accept, and owner changes from step 5 → **one** planner `revise` pass with that list, then re-review only the items whose text changed (pass 2). Any edit to an item makes its readiness record stale (`lab_check` shows `(stale)`): only items with a current PASS/CONCERNS record can be approved.
 - After pass 2, anything still not PASS goes to the owner as **one** decision (`gate-procedure.md` step 2): fix now yourself · approve as CONCERNS (CONCERNS only — a FAIL item is never approved) · leave the item in draft (it is excluded from GATE-4 and its requirement shows as a coverage gap until fixed).
 
 ### 7. GATE-4

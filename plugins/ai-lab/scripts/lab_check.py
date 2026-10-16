@@ -20,6 +20,7 @@ Exit codes: 0 ok, 1 errors found (check) or bad input, 2 internal error.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import datetime as _dt
 import json
 import os
@@ -616,11 +617,12 @@ class Lab:
                 if flags and self.approval_row_size.get(token, 1) > 1:
                     self.add("error", doc, "risk-approval",
                              f"risk_flags {flags}: must be approved alone in its own gate-log row (approve-items)")
-                if fm.get("execution") in ("todo", "rejected") and rr:
-                    stale = self.stale_basis(doc, rr[-1])
-                    if stale:
-                        self.add("warning", doc, "stale-readiness",
-                                 "readiness basis changed: " + ", ".join(stale) + " — rerun /ai-lab:check-readiness")
+            rr_all = self.records(fid, "readiness")
+            if rr_all and fm.get("execution") in ("todo", "rejected"):
+                stale = self.stale_basis(doc, rr_all[-1])
+                if stale:
+                    self.add("warning", doc, "stale-readiness",
+                             "readiness review is stale: " + ", ".join(stale) + " — rerun /ai-lab:check-readiness")
             kind = fm.get("kind")
             if kind in ("modify", "fix"):
                 sec = next((s for s in doc.sections if s.level == 2 and s.title == "Behavior"), None)
@@ -674,7 +676,14 @@ class Lab:
             if isinstance(dep, str) and not dep.startswith("WI-"):
                 add(self.by_file_id.get(dep.split("#")[0]))
         add(self.by_file_id.get("quality"))
-        return sorted(out)
+        return sorted(out) + [f"{doc.fm.get('id')}#{self.fingerprint(doc)}"]
+
+    @staticmethod
+    def fingerprint(doc: Doc):
+        """Hash of the item's own content, ignoring keys that gates and execution change."""
+        keep = {k: v for k, v in sorted(doc.fm.items()) if k not in ("status", "version", "last_updated", "execution")}
+        text = json.dumps(keep, sort_keys=True) + "\n" + "\n".join(l.rstrip() for l in doc.lines).strip()
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()[:8]
 
     def stale_basis(self, doc: Doc, record: Doc):
         recorded = record.fm.get("basis") or []
@@ -683,9 +692,16 @@ class Lab:
         def major(tok):  # first approval (0.x → 1.0) changes no content; later changes bump MAJOR
             v = tok.split("@")[-1]
             return max(1, int(v.split(".")[0])) if VERSION_RE.match(v) else v
-        cur = {t.split("@")[0]: t for t in self.basis(doc)}
-        old = {t.split("@")[0]: t for t in recorded}
-        return [f"{old[k]} → {cur[k]}" for k in sorted(old) if k in cur and major(cur[k]) != major(old[k])]
+        cur_all = self.basis(doc)
+        own = f"{doc.fm.get('id')}#"
+        stale = []
+        rec_own = next((t for t in recorded if t.startswith(own)), None)
+        cur_own = next(t for t in cur_all if t.startswith(own))
+        if rec_own != cur_own:
+            stale.append(f"{doc.fm.get('id')} text changed since this review")
+        cur = {t.split("@")[0]: t for t in cur_all if "@" in t}
+        old = {t.split("@")[0]: t for t in recorded if "@" in t}
+        return stale + [f"{old[k]} → {cur[k]}" for k in sorted(old) if k in cur and major(cur[k]) != major(old[k])]
 
     def check_backlog(self):
         backlogs = [d for d in self.docs if d.type == "backlog"]
@@ -868,13 +884,9 @@ def cmd_render(args):
 
 def cmd_items(args):
     lab = Lab(Path(args.root))
-    if not lab.load():
+    if not lab.root.is_dir():
         return 1
-    lab.check_state()
-    for d in lab.docs:
-        fid = d.fm.get("id") if d.fm else None
-        if fid:
-            lab.by_file_id.setdefault(fid, d)
+    lab.run()
     items = {d.fm.get("id"): d for d in lab.work_items()}
     rows = []
     for id_, d in sorted(items.items()):
@@ -885,7 +897,7 @@ def cmd_items(args):
         rows.append({
             "id": id_, "title": title.split(":", 1)[-1].strip(), "status": d.status,
             "execution": d.fm.get("execution"), "depends_on": deps, "deps_accepted": deps_ok,
-            "readiness": rr[-1].fm.get("verdict") if rr else None,
+            "readiness": (rr[-1].fm.get("verdict") + (" (stale)" if lab.stale_basis(d, rr[-1]) else "")) if rr else None,
             "startable": d.status == "approved" and d.fm.get("execution") == "todo" and deps_ok,
             "risk_flags": d.fm.get("risk_flags") or [], "path": d.rel,
         })

@@ -12,6 +12,7 @@ files written), permission denials, and the final text.
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -21,7 +22,7 @@ ALLOWED = ["Skill", "Agent", "WebSearch", "WebFetch", "Read", "Glob", "Grep",
            "Bash(python3:*)", "Bash(git log:*)", "Bash(git rev-parse:*)", "Bash(ls:*)"]
 
 PREAMBLE = """DRY RUN — headless test of the AI LAB plugin. No human is attached, so AskUserQuestion is unavailable.
-Whenever a skill tells you to ask the owner something (including gate approvals), do NOT answer for the owner and do NOT assume an answer: print the questions exactly as you would ask them — numbered, each with its options, the recommended option marked "(Recommended)", and the one-line "why it matters" — under a heading `## OWNER QUESTIONS`, then END YOUR TURN immediately. The owner's answers arrive in the next message. Everything else proceeds exactly as the skill says.
+Whenever a skill tells you to ask the owner something (including gate approvals), do NOT answer for the owner and do NOT assume an answer: print the questions exactly as you would ask them — numbered, each with its options (marking "(Recommended)" or "(Likely — …)" exactly as the question protocol says), the one-line "why it matters", and multiSelect noted where it applies — under a heading `## OWNER QUESTIONS`, then END YOUR TURN immediately. The owner's answers arrive in the next message. Everything else proceeds exactly as the skill says.
 
 """
 
@@ -77,6 +78,13 @@ def main():
             denials = ev.get("permission_denials", []) or []
             cost = ev.get("total_cost_usd", 0.0) or 0.0
 
+    # total_cost_usd is cumulative for a resumed session: report this turn's share too
+    prev = 0.0
+    if a.resume and Path(a.log).exists():
+        hits = re.findall(rf"_session {re.escape(a.resume)} · (?:turn \$[0-9.]+ · )?cost \$([0-9.]+)", Path(a.log).read_text())
+        prev = float(hits[-1]) if hits else 0.0
+    turn = max(cost - prev, 0.0)
+
     with open(a.log, "a") as log:
         log.write(f"\n\n---\n## Turn ({'resume ' + a.resume if a.resume else 'new session'})\n\n")
         log.write("### Message\n\n" + Path(a.message_file).read_text().strip() + "\n\n")
@@ -84,10 +92,10 @@ def main():
         if denials:
             log.write("### Permission denials\n\n" + "\n".join(f"- {d.get('tool_name')}: {json.dumps(d.get('tool_input'))[:200]}" for d in denials) + "\n\n")
         log.write("### Reply\n\n" + final.strip() + "\n")
-        log.write(f"\n_session {session} · cost ${cost:.2f} · exit {proc.returncode}_\n")
+        log.write(f"\n_session {session} · turn ${turn:.2f} · cost ${cost:.2f} · exit {proc.returncode}_\n")
 
     print(final)
-    print(f"\n[session={session} cost=${cost:.2f} exit={proc.returncode} calls={len(calls)} denials={len(denials)}]")
+    print(f"\n[session={session} turn_cost=${turn:.2f} session_cost=${cost:.2f} exit={proc.returncode} calls={len(calls)} denials={len(denials)}]")
     if proc.returncode != 0:
         print(proc.stderr[-2000:], file=sys.stderr)
 

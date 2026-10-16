@@ -412,5 +412,17 @@ last_updated: 2026-10-16
             "## Decision\ncron\n\n## Consequences\nnone\n")
         self.assertError("trace")
 
+    def test_item_edit_after_review_makes_readiness_stale(self):
+        self.add_readiness("WI-001")
+        rc, out, _ = run(self.tmp, "items", "--json")
+        self.assertEqual(json.loads(out)[0]["readiness"], "PASS")
+        self.edit(WI, "- Refund messages.", "- Refund messages.\n- Cancellation messages.")
+        self.assertIn("stale-readiness", self.codes("warning"))
+        rc, out, _ = run(self.tmp, "items", "--json")
+        self.assertEqual(json.loads(out)[0]["readiness"], "PASS (stale)")
+        rc, _, err = run(self.tmp, "approve-items", "--items", "WI-001", "--words", "yes")
+        self.assertEqual(rc, 1)
+        self.assertIn("text changed", err)
+
 if __name__ == "__main__":
     unittest.main()

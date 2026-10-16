@@ -81,6 +81,9 @@ Delivery itself (implementing a work item) is **not** an AI LAB skill: it is the
 | `lab_check.py` added | Hard sizing/traceability rules checked by LLM attention alone are not hard rules. |
 | DoR/DoD created in Phase 4 (`plan`), not Phase 5 | Readiness is checked in Phase 4 and needs the DoR; Phase 5 keeps conventions and team generation. |
 | Execution orchestrator is a generated **skill**, not an agent | It must talk to the owner and spawn agents; only the main thread can do both. |
+| *(Phase 4)* Lite keeps a short `backlog.md` (delivery order + coverage) | Dependency order and requirement coverage (including explicit deferrals) are checked mechanically; without a backlog, Lite had no place to record either. |
+| *(Phase 4)* Items are approved at GATE-4 together with the backlog; later items through `check-readiness` (`lab_check.py approve-items`) | One owner question per plan instead of one per item; risk-flagged items still get their own question and row. |
+| *(Phase 4)* Readiness records store a `basis`; JIT readiness compares it (`lab_check.py jit`) | Makes "linked anchors unchanged" mechanical: a MAJOR version change of any linked artifact makes the readiness stale. |
 
 **Net:** 7 agents, 13 skills (brief proposed 7 + 15).
 
@@ -143,7 +146,7 @@ docs/lab/
 └── 07-delivery/release-<version>.md, retro-<n>.md
 ```
 
-Lite tier uses: `state.md`, `intake.md`, `discovery.md` (with challenge section), `brief.md` (one page, with risks section instead of `risks.md`), `quality.md`, `items/`, `07-delivery/release-*.md` + `retro-*.md`.
+Lite tier uses: `state.md`, `intake.md`, `discovery.md` (with challenge section), `brief.md` (one page, with risks section instead of `risks.md`), `quality.md`, a short `backlog.md` (delivery order and coverage only), `items/`, `07-delivery/release-*.md` + `retro-*.md`.
 
 ### 4.2 Front-matter
 
@@ -241,7 +244,7 @@ Phase 6 loops per item; phases 4–7 can loop per milestone.
 | 1 | discovery (≤2 rounds) with challenge section; KC | discovery, challenge, KC | + competitor scan, challenger re-run on brief in Phase 2 |
 | 2 | one-page brief incl. risks | brief, nfr, risks; gap-auditor | + compliance section mandatory, data-protection assessment if personal data |
 | 3 | skipped unless owner asks (design notes in brief) | design (+ ux by profile), ADRs for structural decisions; gap-auditor | + threat model, ADR for every significant decision |
-| 4 | quality (light DoD), items | quality, backlog, items; readiness on all | + milestones with release criteria |
+| 4 | quality (light DoD), backlog (order + coverage), items; readiness on all | quality, backlog with epics, items; readiness on all | + milestones with release criteria; gap-auditor |
 | 5 | one executor agent + deliver skill | full team per profile | + security reviewer checks in DoD |
 | 6 | lab_check + acceptance review | readiness JIT + acceptance | + NFR evidence per item touching an NFR |
 | 7 | delivery note + short retro | release-readiness + retro | + gap-auditor release audit |
@@ -261,6 +264,7 @@ Phase 6 loops per item; phases 4–7 can loop per milestone.
 - `draft → in-review` by a skill at gate time; `in-review → approved` only in step 5 above; `approved → in-review` only via `change-request` (version bump); `→ superseded` when replaced, keeping the file.
 - `lab_check.py` fails if an `approved` artifact's `id@version` has no gate-log row.
 - Agents only ever write `draft`.
+- A work item is approved only with a PASS/CONCERNS readiness record whose `basis` (the `id@version` of everything it links to) is still current; an item with `risk_flags` is approved alone, in its own gate-log row. Before an item starts, `lab_check.py jit` re-checks approval, readiness basis and dependencies.
 
 ## 6. Profiles
 

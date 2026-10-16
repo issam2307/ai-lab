@@ -6,7 +6,12 @@ version: 0.1
 depends_on: [brief, nfr]
 last_updated: {{YYYY-MM-DD}}
 ---
+<!-- tier: lite -->
+<!-- budget: 140 -->
+<!-- /tier -->
+<!-- tier: standard full -->
 <!-- budget: 220 -->
+<!-- /tier -->
 
 # Solution design — {{project name}}
 
