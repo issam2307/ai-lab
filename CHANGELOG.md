@@ -40,7 +40,8 @@ First release: the whole lifecycle, from intake to retrospective, dry-run on fou
 - Approvals carry a fingerprint (`id@ver#hash`): editing an approved artifact is an error, and gates refuse artifacts that have errors.
 - Skipping a gate is allowed only where `tiers.json` says so (`skippable`, `brownfield_skippable`); `lab_check.py gate` enforces it.
 - Every AI LAB agent runs in the foreground; one shell command per Bash call; sessions never read transcripts or harness logs.
-- Risk flags are set only when the item itself does the risky thing.
+- Risk flags are set only when the item itself does the risky thing; risk-flagged items are approved through multiSelect questions, one option and one gate-log row per item.
+- Readiness at GATE-4 covers the first slice (first milestone, or ≤ 15 items); later waves are reviewed with `check-readiness` before they start.
 - `set` refuses status and version changes on approved files (use `reopen`, or `--cr` to supersede).
 - Approved artifacts missing a section that a newer template added get a `template-drift` warning, not an error.
 
@@ -49,7 +50,7 @@ First release: the whole lifecycle, from intake to retrospective, dry-run on fou
 
 ### Known limitations
 1. **`AskUserQuestion` was not exercised interactively.** All dry-runs were headless (questions printed, answered by a simulated owner). The widget's limits (≤ 4 questions per call, multiSelect) are respected in the skills but untested live. Run one project interactively before relying on it.
-2. **Full tier is expensive.** The Full fixture cost ≈ $75 from intake to a partly written plan (38 of 48 items, no readiness review yet), and nearly every SaaS item carries a `personal-data` flag, so GATE-4 means dozens of individual approvals. Use Full only where the tier rules demand it.
+2. **Full tier is expensive.** The Full fixture cost ≈ $100 from intake to readiness pass 1 on 49 items (GATE-4 not reached), and 46 of 49 SaaS items carry a risk flag (mostly `personal-data`), each approved by its own selection. Use Full only where the tier rules demand it.
 3. **First-pass readiness is weak on large plans.** Comfy (Standard, 27 items reviewed) had 20 FAIL at pass 1. The shared-contracts step that targets the cause was added after that run; it produced 29 contracts on the SaaS outline, but no readiness review has run on it yet. Neither `comfy-standard` nor `saas-full` reached GATE-4 after the fixes (only `etsy-lite` and `brownfield-sales` did).
 4. **Writes under `.claude/` need the owner's permission.** Headless sessions cannot write the generated team at all; interactively, expect permission prompts during `generate-team`.
 5. **Item length.** 11 of 15 Lite items exceeded the 90-line budget (up to 173 lines); budgets are warnings.
@@ -61,7 +62,6 @@ First release: the whole lifecycle, from intake to retrospective, dry-run on fou
 1. One interactive end-to-end run by the owner (validates the question widget and the permission prompts).
 2. Finish `saas-full` (resume `/ai-lab:plan` at step 3b) and `comfy-standard` planning to GATE-4 and measure first-pass readiness with shared contracts.
 3. `lab_check` warning for questions answered in one artifact but shown open in an approved one (L-006).
-4. A cheaper Full-tier readiness path: review items in waves just before they start instead of all at GATE-4.
 5. Group risk-flagged items with the same flags and rollback into one per-group approval question, keeping one gate-log row per item.
 6. Tighten item length: planner self-check against the 90-line budget before returning.
 7. Release audit and NFR-evidence checks at Full were only partly dry-run (the Full fixture stops at planning): run `saas-full` through one milestone.

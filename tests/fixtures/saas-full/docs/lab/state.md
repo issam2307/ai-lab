@@ -9,7 +9,7 @@ profiles: [saas]
 phase: 4-planning
 phase_status: in-progress
 open_gates: []
-next_action: /ai-lab:plan — resume at step 3b (items from the approved outline)
+next_action: /ai-lab:plan — resume at step 6 (pass-1 records written; CONCERNS acceptance asked; then planner revise)
 last_updated: 2026-10-17
 ---
 

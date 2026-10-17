@@ -2139,3 +2139,833 @@ _session fc6bf6e6-5bc4-4061-87ed-a6e8965807ae · turn $4.99 · cost $4.99 · exi
 You've hit your session limit · resets 11:50am (Europe/Paris)
 
 _session fc6bf6e6-5bc4-4061-87ed-a6e8965807ae · turn $5.20 · cost $10.19 · exit 1_
+
+
+---
+## Turn (new session)
+
+### Message
+
+Run the AI LAB plan skill (ai-lab:plan).
+
+### Tool calls
+
+- Skill: skill=ai-lab:plan
+- Bash: python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py summary
+- Glob: {"pattern": "docs/lab/**/*"}
+- Read: /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Bash: python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py render work-item --tier full --profiles saas
+- Read: /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/quality.md
+- Agent: subagent_type=ai-lab:backlog-planner
+- Glob (subagent): {"pattern": "docs/lab/**/*", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scrat
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/rules/sizing.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/profiles/saas.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-038-pilot-billing-page.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-037-reconcile-sends.md
+- Grep (subagent): {"pattern": "^#{2,4} ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/ux.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0002-tenant-isolation-rls.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0006-stripe-billing-per-seat.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0009-environments-backup-restore.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0012-operator-data-return-export.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-002-staging-deploy-pipeline.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-006-error-tracking-alerts.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-007-audit-trail-core.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-008-journal-jobs-storage.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-011-operator-creates-tenant.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-016-audit-log-views.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-019-support-grant-clause.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-033-send-worker.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-036-deliverability-pauses.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-035-brevo-events-bounces.md
+- Grep (subagent): {"pattern": "WI-0(39|40|41|42|43|44|45|46|47|48)", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a
+- Grep (subagent): {"pattern": "WI-0(39|40|41|42|43|44|45|46|47|48)", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-023-import-upload-mapping.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-027-suppression-seed.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-014-user-management-admin-change-email.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-005-tenant-context-rls.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/quality.md
+- Grep (subagent): {"pattern": "^\\| (R-01[6-9]|R-020|R-022) ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21
+- Grep (subagent): {"pattern": "^\\| NFR-0(07|08|12|15|16|18|24|25|26|28|29|30|31|32|35|36|37|39|40) ", "path": "/tmp/claude-1000/-home-iss
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/02-definition/nfr.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/02-definition/brief.md
+- Grep (subagent): {"pattern": "^\\| T-0\\d\\d", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scra
+- Grep (subagent): {"pattern": "^\\| T-0(56|61|63|64)", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061df
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/threat-model.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0001-modular-monolith-single-instance.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0008-code-hosting-ci-supply-chain.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0011-support-mailbox.md
+- Grep (subagent): {"pattern": "read-only|READ_ONLY|account-lifecycle|deleted|tenant", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab
+- Grep (subagent): {"pattern": "CSV|formula|export", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0004-background-jobs-at-most-once-sending.md
+- Grep (subagent): {"pattern": "READ_ONLY|access_state|accessState|read_only|ReadOnly", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/ea
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-031-batch-approval-validity.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-029-batch-preparation.md
+- Grep (subagent): {"pattern": "banner|bandeau|footer|ShellComponent|shell", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215
+- Grep (subagent): {"pattern": "^files:", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-003-web-shell-api-conventions.md
+- Grep (subagent): {"pattern": "/me\\b|GET /me", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scra
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-012-invitation-acceptance-sign-in.md
+- Grep (subagent): {"pattern": "guard|Guard", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratch
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-039-read-only-account-state.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-040-support-grants-sessions.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-041-export-tenant-script.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-042-closure-deletion.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-043-ops-jobs-heartbeats.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-044-retention-file-cleanup.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-045-restore-path.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-046-production-go-live.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-047-load-test.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-048-accessibility-cookie-audit.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-049-read-only-controls.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Grep (subagent): {"pattern": "^", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-039-read-only-account-state.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-039-read-only-account-state.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-040-support-grants-sessions.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-040-support-grants-sessions.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-040-support-grants-sessions.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-039-read-only-account-state.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-039-read-only-account-state.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-049-read-only-controls.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-048-accessibility-cookie-audit.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Edit (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Grep (subagent): {"pattern": "\\{\\{|NEEDS CLARIFICATION", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76
+- Bash: python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py check 2>&1 | grep -v "^WARNING" ; python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py check 2>&1 | grep -c "^WARNING"
+- Bash: python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py check 2>&1 | grep "^WARNING"
+- Grep: {"pattern": "NEEDS CLARIFICATION", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6
+- Read: /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-037-reconcile-sends.md
+- Read: /home/issam/dev/AI-Lab/plugins/ai-lab/rules/question-protocol.md
+- Grep: {"pattern": "PostgreSQL 1\\d|lead_time|domain|renewaldesk\\.|support@|BREVO_API|A-026", "path": "/tmp/claude-1000/-home-
+- Grep: {"pattern": "^risk_flags: \\[.+\\]", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061df
+- Bash: python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py set docs/lab/state.md next_action="/ai-lab:plan — resume at step 5 (owner review of the backlog, round 1 asked)"
+
+### Reply
+
+## Backlog review (step 5): 49 items, 249 h, 0 check errors
+
+All items are drafted: WI-001 to WI-038 from earlier batches, and WI-039 to WI-049 written now.
+
+| Milestone | Items (waves) | Hours | Sizes |
+|---|---|---|---|
+| MS-01 Book in, on staging | WI-001 – WI-026 (waves 1–13) | 137 h | 7 S, 19 M |
+| MS-02 Reminders go out, on staging | WI-027 – WI-037 (waves 14–20) | 59 h | 4 S, 7 M |
+| MS-03 Pilot launch by 2027-04-30 | WI-038 – WI-049 (waves 20–24) | 53 h | 5 S, 7 M |
+
+- **First slice:** WI-001 (wave 1), then WI-002, WI-003 and WI-004 (wave 2), then WI-005 (wave 3), which tests A-017 on staging.
+- **Effort limits:** the total fits the 250 h ceiling (C-02) with 1 h to spare and stays clear of KC-04. The KC-04 halfway mark is WI-001 – WI-024 (127 h).
+- **Risk flags:** 46 of 49 items carry one. Only WI-009's report counted… correction, only **WI-003… ** — precisely, the three unflagged items are WI-034, WI-047 and WI-048. Flagged items are approved one by one at GATE-4.
+- **Coverage gaps:** none. R-001, R-021, R-023 and NFR-034 stay deferred under earlier owner answers.
+- **Changes in this batch:**
+  - WI-039 is split, creating WI-049, because the 8-file limit (S3) forced it. Hours are unchanged.
+  - WI-045 moves from wave 22 to wave 24.
+- **Still open:** 13 `[NEEDS CLARIFICATION]` markers and 3 planner decisions. Round 1 below takes the 5 with the most impact; 11 points remain for rounds 2–3.
+
+## OWNER QUESTIONS
+
+**Round 1 of 3. Single-select unless noted.**
+
+**1. How should WI-039 be split (the 8-file limit forced it)?** *(decision)*
+*Why it matters: it sets how the read-only state (UX-11) is spread over MS-03 items and whether WI-048 changes.*
+- **(a) Keep the split (Recommended).** WI-039 (3.5 h) covers the banner, server-side refusal and Operator actions. The new WI-049 (S, 1.5 h) disables the controls on the 7 broker screens. The 249 h total is unchanged.
+- **(b) Undo the split and fold the control disabling into WI-048.** WI-048 grows to 4.5 h and mixes the audit with feature work.
+- **(c) Server-side refusal only, no disabled controls.** This weakens UX-11, an approved UX rule, and needs a `/ai-lab:change-request`.
+
+**2. What are the production domain, staging hostname, sending subdomain and support address?** *(fact, free text)*
+*Why it matters: WI-002 (first slice) needs the staging hostname for its certificate, and WI-046 needs all four for TLS, SPF/DKIM/DMARC, the support MX and `SUPPORT_ADDRESS`.*
+- Format: `domain=<x.fr>; staging=<host>; sending=<subdomain>; support=<address>`.
+- Not decided yet: WI-002 and WI-046 stay in draft (`[NEEDS CLARIFICATION]`).
+
+**3. Where will the reminder wording and objection-link text signed off by the first legal engagement (C-03, due 2026-10-30) be stored, so WI-028 can link it (DoR R3)?** *(fact)*
+*Why it matters: WI-028 cannot start without it, and the executor must not write legal wording, so it blocks all of MS-02.*
+- **(a)** I will commit the signed-off text to the repository at a path I give (reply with the path).
+- **(b)** It will stay in an external document. Reply with where it is, and I will add a dated copy to the repository before WI-028 starts.
+- **(c)** It is not signed off yet. WI-028 stays in draft until it is.
+
+**4. Who supplies the signed-off texts for WI-018 (DPA, privacy notice with cookie list, sub-processor list, terms of sale), and by when?** *(fact)*
+*Why it matters: WI-018 is in MS-01 (wave 9). The first legal engagement covers only the DPA and the sub-processor list, so the privacy notice and terms of sale have no named source.*
+- **(a)** All four come from the first legal engagement, by 2026-10-30.
+- **(b)** The DPA and sub-processor list come from the first engagement. The privacy notice and terms of sale come from a later engagement: reply with the date.
+- **(c)** I will write the privacy notice and terms of sale myself and have them reviewed. Reply with the date.
+- **(d)** Not known yet. WI-018 stays in draft.
+
+**5. Which PostgreSQL major version will the Scaleway managed database (DB-DEV-S) run?** *(fact)*
+*Why it matters: WI-001, the first item, pins the Testcontainers test database to the production major version, which the design requires but does not name.*
+- **(a)** PostgreSQL 16
+- **(b)** PostgreSQL 17
+- **(c)** Another version (reply with the number)
+- **(d)** Not checked yet. WI-001 stays in draft until the Scaleway console is checked.
+
+---
+**Rounds 2–3 (next message):**
+- Erasing removed users' data in place (WI-044)
+- Which writes are allowed in read-only (WI-039)
+- How long an alert lasts (WI-006)
+- The UX-01 acknowledgement call (WI-010)
+- The Admin name field (WI-014)
+- The allowed `lead_time_days` range (WI-017)
+- Premiums or terms that cannot be read (WI-024)
+- When the HMAC file is created (WI-027)
+- Re-pausing after a lift (WI-036)
+- Where `reconcile-sends` reads Brevo's log (WI-037)
+
+`state.md` is set to resume at step 5. Each answer will be recorded as a `Q-nnn` row in the backlog's Planning decisions and applied through one planner revise pass before the readiness review (step 6).
+
+_session 6f949616-4883-433d-8cc0-e5499baf40aa · turn $8.78 · cost $8.78 · exit 0_
+
+
+---
+## Turn (resume 6f949616-4883-433d-8cc0-e5499baf40aa)
+
+### Message
+
+Round 1 answers:
+1. (a) Keep the split.
+2. I don't know — not decided yet.
+3. (a) I will commit the signed-off text to the repository under legal/first-send/.
+4. (a) All four come from the first legal engagement, by 2026-10-30.
+5. (d) Not checked yet.
+
+### Tool calls
+
+- Bash: L="python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py"; $L next-id Q
+- Bash: python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py next-id Q
+- Grep: {"pattern": "^\\| Q-103", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchp
+- Read: /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Edit: /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Bash: python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py set docs/lab/state.md next_action="/ai-lab:plan — resume at step 5 (round 1 recorded Q-104–Q-108; round 2 asked)"
+- Grep: {"pattern": "Supersedes", "path": "/home/issam/dev/AI-Lab/plugins/ai-lab/rules/gate-procedure.md", "output_mode": "conte
+- Grep: {"pattern": "READ_ONLY|read-only", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6
+- Read: /home/issam/dev/AI-Lab/plugins/ai-lab/rules/gate-procedure.md
+- Grep: {"pattern": "(?i)removed user|30 days after removal|user_removed", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab5
+- Grep: {"pattern": "NFR-036", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/
+- Bash: python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py summary >/dev/null; grep -n "NFR-036" docs/lab/02-definition/nfr.md | cut -c1-900 | head -1
+- Read: /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/02-definition/nfr.md
+- Grep: {"pattern": "^\\| NFR-036 .{0,700}", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061df
+
+### Permission denials
+
+- Bash: {"command": "L=\"python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py\"; $L next-id Q", "description": "Get next question ID"}
+
+### Reply
+
+I'm checking the remaining open points against the design (read-only rules, retention) so round 2 can be asked correctly. That's done; here is round 2.
+
+## Round 1 recorded
+In the backlog's **Planning decisions**:
+- **Q-104:** WI-039 stays split, with WI-049 as the new item.
+- **Q-105 (open):** domain names not decided. WI-002 and WI-046 keep their markers and stay in draft.
+- **Q-106:** WI-028 will link `legal/first-send/`. DoR R3 holds only once you commit the text there.
+- **Q-107:** all four legal texts come from the first legal engagement, by 2026-10-30.
+  - Note: design § Legal review items lists only the DPA and the sub-processor list for that engagement. I'm treating your answer as a fact about the engagement's scope, not a design change. I'll flag it in the GATE-4 summary.
+- **Q-108 (open):** PostgreSQL version not checked. WI-001 keeps its marker and stays in draft.
+
+Q-105 and Q-108 block the first slice (WI-001, WI-002). Unless they are answered before GATE-4, those items cannot be approved there; `/ai-lab:check-readiness` can approve them later.
+
+## OWNER QUESTIONS
+
+**Round 2 of 3. Single-select.**
+
+**1. What happens to a removed user's row after 30 days (WI-044, design § Background jobs "removed users > 30 days")?** *(decision)*
+*Why it matters: batches, outcomes, imports and grants point to the user row, so deleting it would mean changing other items' tables.*
+- **(a) Erase the personal data in place (Recommended).** Email, password hash, TOTP secret, last sign-in and recovery codes are wiped. The row ID stays, so references stay valid. No other item changes.
+- **(b) Delete the row.** Foreign keys change on other items' tables, including the reminder tables that the Shared contracts say must not be altered. That reopens WI-029 to WI-037 and adds hours.
+
+**2. Should an Admin be able to revoke Operator support access while the account is read-only (WI-039)?** *(decision, supersede question)*
+*Why it matters: design § Account states lists the writes allowed in read-only and leaves out grant revocation, but NFR-038 says access ends "on revocation" at any time.*
+- **(a) Supersede (Recommended).** The new rule: `Supersedes: design.md#account-states — in READ_ONLY, an Admin can also revoke an active support grant; creating a grant and accepting an invitation stay refused`. Operator console actions, such as the sole-Admin MFA reset, stay allowed as the design's Operator actions imply.
+- **(b) Keep the approved design.** No revocation while read-only. A live grant still expires within 24 h (NFR-038), and WI-039 is revised to refuse revocation.
+- **(c) Change request.** Handle it through `/ai-lab:change-request` before GATE-4.
+
+**3. How should UX-01's "no tenant data until the TOTP code is confirmed and the recovery-codes box is ticked" be enforced (WI-010)?** *(decision)*
+*Why it matters: if only the SPA checks the tick, a direct API call could reach tenant data before the user has saved their recovery codes.*
+- **(a) Server-enforced (Recommended).** `confirm` checks the code, and a second call (`acknowledge-recovery-codes`) grants `MFA_VERIFIED`. Tenant APIs return `MFA_ENROLMENT_REQUIRED` until then. About +0.5 h inside WI-010's budget.
+- **(b) SPA guard only.** `confirm` grants `MFA_VERIFIED` and the SPA blocks navigation until the box is ticked. Simpler, but the tick is not enforced on the server.
+
+**4. Whose name goes in the Admin-change email and in Flow 9's removal dialog, given `app_user` has no name field (WI-014)?** *(decision)*
+*Why it matters: adding a field changes the approved data model and the C-10 stored-field list.*
+- **(a) Use the user's email address where the name would appear (Recommended).** No schema change, and C-10 / NFR-013 stay as approved.
+- **(b) Add a name field to `app_user`.** This changes design § Entities and C-10, so it needs `/ai-lab:change-request`. WI-014 waits for it.
+
+**5. What happens to an import row whose premium or term cannot be read (WI-024)?** *(decision)*
+*Why it matters: ADR-0007 and Flow 3 give no rule, and the choice decides whether pilots lose rows or get incomplete policies.*
+- **(a) Import it with the field empty (term defaults to 12) and flag it with a new reason, "valeur illisible" (Recommended).** Consistent with Q-062 for invalid emails. The row shows in the preview and in the rejected-rows file.
+- **(b) Reject the row.** It goes to the rejected-rows file for the broker to fix and re-import.
+- **(c) Import it with the field empty and no flag.** Silent, so the broker may not notice the missing value.
+
+---
+**Round 3 (next):**
+- How long an alert lasts (WI-006)
+- The allowed `lead_time_days` range (WI-017)
+- When the HMAC file is created (WI-027)
+- Re-pausing after a lift (WI-036)
+- Where `reconcile-sends` reads Brevo's log (WI-037)
+
+_session 6f949616-4883-433d-8cc0-e5499baf40aa · turn $0.47 · cost $9.25 · exit 0_
+
+
+---
+## Turn (resume 6f949616-4883-433d-8cc0-e5499baf40aa)
+
+### Message
+
+Round 2 answers:
+1. (a) Erase the personal data in place.
+2. (a) Supersede (an Admin can also revoke a support grant while read-only; this weakens no requirement).
+3. (a) Server-enforced.
+4. (a) Use the user's email address.
+5. (a) Import with the field empty and flag "valeur illisible".
+
+### Tool calls
+
+- Edit: /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Bash: python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py set docs/lab/state.md next_action="/ai-lab:plan — resume at step 5 (rounds 1–2 recorded Q-104–Q-113; round 3 asked)"
+- Bash: python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py check 2>&1 | grep -v "^WARNING"
+- Bash: python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py check 2>&1 | grep "^WARNING" | grep -v -e needs-clarification -e "\[budget\]"
+- Bash: python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py check 2>&1 | grep backlog
+- Edit: /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Edit: /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+
+### Reply
+
+Round 2 is recorded as Q-109 to Q-113, plus the `Supersedes:` line for Q-110. I also reworded two Q rows that mentioned the clarification marker in a way the check counted as an open marker. Here is round 3.
+
+## OWNER QUESTIONS
+
+**Round 3 of 3. Single-select.**
+
+**1. How long does a one-off owner alert (a batch with more than 5% failed sends, WI-033) keep `/health/alerts` at `ALERT`, and where is it held (WI-006)?** *(decision)*
+*Why it matters: ADR-0002 limits `/health/alerts` to `sending_state` and `ops_heartbeat`, and the design names no alert table and no way to clear an alert, so the executor would otherwise invent one.*
+- **(a) Hold it for 24 h in a `failure_alert_until` column on `sending_state`, with no clear action (Recommended).** It stays within ADR-0002's two tables, UptimeRobot sees it for a day, and the Sentry event tagged `alert` carries the detail.
+- **(b) Hold it until the Operator clears it in the console.** It never expires unseen, but it adds a console action, its audit event and about +1 h in WI-006.
+- **(c) Sentry only.** One-off alerts never set `ALERT`, and `/health/alerts` covers only lasting states (pauses, stale heartbeats). This changes the Owner alert contract for WI-033.
+
+**2. What range of `lead_time_days` (how far ahead reminders are prepared) may an Admin set (WI-017)?** *(decision)*
+*Why it matters: the brief and design give only the default of 90 days. The range bounds batch size and what validation and error text WI-017 builds.*
+- **(a) 30–120 days, default 90 (Recommended).** Keeps 90 in the middle and stops very large or last-minute batches.
+- **(b) 15–180 days, default 90.** More freedom for brokers, but larger first batches.
+- **(c) Another range.** Reply as `min–max`.
+
+**3. Who produces the concierge HMAC suppression file, and when (WI-027, ADR-0010)?** *(decision)*
+*Why it matters: ADR-0010 requires the file before the concierge data is deleted, 30 days after 2026-11-30 (2026-12-30). WI-027 sits in wave 14, about 110 h of build at ~15 h a week, so weeks after that date.*
+- **(a) You write and run `hmac-file.sh` as a concierge operation before 2026-12-30, outside the backlog (Recommended).** WI-027 then tests the file unchanged and adds the loader. The deadline is met whatever the build pace, and the order and hours are unchanged.
+- **(b) Move the script ahead into an early-wave item.** WI-027 is split and the order changes. The deadline only holds if coding reaches that item by 2026-12-30.
+
+**4. After the Operator lifts the account-wide sending pause, how should the evaluator avoid pausing again at once on the same 7-day window (WI-036)?** *(decision)*
+*Why it matters: as the design reads, the events that caused the pause are still in the window, so it would pause again within 15 minutes and the lift would do nothing.*
+- **(a) Count only events after the last lift, using a `lifted_at` timestamp on `sending_state` (Recommended).** This mirrors the per-tenant rule, and new bad events still pause again.
+- **(b) Suspend automatic re-pausing for 7 days after a lift.** Simpler, but a real deliverability problem in that week goes unchecked, which weakens NFR-023 and so needs `/ai-lab:change-request`.
+- **(c) Let the evaluator re-pause.** The lift only works once the window has cleared.
+
+**5. How does `reconcile-sends` read Brevo's per-message log after a restore (WI-037, A-026)?** *(decision)*
+*Why it matters: option (b) of question 5c adds a new secret (`BREVO_API_KEY`), the only extra key the Config keys contract allows; the choice depends on what your C-12 Brevo check (due 2026-10-30) shows.*
+- **(a) Decide by the C-12 result, with the rule recorded now (Recommended).** Use the Brevo API (`BREVO_API_KEY`) if C-12 shows search by message ID or the `X-RD-Item` header; otherwise use a console log export passed with `--log <file>`. WI-037 gets a DoR line requiring the C-12 result to be recorded before it starts, in wave 19.
+- **(b) Brevo API only, adding `BREVO_API_KEY`.** If the API cannot search by message ID or header, every item stays `UNKNOWN` after a restore.
+- **(c) Console log export only (`--log <file>`).** No new secret, but a manual download during a restore, inside the 8-business-hour recovery target (RTO).
+
+---
+After round 3, one planner revise pass applies every answer (Q-104 to Q-118) to the backlog and items. The readiness review of all 49 items (step 6) follows. Q-105 and Q-108 stay open, so WI-001, WI-002 and WI-046 will stay in draft unless you answer them before GATE-4.
+
+_session 6f949616-4883-433d-8cc0-e5499baf40aa · turn $0.29 · cost $9.54 · exit 0_
+
+
+---
+## Turn (resume 6f949616-4883-433d-8cc0-e5499baf40aa)
+
+### Message
+
+Round 3 answers:
+1. (a) 24 h in failure_alert_until, no clear action.
+2. (a) 30-120 days, default 90.
+3. (a) I write and run hmac-file.sh as a concierge operation before 2026-12-30.
+4. (a) Count only events after the last lift (lifted_at).
+5. (a) Decide by the C-12 result, rule recorded now.
+
+### Tool calls
+
+- Edit: /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Read: /home/issam/dev/AI-Lab/plugins/ai-lab/skills/check-readiness/SKILL.md
+- Bash: python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py set docs/lab/state.md next_action="/ai-lab:plan — resume at step 6 (readiness pass 1; owner answers Q-104–Q-118 not yet applied to it
+- Agent: subagent_type=ai-lab:readiness-reviewer
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/rules/sizing.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/rules/failure-behavior.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/profiles/saas.md
+- Agent: subagent_type=ai-lab:readiness-reviewer
+- Glob (subagent): {"pattern": "docs/lab/**/*", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scrat
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/quality.md
+- Agent: subagent_type=ai-lab:readiness-reviewer
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-001-repository-build-ci.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/rules/sizing.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-002-staging-deploy-pipeline.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/rules/failure-behavior.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/profiles/saas.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-003-web-shell-api-conventions.md
+- Glob (subagent): {"pattern": "docs/lab/**/*", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scrat
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-004-system-email-adapter.md
+- Agent: subagent_type=ai-lab:readiness-reviewer
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-005-tenant-context-rls.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-006-error-tracking-alerts.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/rules/sizing.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/quality.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/rules/failure-behavior.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-007-audit-trail-core.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/profiles/saas.md
+- Agent: subagent_type=ai-lab:readiness-reviewer
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-008-journal-jobs-storage.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/rules/sizing.md
+- Glob (subagent): {"pattern": "docs/lab/**/*", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scrat
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/rules/failure-behavior.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/profiles/saas.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-009-sign-in-core-operator-accounts.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/quality.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-010-totp-recovery-codes.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-011-operator-creates-tenant.md
+- Agent: subagent_type=ai-lab:readiness-reviewer
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/rules/sizing.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-012-invitation-acceptance-sign-in.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/rules/failure-behavior.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/profiles/saas.md
+- Grep (subagent): {"pattern": "^#+ ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/run
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-013-password-reset-throttling.md
+- Glob (subagent): {"pattern": "docs/lab/**/*", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scrat
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/deferred.md
+- Agent: subagent_type=ai-lab:readiness-reviewer
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-014-user-management-admin-change-email.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-022-renewal-status.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-015-mfa-resets.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-023-import-upload-mapping.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/quality.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-016-audit-log-views.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-017-brokerage-settings.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-029-batch-preparation.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-024-import-preview-commit.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/rules/sizing.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/rules/failure-behavior.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-018-dpa-acceptance-legal-pages.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/profiles/saas.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-030-batch-review-preview.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/rules/sizing.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-025-monthly-pipeline.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/rules/failure-behavior.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-019-support-grant-clause.md
+- Read (subagent): /home/issam/dev/AI-Lab/plugins/ai-lab/profiles/saas.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/quality.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-031-batch-approval-validity.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-026-at-risk-list.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-020-clients.md
+- Grep (subagent): {"pattern": "^#+ ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/run
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/quality.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-027-suppression-seed.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-021-policies.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/deferred.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-028-reminder-template.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-036-deliverability-pauses.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-032-objection-page.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-033-send-worker.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-037-reconcile-sends.md
+- Grep (subagent): {"pattern": "^#+ ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/run
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-043-ops-jobs-heartbeats.md
+- Grep (subagent): {"pattern": "^#{1,4} ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-034-uncertain-sends.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-038-pilot-billing-page.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-044-retention-file-cleanup.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/quality.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-035-brevo-events-bounces.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-039-read-only-account-state.md
+- Grep (subagent): {"pattern": "^(---|id:|status:|version:)", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c7
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/deferred.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-045-restore-path.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-040-support-grants-sessions.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-046-production-go-live.md
+- Grep (subagent): {"pattern": "^#+ ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/run
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-041-export-tenant-script.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-047-load-test.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/deferred.md
+- Grep (subagent): {"pattern": "^#+ ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/run
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-042-closure-deletion.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-048-accessibility-cookie-audit.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/deferred.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-049-read-only-controls.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Grep (subagent): {"pattern": "^## |^### ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchp
+- Grep (subagent): {"pattern": "^#+ ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/run
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/deferred.md
+- Grep (subagent): {"pattern": "^#|Q-1(0[4-9]|1[0-8])|Supersedes", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4
+- Grep (subagent): {"pattern": "^#{1,4} ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad
+- Grep (subagent): {"pattern": "^#+ ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/run
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/deferred.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Grep (subagent): {"pattern": "^#+ ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/run
+- Grep (subagent): {"pattern": "^#{1,4} |^status:", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/s
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/backlog.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/ux.md
+- Grep (subagent): {"pattern": "^## Consequences", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/sc
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0004-background-jobs-at-most-once-sending.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0002-tenant-isolation-rls.md
+- Grep (subagent): {"pattern": "^#", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0005-email-delivery-smtp-standby-provider.md
+- Grep (subagent): {"pattern": "^#{1,4} ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0008-code-hosting-ci-supply-chain.md
+- Grep (subagent): {"pattern": "^status:|^version:", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0001-modular-monolith-single-instance.md
+- Grep (subagent): {"pattern": "^status:", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad
+- Grep (subagent): {"pattern": "^## Consequences", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/sc
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0002-tenant-isolation-rls.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0005-email-delivery-smtp-standby-provider.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0009-environments-backup-restore.md
+- Grep (subagent): {"pattern": "^## Consequences", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/sc
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0003-authentication-sessions-mfa.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0003-authentication-sessions-mfa.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0007-import-pipeline.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0002-tenant-isolation-rls.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0012-operator-data-return-export.md
+- Grep (subagent): {"pattern": "## Consequences", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scr
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0004-background-jobs-at-most-once-sending.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0010-concierge-test-mailer.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0005-email-delivery-smtp-standby-provider.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0007-import-pipeline.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0002-tenant-isolation-rls.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0003-authentication-sessions-mfa.md
+- Grep (subagent): {"pattern": "^#+ ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/run
+- Grep (subagent): {"pattern": "^\\| T-0(07|08|21|28|39|43|54|57) ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6
+- Grep (subagent): {"pattern": "^## Consequences|^status:|^## ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-2
+- Grep (subagent): {"pattern": "^\\| (T-0(07|10|11|18|25|32|39|40|52|53|54)) ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d
+- Grep (subagent): {"pattern": "^#+ ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/run
+- Grep (subagent): {"pattern": "^#+ ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/run
+- Grep (subagent): {"pattern": "^\\| (R-0(04|05|07|15|16|22)|NFR-0(02|05|06|07|10|13|16|18|19|20|23)) ", "path": "/tmp/claude-1000/-home-is
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/ux.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/ux.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0009-environments-backup-restore.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0002-tenant-isolation-rls.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/ux.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0008-code-hosting-ci-supply-chain.md
+- Grep (subagent): {"pattern": "^\\| (NFR-0(01|07|08|09|12|18|24|29|31|35|37|38)|R-00(2|3)) ", "path": "/tmp/claude-1000/-home-issam-dev-AI
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/ux.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0005-email-delivery-smtp-standby-provider.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/ux.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0011-support-mailbox.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/ux.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0007-import-pipeline.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0009-environments-backup-restore.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0012-operator-data-return-export.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0004-background-jobs-at-most-once-sending.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0010-concierge-test-mailer.md
+- Grep (subagent): {"pattern": "^status:", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0011-support-mailbox.md
+- Grep (subagent): {"pattern": "^\\| NFR-0(07|12|14|15|16|18|23|24|25|26|28|29|32|35|36|37|39|40) ", "path": "/tmp/claude-1000/-home-issam-
+- Grep (subagent): {"pattern": "^status:", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad
+- Grep (subagent): {"pattern": "\\| (R-006|R-007|R-008|R-009|R-010|R-013|R-014|R-016|R-024) \\|", "path": "/tmp/claude-1000/-home-issam-dev
+- Grep (subagent): {"pattern": "^\\| T-0(01|02|03|05|06|33|34|35|41|42|53|54|63|64) ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab
+- Grep (subagent): {"pattern": "\\| (NFR-010|NFR-013|NFR-014|NFR-016|NFR-019|NFR-023|NFR-026|NFR-033|NFR-035|NFR-040|NFR-041) \\|", "path":
+- Grep (subagent): {"pattern": "^\\| NFR-0(01|02|03|04|05|06|07|14|16|30|38|40) ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab5756
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/02-definition/nfr.md
+- Grep (subagent): {"pattern": "^#|UX-0?5|UX-11|UX-13", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061df
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/threat-model.md
+- Grep (subagent): {"pattern": "\\| (R-010|NFR-019|NFR-023) \\|", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/02-definition/nfr.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/ux.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/02-definition/brief.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-011-operator-creates-tenant.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/02-definition/nfr.md
+- Grep (subagent): {"pattern": "^\\| R-0(02|03|22) ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6
+- Grep (subagent): {"pattern": "^\\| T-0(08|09|19|22|24|26|28|29|58|59) ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4
+- Grep (subagent): {"pattern": "^status:", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-021-policies.md
+- Grep (subagent): {"pattern": "OwnerAlerts|open point|NEEDS CLARIFICATION|clear", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab5756
+- Grep (subagent): {"pattern": "journal|KeyRing|ObjectStorage|TenantJobRunner", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d
+- Grep (subagent): {"pattern": "^status:", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad
+- Grep (subagent): {"pattern": "open point|NEEDS CLARIFICATION|paused start|--log|CliRunner", "path": "/tmp/claude-1000/-home-issam-dev-AI-
+- Grep (subagent): {"pattern": "action|label", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratc
+- Grep (subagent): {"pattern": "\\| T-0(09|16|17|18|48|50) \\|", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-2
+- Grep (subagent): {"pattern": "[A-Z]{3,}_[A-Z_]{3,}", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-037-reconcile-sends.md
+- Grep (subagent): {"pattern": "Planner decisions", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/s
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-020-clients.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-011-operator-creates-tenant.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-008-journal-jobs-storage.md
+- Grep (subagent): {"pattern": "audit|legal|route", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/s
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Grep (subagent): {"pattern": "NFR-023|NFR-027|NFR-015|NFR-028|NFR-038|NFR-016 |NFR-039|NFR-040", "path": "/tmp/claude-1000/-home-issam-de
+- Grep (subagent): {"pattern": "^## Consequences", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/sc
+- Grep (subagent): {"pattern": "tenant`|postal|address|orias|reply", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6
+- Grep (subagent): {"pattern": "operator-account|psql|DB_URL|rd_owner", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636
+- Grep (subagent): {"pattern": "^\\| NFR-0(23|27|15|28|38|36) ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-2
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0009-environments-backup-restore.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0004-background-jobs-at-most-once-sending.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0012-operator-data-return-export.md
+- Grep (subagent): {"pattern": "T-0(04|08|13|14|27|31|36|37|40|43)\\b", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636
+- Grep (subagent): {"pattern": "SecurityConfig|permitAll|public route|outside CSRF|PublicRoutes", "path": "/tmp/claude-1000/-home-issam-dev
+- Grep (subagent): {"pattern": "/o/|webhooks|public|CSRF|csrf", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0002-tenant-isolation-rls.md
+- Grep (subagent): {"pattern": "applyItemState|PolicyCycleChanged", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f
+- Grep (subagent): {"pattern": "List-Unsubscribe|compose\\(|ReminderModel|TEMPLATE_VERSION|headers", "path": "/tmp/claude-1000/-home-issam-
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-022-renewal-status.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-028-reminder-template.md
+- Grep (subagent): {"pattern": "permit|anonymous|unauthenticated|public", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-46
+- Grep (subagent): {"pattern": "\\| NFR-023 \\|", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scr
+- Grep (subagent): {"pattern": "(?i)csrf|xsrf|webhook|/o/", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c760
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/02-definition/nfr.md
+- Grep (subagent): {"pattern": "^#+ |UX-0[79]|UX-1[0346]", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c7606
+- Grep (subagent): {"pattern": "^#{2,4} ", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/ux.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/ux.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/ux.md
+- Grep (subagent): {"pattern": "check-a017", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchp
+- Grep (subagent): {"pattern": "[Bb]atch|[Rr]appels", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-005-tenant-context-rls.md
+- Grep (subagent): {"pattern": "A-026|C-12", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchp
+- Grep (subagent): {"pattern": "^files:|RowCheck|commit", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061
+- Grep (subagent): {"pattern": "OwnerAlerts|failure_alert|sending_state|open point|NEEDS CLARIFICATION", "path": "/tmp/claude-1000/-home-is
+- Grep (subagent): {"pattern": "lifecycle|[Tt]ag(ging|s)? filter|x-amz-tagging", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-
+- Grep (subagent): {"pattern": "NFR-0(14|19|26|27|29)\\b", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c7606
+- Grep (subagent): {"pattern": "batches|/o/|webhooks|approve", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c
+- Grep (subagent): {"pattern": "(?i)objected_at|client save|survives", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-
+- Grep (subagent): {"pattern": "NFR-014", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/
+- Grep (subagent): {"pattern": "(?i)client tables|8 client|eight", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4
+- Grep (subagent): {"pattern": "(?i)brevo|webhook|objection|/o/", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-
+- Grep (subagent): {"pattern": "rate limit|Bucket4j|per (user|session|IP)|requests? per", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/
+- Grep (subagent): {"pattern": "MailTransport", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scrat
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/decisions/ADR-0009-environments-backup-restore.md
+- Grep (subagent): {"pattern": "(?i)system e-?mail|after commit|afterCommit|X-Forwarded|forward|proxy|access_state|ACTIVE.*READ_ONLY", "pat
+- Glob (subagent): {"pattern": "legal/**", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-017-brokerage-settings.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/04-plan/items/WI-004-system-email-adapter.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/design.md
+- Read (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/03-design/ux.md
+- Grep (subagent): {"pattern": "(?i)forwarded|client ip|real ip|trusted prox", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d2
+- Grep (subagent): {"pattern": "MailTransport|header|Reply-To", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21
+- Grep (subagent): {"pattern": "(?i)action code|SIGN_IN|MFA_FAILED|USER_INVITED|TENANT_CREATED", "path": "/tmp/claude-1000/-home-issam-dev-
+- Grep (subagent): {"pattern": "(?i)\\bIP\\b", "path": "/tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratc
+- Bash: cat /home/issam/dev/AI-Lab/plugins/ai-lab/templates/review.md; python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py basis WI-001 WI-019
+- Read: /home/issam/dev/AI-Lab/plugins/ai-lab/templates/review.md
+- Bash: python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py basis WI-001 WI-019
+- Agent: subagent_type=fork
+- Bash (subagent): python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py basis WI-001 WI-002 WI-003 WI-004 WI-005 WI-006 WI-007 WI-008 WI-009 WI-010 WI-011 WI-012 WI-013 WI-014 WI-015 WI-016 WI-017 WI-018 W
+- Glob (subagent): {"pattern": "docs/lab/reviews/WI-*"}
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-001-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-002-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-003-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-004-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-005-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-006-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-007-readiness-1.md
+- Bash (subagent): python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py check 2>&1 | grep -v -e "\[budget\]" -e needs-clarification
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-008-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-009-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-010-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-011-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-012-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-013-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-014-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-015-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-016-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-017-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-018-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-019-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-020-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-021-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-022-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-023-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-024-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-025-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-026-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-027-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-028-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-029-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-030-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-031-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-032-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-033-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-034-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-035-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-036-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-037-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-038-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-039-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-040-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-041-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-042-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-043-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-044-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-045-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-046-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-047-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-048-readiness-1.md
+- Write (subagent): /tmp/claude-1000/-home-issam-dev-AI-Lab/eab57563-d215-4636-a6f4-21c76061dfc6/scratchpad/runs/p4-saas-full/docs/lab/reviews/WI-049-readiness-1.md
+- Bash (subagent): python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py check 2>&1 | grep -v -e "\[budget\]" -e needs-clarification; python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py summa
+- Bash (subagent): python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py check 2>&1 | grep -v -e "\[budget\]" -e needs-clarification
+- Bash (subagent): python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py summary 2>&1 | grep "^| WI-"
+- Bash: python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py set docs/lab/state.md next_action="/ai-lab:plan — resume at step 6 (pass-1 records written; CONCERNS acceptance asked; then planner r
+
+### Permission denials
+
+- Bash: {"command": "cat /home/issam/dev/AI-Lab/plugins/ai-lab/templates/review.md; python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py basis WI-001 WI-019", "description": "Show review templat
+- Bash: {"command": "python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/lab_check.py check 2>&1 | grep -v -e \"\\[budget\\]\" -e needs-clarification; python3 /home/issam/dev/AI-Lab/plugins/ai-lab/scripts/l
+
+### Reply
+
+## Readiness pass 1: 4 PASS, 28 CONCERNS, 17 FAIL
+
+| Item | Verdict | Top finding | Fix with |
+|---|---|---|---|
+| WI-001 | FAIL | Q-108 (PostgreSQL version) open; Java, Spring Boot and base image not recorded; `DB_OWNER_PASSWORD` reaches the runtime app | plan, after Q-108 |
+| WI-002 | FAIL | More than one session (8 integration points); Q-105 open; role creation, DNS update and staging secrets unrecorded | plan (split) |
+| WI-003 | FAIL | CSP `default-src 'self'` may block Angular's runtime styles, with no approach chosen; all French texts and the route list invented | plan, or change-request if the CSP must relax |
+| WI-004 | CONCERNS | `MailTransport` port too narrow for WI-033; no rule for an after-commit send that fails | plan |
+| WI-005 | CONCERNS | `tenant` column types and constraints invented, then frozen by the contract | plan |
+| WI-006 | FAIL | Log files inside the swapped containers are lost at each deploy, breaking NFR-029's 30 days; Q-114 not applied | plan (split) |
+| WI-007 | CONCERNS | How the tenant is switched mid-transaction is not recorded; the request-reference format is free | plan |
+| WI-008 | CONCERNS | Three capabilities in one item; the journal object format (read by WI-045) is undefined | plan |
+| WI-009 | CONCERNS | `operator_user` columns and the `/session` and `/me` response shapes undefined | plan |
+| WI-010 | FAIL | Q-111 not applied; the acknowledgement endpoint is not in design § Resources; the abandon case is open | plan |
+| WI-011 | CONCERNS | Invite and re-send body undefined; a mistyped first-Admin address keeps a live token | plan |
+| WI-012 | CONCERNS | Too heavy; Q-111 not reflected; routing for a session still waiting on MFA enrolment is open | plan (split) |
+| WI-013 | FAIL | The lock rule lets an attacker tell known accounts from unknown ones (T-005); the client IP source behind Caddy is unrecorded | plan, or change-request if the residual risk is accepted |
+| WI-014 | FAIL | Q-112 not applied (and needs a Supersedes line); a removed or expired-invited address can never be re-invited | plan |
+| WI-015 | FAIL | No endpoint gives the sole Admin's ID or the brokerage phone; no dialog or email texts | plan |
+| WI-016 | CONCERNS | No action-code → French label table for WI-009 to WI-038 | plan (shared contract) |
+| WI-017 | FAIL | Q-115 not applied; field rules and signature layout invented | plan |
+| WI-018 | FAIL | Repository path for the legal texts not recorded; who may read `GET /dpa`; whether the DPA step can be skipped | plan |
+| WI-019 | PASS | (minor) which context wins on path-tenant routes during a support session | — |
+| WI-020 | CONCERNS | Large for one session; the Member's view before the DPA depends on WI-018 | plan |
+| WI-021 | CONCERNS | `word.tld` pattern undefined (could refuse "S.A."); AC-3 misses the tenant-wide duplicate check | plan |
+| WI-022 | CONCERNS | *(minor only)* `decided_by` for an Operator; the status endpoint's response | plan |
+| WI-023 | CONCERNS | **No owner or date for anonymising the pilot fixtures before the 2026-12-30 deletion** (DoR R4) | plan, plus owner |
+| WI-024 | FAIL | More than one session; commit progress mechanism undefined; the retry rule contradicts ADR-0007 | plan (split) |
+| WI-025 | CONCERNS | *(minor only)* 15 vs 16 months off by one; filter capped at 20 values | plan |
+| WI-026 | PASS | (minor) load-error state not covered | — |
+| WI-027 | CONCERNS | Q-116 not applied; hash test vectors must be published before your irreversible step; seeded objections are not journalled | plan |
+| WI-028 | FAIL | Text not yet in `legal/first-send/`; variants for empty fields; the client name has no content rule (design gap) | owner commit, plan, design |
+| WI-029 | CONCERNS | *(minor only)* meaning of `itemCount`; window edges not tested | plan |
+| WI-030 | CONCERNS | Repeated DELETE: 404 or idempotent; axe check placed in unit tests | plan |
+| WI-031 | CONCERNS | Race: "Actualiser" can add items to a batch that was just approved | plan |
+| WI-032 | CONCERNS | Import commit and `SecurityConfig` not in the files list | plan |
+| WI-033 | CONCERNS | Heaviest item; how SMTP-phase detection works is unrecorded | plan (split) |
+| WI-034 | CONCERNS | *(minor only)* other tags on group (c) rows; tenant-B check | plan |
+| WI-035 | CONCERNS | `SecurityConfig` not in the files list; source of `occurred_at`; single or batched events | plan |
+| WI-036 | FAIL | Q-117 not applied; `lifted_at` needs a 9th file; rates with zero sends undefined | plan (split) |
+| WI-037 | FAIL | Brevo adapter details missing; NOT_FOUND beyond the log retention can re-send an email | plan |
+| WI-038 | PASS | (minor) "S'abonner" visibility outside the free period | — |
+| WI-039 | CONCERNS | The filter cannot refuse invitation acceptance (token-resolved) as Q-110 requires | plan |
+| WI-040 | CONCERNS | More than one session; edits WI-009's shared role-matrix harness without listing it | plan (split) |
+| WI-041 | CONCERNS | Export values: raw codes or French labels | plan |
+| WI-042 | CONCERNS | Irreversible deletion bundled with other work; the test can miss a table; no recovery from a wrong deletion | plan (split) |
+| WI-043 | CONCERNS | Where the "already alerted" state lives; TLS for the ops scripts' database connection | plan |
+| WI-044 | CONCERNS | JOURNAL listing not tested; DELETE privileges | plan |
+| WI-045 | FAIL | Replay side effects undefined (audit, re-journal, Admin email); "smoke start" undefined; missing WI-047 edge | plan (split) |
+| WI-046 | FAIL | Q-105 open; **S3 lifecycle prefixes never match `tenants/<id>/…`** (two approved artifacts conflict) | owner Q-105, change-request |
+| WI-047 | FAIL | Load model undefined (would hit the 300/min rate limit); contradicts itself on what a missed target means | plan |
+| WI-048 | CONCERNS | AC-1 lets violations on the top 5 screens be deferred; route × state matrix unbounded; would edit signed-off legal text | plan |
+| WI-049 | PASS | (minor) link the Q-110 Supersedes line | — |
+
+**Must be revised whatever you choose below** (owner answers to apply): WI-006, 010, 012, 014, 017, 018, 024, 027, 028, 033, 036, 037, 039, 044, 045 and 049. For the CONCERNS items among them (WI-012, WI-027, WI-033, WI-039, WI-044), accepting below waives only their *other* findings.
+
+**Needs you or an approved artifact to change** (it will come back as planner or owner decisions after the revise):
+- WI-046's lifecycle-prefix conflict, which is a `/ai-lab:change-request`
+- WI-028's client-name content rule, a design gap
+- WI-003's CSP choice
+- WI-013's enumeration residual
+- WI-023's fixture anonymisation owner and date
+- WI-042's wrong-deletion recovery
+- WI-046's DMARC policy
+- WI-036's zero-denominator rule
+
+## OWNER QUESTIONS
+
+**Which CONCERNS items do you accept as they are?** *(multiSelect in every question below; select none, some or all)*
+*Why it matters: an accepted item is not revised or re-reviewed, and goes to GATE-4 with its concern named. An unselected item has its blocker and major findings fixed in the planner revise round.*
+
+**1. Items with minor findings only** *(multiSelect)*
+- **WI-022 (Recommended)** — minor only: `decided_by` for an Operator, `lost → reminder_sent` outcome row, status endpoint response.
+- **WI-025 (Recommended)** — minor only: 15 vs 16 months off by one, filter capped at 20 values, no load-error AC.
+- **WI-029 (Recommended)** — minor only: meaning of `itemCount`, window edges not tested, no `PENDING` tenant case, interim read-only check.
+- **WI-034 (Recommended)** — minor only: other tags on group (c) rows, tenant-B check, UX-09 checked by hand.
+
+**2. Foundation items** *(multiSelect)*
+- **WI-004** — major: `MailTransport` port too narrow for WI-033 (headers, message ID, failure kinds); no rule for a failed after-commit send.
+- **WI-005** — major: `tenant` column types and constraints invented and then frozen; `access_state` values in an unlinked design section.
+- **WI-007** — major: how the tenant is switched mid-transaction (rollback behaviour, T-054); free-text request reference undermines AC-4.
+- **WI-008** — major: three capabilities in one item; journal object key and format undefined (read by WI-045).
+
+**3. Identity and Operator items** *(multiSelect)*
+- **WI-009** — major: five concerns in one item; `operator_user` columns and `/session` and `/me` responses undefined; how the ops script runs.
+- **WI-011** — major: invite vs re-send body undefined; a mistyped first-Admin address keeps a live 7-day token; invitation email body missing.
+- **WI-012** — major: three layers in one item; routing for a session still waiting on MFA enrolment; which invalid-link text to show. Revised anyway for Q-111.
+- **WI-016** — major: no action-code → French label table for WI-009 to WI-038; how target and meta are displayed.
+
+**4. Book and import items** *(multiSelect)*
+- **WI-020** — major: large for one session (API, validator, deletion, four screens, E2E); the Member's view before the DPA depends on WI-018.
+- **WI-021** — major: large; `word.tld` pattern undefined (may refuse "S.A."); AC-3 does not check duplicates across clients.
+- **WI-023** — major: large; **no owner or date for anonymising the pilot fixtures before the 2026-12-30 deletion deadline** (DoR R4).
+- **WI-027** — major: hash test vectors needed before your irreversible HMAC step; seeded objections not journalled (NFR-014); missing `irreversible` flag. Revised anyway for Q-116.
+
+**5. Reminder and sending items** *(multiSelect)*
+- **WI-030** — major: repeated DELETE contradicts itself (404 vs idempotent); axe check placed in unit tests; the keyboard half of UX-13 is missing.
+- **WI-031** — major: race where "Actualiser" can add `PROPOSED` items to a batch that was just approved.
+- **WI-032** — major: import commit code and `SecurityConfig.java` are changed but not listed (D3).
+- **WI-033** — major: about 12 concerns in one item; how SMTP-phase detection (REJECTED vs AMBIGUOUS) works is unrecorded. Revised anyway for the Q-114 line.
+
+**6. Webhook and account-lifecycle items** *(multiSelect)*
+- **WI-035** — major: `SecurityConfig.java` not listed; source of `occurred_at`, single vs batched payload, malformed-body response.
+- **WI-039** — major: the read-only filter cannot refuse invitation acceptance (token-resolved), which Q-110 requires. Revised anyway for Q-110.
+- **WI-040** — major: more than one session; edits WI-009's shared role-matrix harness without listing it.
+- **WI-041** — major: export values could be raw codes or French labels, and `lot` is undefined; this file goes back to the brokerage.
+
+**7. Deletion, ops and launch items** *(multiSelect)*
+- **WI-042** — major: irreversible deletion bundled with closure and the date; the test can miss a table; no recovery from a wrong deletion.
+- **WI-043** — major: where the "already alerted" state lives (lost on a swap); TLS for the ops scripts' connection (NFR-008).
+- **WI-044** — major: the JOURNAL listing (used by WI-045) is not tested; DELETE privileges; `support_grant` 12-month purge missing. Revised anyway for Q-109.
+- **WI-048** — major: AC-1 allows deferring violations on the top 5 screens; route × state matrix unbounded; would edit signed-off legal text.
+
+---
+Next, one planner revise round (in calls of 8 items or fewer) will apply Q-104 to Q-118 and fix the 17 FAIL items plus the unaccepted CONCERNS. Only the changed items are re-reviewed (pass 2).
+
+_session 6f949616-4883-433d-8cc0-e5499baf40aa · turn $14.07 · cost $23.61 · exit 0_

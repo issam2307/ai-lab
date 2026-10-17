@@ -7,7 +7,7 @@ Date: 2026-10-17 · Plugin `0.1.0` · Claude Code 2.1.30x · method as in [phase
 | Fixture | Tier · profile | Phases run here | Result | `lab_check` | Cost |
 |---|---|---|---|---|---|
 | `etsy-lite` | Lite · automation | design, plan | GATE-3, GATE-4 approved; 15 items, 5 risk-flagged items approved alone | 0 errors | ≈ $25 |
-| `saas-full` | Full · saas | CR-001 (re-scope after KC-04 fired), design, plan | CR-001 approved (248 h); GATE-3 approved (design, UX, threat model, 12 ADRs); plan: outline with 29 shared contracts and 3 milestones approved, 38 of 48 items written, then stopped (session limit, then stopped by the owner) | 0 errors | ≈ $60 |
+| `saas-full` | Full · saas | CR-001 (re-scope after KC-04 fired), design, plan | CR-001 approved (248 h); GATE-3 approved (design, UX, threat model, 12 ADRs); plan: outline with 29 shared contracts and 3 milestones approved, all 49 items written in batches, readiness pass 1 (4 PASS · 28 CONCERNS · 17 FAIL); stopped at its cost cap before GATE-4 | 0 errors | ≈ $85 |
 | `comfy-standard` | Standard · processing-pipeline (local ComfyUI + style LoRA) | discover → plan | GATE-0…3 approved; plan stopped at its cost cap after readiness pass 1 (33 items) | 1 error (dangling ref, see W13) | ≈ $66 |
 | `brownfield-sales` | Lite · processing-pipeline + automation (existing Python CLI, adds Amazon KDP) | **end to end**: start → onboard → design → plan → generate-team → deliver ×5 → change request → release 0.4.0 → retrospective | every gate approved; 5 items accepted first time; tag `v0.4.0`; project tests 4 → 51 | 0 errors, 0 warnings | $34 |
 
@@ -33,7 +33,7 @@ The brownfield run is the Phase 6 end-to-end walkthrough: `tests/fixtures/brownf
 | etsy-lite | 15 | 9 M · 6 S | 2–5 | 54–173 (11 over) | 9 PASS · 6 CONCERNS |
 | brownfield-sales | 5 | 3 M · 2 S | 4–5 | 58–73 | all PASS or CONCERNS, all accepted |
 | comfy-standard | 33 | S/M | 3–5 | — | pass 1: 0 PASS · 7 CONCERNS · 20 FAIL |
-| saas-full | 38 of 48 | 29 M · 9 S | 4–5 | 54–68 | not reviewed yet (stopped before readiness) |
+| saas-full | 49 | 36 M · 13 S | 4–5 | 53–68 | pass 1: 4 PASS · 28 CONCERNS · 17 FAIL |
 
 Representative item — [`WI-003-kdp-in-summary.md`](../../tests/fixtures/brownfield-sales/delivered/docs/lab/04-plan/items/WI-003-kdp-in-summary.md) (M, `kind: modify`, 4 files, `wide-footprint`, traces R-001–R-004, R-007, NFR-001/002): five ACs, each Given/When/Then with a `Verify:` command — AC-4 checks that the Etsy/Shopify month stays byte-identical to 0.3.0 (the brief's "existing behaviour stays" constraint); a Behavior section; Rollback = `git revert` of the item's commit (WI-004 first), no data to restore. Reopened to 2.0 by CR-001, re-reviewed, delivered and accepted, 72 lines.
 
@@ -68,6 +68,9 @@ Numbering continues from the Phase 3 report.
 | W35 | 12 deferred findings asked one by one at release (L-004) | One table with recommended triage, multiSelect per group |
 | W36 | 44 of 48 SaaS items risk-flagged (each needs its own approval) | Flags only when the item itself does the risky thing — **not effective here**: 29 of the 30 items written after the fix still carry `personal-data` (a multi-tenant CRM touches client data almost everywhere). See known limitations. |
 | W37 | 67 denials of compound shell commands (brownfield) | One command per Bash call, in the contract and the generated agents |
+| W38 | Readiness ran before the owner's backlog answers were applied: a dozen FAIL/CONCERNS said "Q-1xx not applied" (saas, $14 pass) | Answers applied in one planner revise before readiness |
+| W39 | Reviewing all 49 items at GATE-4 cost $14 and goes stale with every CR (saas) | Readiness at GATE-4 covers the first slice (first milestone or ≤ 15 items); later waves via `/ai-lab:check-readiness` before they start |
+| W40 | The main session used a built-in `fork` agent to write 49 review records (saas) | Contract: only `ai-lab:*` (and generated) agents; records are written by the skill |
 
 ## Known limitations
 
