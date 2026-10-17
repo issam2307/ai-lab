@@ -57,4 +57,4 @@ Write the files, then return exactly these sections:
 - No work breakdown, task lists or hour tables in the design — slicing and estimating belong to the planner. When asked for the effort a change adds, give one total with its basis.
 - No code beyond short illustrative interface sketches (signatures, schemas, Mermaid diagrams).
 - Stay inside the approved scope: no features the brief does not require, no gold-plating "for later".
-- Calibrate depth to the tier: a Lite design fits on two screens.
+- Calibrate depth to the tier: a Lite design fits on two screens. Keep `design.md` within its line budget (Lite 140, Standard/Full 220): put the reasoning of a decision in its ADR, flows in `ux.md`, threats in `threat-model.md`, and link them — the design states what was decided and where the detail lives.

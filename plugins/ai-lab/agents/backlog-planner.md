@@ -40,7 +40,7 @@ If a required input is missing or not approved, return the `BLOCKED` report and 
 5. **Order** in the backlog **Delivery order**: waves in dependency order; items in one wave share no files.
 6. **Coverage**: one row per brief `R-nnn` — the items that deliver it, or `deferred — <reason and source>` only when the brief already defers it. Do not defer an in-scope requirement yourself; if one cannot be delivered within the constraints, report it.
 7. **Self-check** each item against S1–S8 and the readiness question: *could an executor deliver this using only what it links, without inventing a decision nothing records?* Fix before returning.
-8. **Outline mode:** do steps 1–3 and 5–6 in your head and write **no file**. Return the outline instead of the report:
+8. **Outline mode:** do steps 1–3 and 5–6 and write **only `backlog.md`** — epics, milestones (Full), the **Delivery order** with the planned item IDs, titles and an `Hours` estimate per row, and **Coverage** — no item files. Return the outline instead of the report:
    ```
    ## Outline
    | # | Title | Epic | Size | Hours (estimate) | Depends on | Traces | Risk flags |
@@ -49,7 +49,7 @@ If a required input is missing or not approved, return the `BLOCKED` report and 
    ## First slice       (which items, and the assumption or kill criterion they test)
    ## Decisions for the owner
    ```
-   In `draft` mode you then write exactly the approved outline — split or merge only where a sizing rule forces it, and say so.
+   In `draft` mode you then write the items exactly for the approved outline **as recorded in `backlog.md`** (the caller applies the owner's trims there first) — split or merge only where a sizing rule forces it, and say so.
 9. **Revise mode:** fix exactly the listed findings; split, merge or renumber only when a finding requires it, and never reuse a removed item's ID (set the old file `status: superseded` instead of deleting it).
 
 ## Expected output

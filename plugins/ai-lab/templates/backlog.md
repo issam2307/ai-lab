@@ -33,8 +33,8 @@ last_updated: {{YYYY-MM-DD}}
 
 ## Delivery order
 <!-- Topological order: every item comes in a later wave than each item it depends on. Items in one wave are parallel-safe (no shared files). -->
-| Wave | Item | Epic | Depends on | Size |
-|---|---|---|---|---|
+| Wave | Item | Epic | Depends on | Size | Hours |
+|---|---|---|---|---|---|
 
 ## Coverage
 <!-- One row per requirement R-nnn in the brief: the items that deliver it, or "deferred — <reason, owner answer Q-nnn or Supersedes line>". lab_check refuses uncovered requirements at the gate. -->

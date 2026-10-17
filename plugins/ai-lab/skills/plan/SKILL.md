@@ -33,12 +33,12 @@ Render what is missing: `LAB render quality --tier <tier> --profiles <list> --ou
 
 ### 3a. Outline first (planner, no files)
 Invoke **`ai-lab:backlog-planner`** (Agent tool, `subagent_type: "ai-lab:backlog-planner"`) with:
-> Mode: outline. Lab root: docs/lab. Tier: <tier>. Profiles: <list>. Owner decisions so far: <Q-nnn — answer, one line each>. Return the outline in your fixed output format; write no files.
-Check the outline before any item is written: the **total hours** against the time constraints (`C-nn`, owner hours per week × weeks, kill criteria on effort), the number of items, and the first slice. Show it to the owner in ≤ 15 lines and ask one decision question: *Write the items as outlined (Recommended only if the total fits)* · *Trim to fit (the planner's cut list)* · *Change the order or the first slice (say how)*. A plan that does not fit the owner's time is never written as is.
+> Mode: outline. Lab root: docs/lab. Tier: <tier>. Profiles: <list>. Owner decisions so far: <Q-nnn — answer, one line each>. Write the outline into docs/lab/04-plan/backlog.md (no item files) and return it in your fixed output format.
+Check the outline before any item is written: the **total hours** against the time constraints (`C-nn`, owner hours per week × weeks, kill criteria on effort), the number of items, and the first slice. Show it to the owner in ≤ 15 lines and ask one decision question: *Write the items as outlined (Recommended only if the total fits)* · *Trim to fit (the planner's cut list)* · *Change the order or the first slice (say how)*. A plan that does not fit the owner's time is never written as is. Record the answer as a `Q-nnn` row in the backlog's **Planning decisions** and apply a trim to `backlog.md` (planner `revise`, or yourself when it only removes rows) **before** step 3b: the backlog is the approved outline the items are written from.
 
 ### 3b. Write the items (planner, pass 1)
 Render the work-item template for each active profile: `LAB render work-item --tier <tier> --profiles <profile>` (one call per profile; it prints to the terminal). Invoke the planner again:
-> Mode: draft. Lab root: docs/lab. Tier: <tier>. Profiles: <list>. Approved outline: <paste the outline as approved, with the owner's changes>. Owner decisions so far: <…>. Rendered work-item template per profile: <paste each, headed by its profile name>. Write backlog.md and the work items exactly for this outline and return your report in your fixed output format.
+> Mode: draft. Lab root: docs/lab. Tier: <tier>. Profiles: <list>. Approved outline: docs/lab/04-plan/backlog.md (Q-nnn). Owner decisions so far: <…>. Rendered work-item template per profile: <paste each, headed by its profile name>. Write backlog.md and the work items exactly for this outline and return your report in your fixed output format.
 
 If it returns `BLOCKED`, fix what is yours or stop and report.
 
