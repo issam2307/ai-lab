@@ -71,11 +71,11 @@ Follow `gate-procedure.md`:
   Save as `docs/lab/reviews/plan-audit-<n>.md`; owner responses as in the other phases.
 - Artifacts for approval: `quality`, `backlog`, and every item with a PASS/CONCERNS readiness record **without** `risk_flags`. `LAB open-gate GATE-4 --artifacts quality,backlog,WI-001,…` (include the risk-flagged items too: open-gate moves them to in-review).
 - Gate summary `docs/lab/reviews/gate-4-planning-<n>.md`: items table (ID, size, readiness verdict, flags), coverage, DoD additions, accepted CONCERNS.
-- Ask in **one** `AskUserQuestion` call (up to 4 questions; more flagged items → a second call):
+- Ask in `AskUserQuestion` calls of up to 4 questions:
   1. "Approve GATE-4 — quality, backlog and <n> ready items?" — Approve · Approve with changes · Reject.
-  2. One question per risk-flagged item: "Approve <WI> (<flags>; rollback: <one line>)?" — Approve · Not yet.
+  2. Risk-flagged items: multiSelect questions "Which of these risk-flagged items do you approve?" — **one option per item** (label `<WI>`, description `<flags>; rollback: <one line>`), ≤ 4 options per question. Each item is still approved by its own selection; unselected items stay in draft.
 - Record, in this order:
-  1. each approved risk-flagged item alone: `LAB approve-items --items <WI> --gate GATE-4 --words "<answer to its question>"`;
+  1. each selected risk-flagged item alone: `LAB approve-items --items <WI> --gate GATE-4 --words "<the owner's answer to that question>"` (one call and one gate-log row per item);
   2. `LAB gate GATE-4 --decision approved --artifacts quality,backlog,<unflagged items> --words "…" --next-phase 5-enablement --next-action "/ai-lab:generate-team — generate the execution team and conventions"`.
   Risk-flagged items the owner did not approve: `LAB set <item file> status=draft`; they stay out until `/ai-lab:check-readiness <WI>` approves them.
 

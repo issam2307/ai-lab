@@ -43,7 +43,7 @@ One table: item · verdict · top finding · fix with. Then the summary line. FA
 ### 5. Approve (standalone mode only)
 Ask with `AskUserQuestion`:
 - One question for all PASS and CONCERNS items **without** `risk_flags` (multiSelect: the items to approve; CONCERNS items say their concern in the option description).
-- **One question per item with `risk_flags`** — Approve · Not yet — naming its flags and its Rollback in one line. Risk-flagged items get the owner's explicit approval individually (`sizing.md`, per-item escalation).
+- **Items with `risk_flags`:** multiSelect questions with one option per item (≤ 4 per question), each option naming the item's flags and its Rollback in one line. Each item is approved only by its own selection and recorded in its own row (`sizing.md`, per-item escalation).
 Record only what the owner selected, with their words:
 - `LAB approve-items --items <WI-a,WI-b> --words "<owner's answer, verbatim>"` for the multiSelect answer;
 - `LAB approve-items --items <WI-x> --words "…"` once per approved risk-flagged item.

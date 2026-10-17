@@ -35,6 +35,7 @@ def main():
     ap.add_argument("--resume")
     ap.add_argument("--log", required=True)
     ap.add_argument("--timeout", type=int, default=3600)
+    ap.add_argument("--model", help="model for the headless session (default: the account default)")
     a = ap.parse_args()
 
     msg = Path(a.message_file).read_text()
@@ -44,6 +45,8 @@ def main():
            "--permission-mode", "acceptEdits", "--allowedTools", *ALLOWED]
     if a.resume:
         cmd += ["--resume", a.resume]
+    if a.model:
+        cmd += ["--model", a.model]
     cmd += ["--", msg]
     proc = subprocess.run(cmd, cwd=a.workdir, capture_output=True, text=True, timeout=a.timeout,
                           stdin=subprocess.DEVNULL)
