@@ -26,7 +26,7 @@ Scope = the milestone in `$ARGUMENTS` (Full tier: one milestone per release), or
 ### 2. Triage what is left
 - **Deferred findings** (`docs/lab/deferred.md`, rows not yet triaged): one multiSelect-free decision per row, batched in `AskUserQuestion` calls of ≤ 4 — *fix before release (new item through /ai-lab:change-request)* · *ship with it (becomes RISK-nnn, accepted)* · *later (keep, mark "next release")* · *drop (say why)*. Write the decision in the row's **Triage** cell with the date.
 - **Requirements** not delivered and not deferred → the owner decides: *hold the release* · *defer (Supersedes line in the release note's Deferred section, confirmed at the gate)*.
-- **Risks** (`risks.md`, or the brief's Risks at Lite): every risk is closed (evidence), mitigated (by which item) or accepted by the owner. An unaccepted open risk gets an explicit owner answer — never by inference.
+- **Risks** (`risks.md`, or the brief's Risks at Lite, plus every "Risks accepted in this phase" section of the design and the backlog): every risk is closed (evidence), mitigated (by which item) or accepted by the owner. An unaccepted open risk gets an explicit owner answer — never by inference.
 
 ### 3. Release note
 Version: `$ARGUMENTS` or ask (decision question; recommend the next semantic version from `git tag --list` and the scope: new capability → minor, fixes only → patch). `LAB render release --tier <tier> --profiles <list> --out docs/lab/07-delivery/release-<version>.md`; set `id: release-<version>`. Fill:

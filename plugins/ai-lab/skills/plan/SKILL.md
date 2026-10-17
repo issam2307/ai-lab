@@ -31,9 +31,14 @@ Render what is missing: `LAB render quality --tier <tier> --profiles <list> --ou
 - **DoD:** keep the base lines; add each active profile's "DoD additions"; add one line per NFR that work items must prove (cite the `NFR-nnn` and its threshold and evidence); keep the tier lines. Every line is checkable with evidence named in **Evidence expected**.
 - Owner round only if a DoD line costs real effort and is not already required by an approved NFR or constraint (e.g. a coverage threshold, an end-to-end test environment): ask it as a decision question. Otherwise state the DoD and move on.
 
-### 3. Slice (planner, pass 1)
-Render the work-item template for each active profile: `LAB render work-item --tier <tier> --profiles <profile>` (one call per profile; it prints to the terminal). Invoke **`ai-lab:backlog-planner`** (Agent tool, `subagent_type: "ai-lab:backlog-planner"`) with:
-> Mode: draft. Lab root: docs/lab. Tier: <tier>. Profiles: <list>. Owner decisions so far: <Q-nnn — answer, one line each>. Rendered work-item template per profile: <paste each, headed by its profile name>. Write backlog.md and the work items and return your report in your fixed output format.
+### 3a. Outline first (planner, no files)
+Invoke **`ai-lab:backlog-planner`** (Agent tool, `subagent_type: "ai-lab:backlog-planner"`) with:
+> Mode: outline. Lab root: docs/lab. Tier: <tier>. Profiles: <list>. Owner decisions so far: <Q-nnn — answer, one line each>. Return the outline in your fixed output format; write no files.
+Check the outline before any item is written: the **total hours** against the time constraints (`C-nn`, owner hours per week × weeks, kill criteria on effort), the number of items, and the first slice. Show it to the owner in ≤ 15 lines and ask one decision question: *Write the items as outlined (Recommended only if the total fits)* · *Trim to fit (the planner's cut list)* · *Change the order or the first slice (say how)*. A plan that does not fit the owner's time is never written as is.
+
+### 3b. Write the items (planner, pass 1)
+Render the work-item template for each active profile: `LAB render work-item --tier <tier> --profiles <profile>` (one call per profile; it prints to the terminal). Invoke the planner again:
+> Mode: draft. Lab root: docs/lab. Tier: <tier>. Profiles: <list>. Approved outline: <paste the outline as approved, with the owner's changes>. Owner decisions so far: <…>. Rendered work-item template per profile: <paste each, headed by its profile name>. Write backlog.md and the work items exactly for this outline and return your report in your fixed output format.
 
 If it returns `BLOCKED`, fix what is yours or stop and report.
 

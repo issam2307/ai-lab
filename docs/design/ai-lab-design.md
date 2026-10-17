@@ -64,7 +64,7 @@ Delivery itself (implementing a work item) is **not** an AI LAB skill: it is the
 | Component | Responsibility |
 |---|---|
 | `scripts/lab_check.py` (Python 3, stdlib) | Mechanical integrity: front-matter schema, ID uniqueness/format, status rules, approval-log match, `depends_on`/trace resolution (incl. `file#anchor`), orphans, unresolved `[NEEDS CLARIFICATION]`, mechanical sizing rules, required sections per tier/profile. Output: text + `--json`. Exit 0 / 1. |
-| `templates/` | One template per artifact type; tier-conditional sections marked `<!-- tier: standard+ -->` / `<!-- tier: full -->`; profile sections marked `<!-- profile: genai-pipeline -->`. Skills strip non-applicable sections at instantiation. |
+| `templates/` | One template per artifact type; tier-conditional sections marked `<!-- tier: standard+ -->` / `<!-- tier: full -->`; profile sections marked `<!-- profile: processing-pipeline -->`. Skills strip non-applicable sections at instantiation. |
 | `profiles/<name>.md` | Profile data (§6). |
 | `rules/` | Shared rule files referenced by several components, written once: `sizing.md`, `question-protocol.md`, `status-rules.md`, `failure-behavior.md`. |
 
@@ -271,7 +271,7 @@ Phase 6 loops per item; phases 4–7 can loop per milestone.
 `profiles/<name>.md`: YAML front-matter for machine fields, Markdown sections for content agents read.
 
 ```yaml
-name: genai-pipeline
+name: processing-pipeline
 unit_of_work: pipeline step or experiment
 max_files: 4
 size_guide: "one pipeline step or one experiment testing one hypothesis"
@@ -282,7 +282,7 @@ verification_types: [reproducible-run, eval-metric, visual-review, unit-test]
 
 Body sections (fixed headings): `Discovery prompts`, `NFR & compliance checklist`, `Design sections`, `Verification types`, `DoD additions`, `Executor roles`, `Known pitfalls`.
 
-Initial profiles: `saas`, `genai-pipeline`, `digital-product`, `automation`. **Combining:** `profiles: [saas, automation]` — checklists and DoD additions are unioned; each work item picks one `profile`, which selects its template. **Adding a profile** = add a profile file and its `<!-- profile: name -->` blocks in the shared templates (`work-item.md`, `design.md`); `lab_check.py` discovers profiles from the directory; no agent or skill changes. *(Phase 2 refinement: one template per artifact type with profile blocks, instead of one work-item template per profile — avoids duplicating the common sections four times.)*
+Initial profiles: `saas`, `processing-pipeline`, `digital-product`, `automation`. **Combining:** `profiles: [saas, automation]` — checklists and DoD additions are unioned; each work item picks one `profile`, which selects its template. **Adding a profile** = add a profile file and its `<!-- profile: name -->` blocks in the shared templates (`work-item.md`, `design.md`); `lab_check.py` discovers profiles from the directory; no agent or skill changes. *(Phase 2 refinement: one template per artifact type with profile blocks, instead of one work-item template per profile — avoids duplicating the common sections four times.)*
 
 ## 7. Work items
 
@@ -292,7 +292,7 @@ One `type: work-item` with common sections; the profile template adds sections.
 
 Common sections: `Goal` (one sentence) · `Context` (links `path#anchor` only — every piece the executor needs) · `Acceptance criteria` (AC-n, Given/When/Then, each with `Verify:`) · `Files / components` · `Out of scope` · `Verification` (commands/checks) · `Rollback` (when `risk_flags`).
 
-Profile additions: **saas** — API/UI/data touchpoints, migration note · **genai-pipeline** — workflow file, models + hashes, seed, inputs, evaluation metric and threshold · **digital-product** — asset spec (format, dimensions, license), QA checklist · **automation** — trigger, idempotency, failure/retry behavior, external rate limits, dry-run mode. Brownfield/bugfix items add `Current / Expected / Unchanged behavior`.
+Profile additions: **saas** — API/UI/data touchpoints, migration note · **processing-pipeline** — workflow file, models + hashes, seed, inputs, evaluation metric and threshold · **digital-product** — asset spec (format, dimensions, license), QA checklist · **automation** — trigger, idempotency, failure/retry behavior, external rate limits, dry-run mode. Brownfield/bugfix items add `Current / Expected / Unchanged behavior`.
 
 ### 7.2 Sizing rules (`rules/sizing.md`)
 
@@ -319,7 +319,7 @@ Profile additions: **saas** — API/UI/data touchpoints, migration note · **gen
 
 Writes into the target project (project agents outrank plugin agents):
 
-- `.claude/agents/<slug>-<role>.md` — roles from the profile's `Executor roles` (e.g. saas: `backend-dev`, `frontend-dev`, `test-engineer`; genai: `pipeline-engineer`, `evaluator`; digital-product: `asset-producer`; automation: `automation-engineer`). Least-privilege tools, **never `Agent`**. Each agent's body: refuse unless the item is `approved`, its readiness verdict is PASS, and deps are `accepted`; read only the item and its linked anchors + `conventions.md`; obey `quality.md` DoD; write `evidence/` output; never change artifact status; out-of-scope findings → `deferred.md`.
+- `.claude/agents/<slug>-<role>.md` — roles from the profile's `Executor roles` (e.g. saas: `backend-dev`, `frontend-dev`, `test-engineer`; processing-pipeline: `pipeline-engineer`, `evaluator`; digital-product: `asset-producer`; automation: `automation-engineer`). Least-privilege tools, **never `Agent`**. Each agent's body: refuse unless the item is `approved`, its readiness verdict is PASS, and deps are `accepted`; read only the item and its linked anchors + `conventions.md`; obey `quality.md` DoD; write `evidence/` output; never change artifact status; out-of-scope findings → `deferred.md`.
 - `.claude/skills/<slug>-deliver/SKILL.md` — the project's orchestrator playbook (main thread): pick next ready item → `/ai-lab:check-readiness` (JIT) → dispatch to the matching executor agent → `/ai-lab:review-acceptance` → owner decision → update `state.md`.
 - `docs/lab/05-enablement/conventions.md` — only intent, divergent conventions, observed pitfalls.
 - A marked block in the project `CLAUDE.md` pointing to `docs/lab/state.md` and the deliver skill.
@@ -346,7 +346,7 @@ plugins/ai-lab/
 ├── agents/   (7)
 ├── skills/   (13, each SKILL.md < 500 lines)
 ├── templates/   one per artifact type (tier/profile blocks) + generated/{agent,deliver-skill}.md (Phase 5)
-├── profiles/    saas.md genai-pipeline.md digital-product.md automation.md
+├── profiles/    saas.md processing-pipeline.md digital-product.md automation.md
 ├── rules/       artifact-contract.md tiers.json gate-procedure.md sizing.md question-protocol.md status-rules.md failure-behavior.md
 └── scripts/lab_check.py
 docs/design/  docs/notes/  docs/lessons/inbox.md

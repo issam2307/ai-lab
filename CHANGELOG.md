@@ -25,13 +25,13 @@ All notable changes to AI LAB. Versions follow `plugins/ai-lab/.claude-plugin/pl
 ### Changed
 - The question protocol never counts "not sure", silence or "stated and not contested" as an answer. Each `Supersedes:` line gets its own owner question. A change that weakens an approved requirement goes through `change-request`.
 - Profiles are now technology- and channel-neutral:
-  - `genai-pipeline` covers any processing pipeline: generative AI, LLM batch jobs, data/ETL, media and document processing.
+  - `genai-pipeline` is renamed `processing-pipeline` and covers any processing pipeline: generative AI, LLM batch jobs, data/ETL, media and document processing.
   - `automation` and `digital-product` cover any sales channel: Etsy, Amazon/KDP, eBay, Shopify, WooCommerce, print-on-demand, publishers.
 - Lite projects keep a short `backlog.md` (delivery order and coverage only).
 - The design line budget depends on the tier (Lite 140, Standard/Full 220).
 
 ### Migration
-- None needed. No version has been released yet.
+- No released version exists yet. A project created with a 0.1.0-dev build that uses `genai-pipeline` must replace it with `processing-pipeline` in `docs/lab/state.md` (`profiles`) and in every work item's `profile`.
 
 ### Pending
 - Phase 5: `generate-team`, `review-acceptance`, `change-request`, `onboard`; agents `acceptance-reviewer`, `codebase-analyst`.

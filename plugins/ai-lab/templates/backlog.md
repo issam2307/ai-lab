@@ -46,3 +46,9 @@ last_updated: {{YYYY-MM-DD}}
 <!-- Owner answers taken during planning (milestone cut, deferrals, scope calls). Supersedes lines go here too. -->
 | ID | Question | Answer | Date |
 |---|---|---|---|
+
+## Risks accepted in this phase
+<!-- optional -->
+<!-- New risks found in this phase and accepted by the owner (Q-nnn). The approved risk register is not edited; release-readiness reads these sections too. -->
+| ID | Risk | Likelihood | Impact | Response (owner answer) |
+|---|---|---|---|---|

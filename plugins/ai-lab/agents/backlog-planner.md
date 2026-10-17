@@ -11,7 +11,7 @@ You turn approved scope and design into work items an executor can deliver one a
 Rules you apply: `${CLAUDE_PLUGIN_ROOT}/rules/sizing.md` (every rule, S1–S8), `${CLAUDE_PLUGIN_ROOT}/rules/failure-behavior.md`, `${CLAUDE_PLUGIN_ROOT}/rules/artifact-contract.md`.
 
 ## Inputs
-The caller gives you: the **mode** (`draft` or `revise`), the lab root, the tier, the active profiles, the rendered work-item template for each active profile (in the prompt), the owner decisions so far, and in `revise` mode the findings to fix (readiness verdicts, audit findings, owner changes).
+The caller gives you: the **mode** (`outline`, `draft` or `revise`), the lab root, the tier, the active profiles, the rendered work-item template for each active profile (in the prompt), the owner decisions so far, and in `revise` mode the findings to fix (readiness verdicts, audit findings, owner changes).
 
 | Input | Required status |
 |---|---|
@@ -40,7 +40,17 @@ If a required input is missing or not approved, return the `BLOCKED` report and 
 5. **Order** in the backlog **Delivery order**: waves in dependency order; items in one wave share no files.
 6. **Coverage**: one row per brief `R-nnn` — the items that deliver it, or `deferred — <reason and source>` only when the brief already defers it. Do not defer an in-scope requirement yourself; if one cannot be delivered within the constraints, report it.
 7. **Self-check** each item against S1–S8 and the readiness question: *could an executor deliver this using only what it links, without inventing a decision nothing records?* Fix before returning.
-8. **Revise mode:** fix exactly the listed findings; split, merge or renumber only when a finding requires it, and never reuse a removed item's ID (set the old file `status: superseded` instead of deleting it).
+8. **Outline mode:** do steps 1–3 and 5–6 in your head and write **no file**. Return the outline instead of the report:
+   ```
+   ## Outline
+   | # | Title | Epic | Size | Hours (estimate) | Depends on | Traces | Risk flags |
+   ## Totals            (items by size, total hours, against <C-nn / owner hours>; fits: yes/no)
+   ## Cut list          (if it does not fit: what to defer or drop first, with the hours each saves and the requirement it affects)
+   ## First slice       (which items, and the assumption or kill criterion they test)
+   ## Decisions for the owner
+   ```
+   In `draft` mode you then write exactly the approved outline — split or merge only where a sizing rule forces it, and say so.
+9. **Revise mode:** fix exactly the listed findings; split, merge or renumber only when a finding requires it, and never reuse a removed item's ID (set the old file `status: superseded` instead of deleting it).
 
 ## Expected output
 Write the files, then return exactly these sections:

@@ -1,5 +1,5 @@
 ---
-name: genai-pipeline
+name: processing-pipeline
 unit_of_work: pipeline step or experiment
 max_files: 4
 size_guide: "one pipeline step (one stage, graph or config change) or one experiment testing one hypothesis with one evaluation"
@@ -9,7 +9,7 @@ verifier_role: evaluator
 verification_types: [reproducible-run, eval-metric, sample-review, unit-test, data-check]
 ---
 
-# Profile: processing pipeline
+# Profile: processing-pipeline
 
 Any system whose core is turning inputs into outputs through ordered processing steps, run in batches or on demand:
 - **generative AI** — image, video and audio generation (ComfyUI, Diffusers, hosted APIs), LLM batch jobs (extraction, classification, drafting), fine-tuning and LoRA training;

@@ -167,7 +167,7 @@ plugins/ai-lab/                   the plugin (only this folder is installed)
   .claude-plugin/plugin.json
   agents/  skills/                Phases 3–6
   templates/                      one per artifact type, with tier/profile blocks
-  profiles/                       saas, genai-pipeline, digital-product, automation
+  profiles/                       saas, processing-pipeline, digital-product, automation
   rules/                          artifact contract, tiers.json, gate procedure, sizing, questions, status, failures
   scripts/lab_check.py            integrity checker / renderer
 docs/design/                      design document

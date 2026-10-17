@@ -539,5 +539,13 @@ last_updated: 2026-10-16
         self.edit("docs/lab/04-plan/quality.md", "Sizing rules apply.", "Sizing rules apply, mostly.")
         self.assertIn("edited-after-approval", self.codes())
 
+    def test_gate_refuses_artifact_with_errors(self):
+        self.edit("docs/lab/04-plan/quality.md", "Sizing rules apply.", "Sizing rules apply (see C-09).")
+        run(self.tmp, "open-gate", "GATE-4", "--artifacts", "quality,backlog")
+        rc, _, err = run(self.tmp, "gate", "GATE-4", "--decision", "approved", "--artifacts", "quality,backlog",
+                         "--words", "ok", "--next-phase", "5-enablement")
+        self.assertEqual(rc, 1)
+        self.assertIn("dangling-ref", err)
+
 if __name__ == "__main__":
     unittest.main()

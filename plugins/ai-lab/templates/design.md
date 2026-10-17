@@ -41,7 +41,7 @@ last_updated: {{YYYY-MM-DD}}
 {{resources, versioning, error model}}
 <!-- /profile -->
 
-<!-- profile: genai-pipeline -->
+<!-- profile: processing-pipeline -->
 ## Pipeline graph
 {{steps with inputs and outputs; config or workflow files; where each step runs}}
 
@@ -98,3 +98,9 @@ last_updated: {{YYYY-MM-DD}}
 
 ## Open design questions
 <!-- optional -->
+
+## Risks accepted in this phase
+<!-- optional -->
+<!-- New risks found in this phase and accepted by the owner (Q-nnn). The approved risk register is not edited; release-readiness reads these sections too. -->
+| ID | Risk | Likelihood | Impact | Response (owner answer) |
+|---|---|---|---|---|

@@ -49,7 +49,7 @@ size: {{S|M}}
 <!-- optional -->
 {{API endpoints, UI screens, tables/migrations touched; tenant-isolation note}}
 <!-- /profile -->
-<!-- profile: genai-pipeline -->
+<!-- profile: processing-pipeline -->
 ## Run specification
 {{entry point and config or workflow file, pinned versions (hashes), seed and parameters, inputs, evaluation metric and threshold}}
 <!-- /profile -->

@@ -65,7 +65,7 @@ FILE_LEVEL_PREFIXES = ("WI", "ADR", "CR")
 # Where an inline ID may be *defined* (artifact types). "*" = any lifecycle artifact.
 DEFINED_IN = {
     "G": {"brief"}, "M": {"brief"}, "R": {"brief"}, "C": {"brief"}, "NFR": {"nfr", "brief"},
-    "A": {"*"}, "Q": {"*"}, "KC": {"challenge", "discovery"}, "RISK": {"risks", "brief"},
+    "A": {"*"}, "Q": {"*"}, "KC": {"challenge", "discovery"}, "RISK": {"risks", "brief", "design", "backlog"},
     "T": {"threat-model"}, "EP": {"backlog"}, "MS": {"backlog"},
 }
 SHARED_PREFIXES = ("A", "Q")
@@ -1106,6 +1106,7 @@ def cmd_gate(args):
     tokens, problems, plan = [], [], []
     if args.decision in GATE_APPROVALS:
         problems += item_approval_problems(root, fids)
+        problems += artifact_error_problems(root, fids)
     for fid in fids:
         p = find_by_id(root, fid)
         if not p:
@@ -1179,6 +1180,19 @@ def item_approval_problems(root: Path, fids, drafts_ok=False):
     return problems
 
 
+def artifact_error_problems(root: Path, fids):
+    """An artifact is never approved while lab_check reports errors located in it."""
+    lab = Lab(root)
+    lab.run()
+    rels = {d.rel: d.fm.get("id") for d in lab.docs if d.fm and d.fm.get("id") in fids}
+    out = []
+    for f in lab.findings:
+        rel = f.where.split(":")[0]
+        if f.severity == "error" and rel in rels:
+            out.append(f"{rels[rel]}: lab_check error [{f.code}] {f.message}")
+    return out
+
+
 def cmd_approve_items(args):
     root = Path(args.root)
     state = root / "state.md"
@@ -1190,7 +1204,7 @@ def cmd_approve_items(args):
     if not fids or any(not f.startswith("WI-") for f in fids):
         print("refused: --items takes work-item ids only (WI-nnn,...)", file=sys.stderr)
         return 1
-    problems = item_approval_problems(root, fids, drafts_ok=True)
+    problems = item_approval_problems(root, fids, drafts_ok=True) + artifact_error_problems(root, fids)
     paths = []
     for fid in fids:
         p = find_by_id(root, fid)
