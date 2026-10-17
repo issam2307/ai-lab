@@ -4,7 +4,7 @@ AI LAB is a Claude Code plugin. It takes a project from a raw description to del
 
 It works for SaaS products, processing pipelines (gen-AI generation such as ComfyUI or LLM batch jobs, data/ETL, media and document processing), digital products (printables, templates, e-books and print-on-demand books), business automations (for example an online shop run across Etsy, Amazon/KDP, Shopify or other channels) and existing codebases. The core stays the same for all of them. What changes is the **profile**, which sets vocabulary, required artifacts and quality criteria, and the **rigor tier** (Lite / Standard / Full), which sets how many artifacts are needed and how deep they go.
 
-> **Status: `0.1.0-dev`.** Phases 0–4 work: `start`, `status`, `discover`, `define`, `design`, `plan` and `check-readiness`, with their agents. `generate-team`, delivery support, `change-request`, brownfield `onboard`, `release-readiness` and `retrospective` arrive in Phases 5–6. See the [CHANGELOG](CHANGELOG.md). The design is in [docs/design/ai-lab-design.md](docs/design/ai-lab-design.md).
+> **Status: `0.1.0`.** The whole lifecycle works, from `start` to `retrospective`, including brownfield onboarding, the generated team, delivery, change requests and release. It was dry-run end to end on an existing codebase (`tests/fixtures/brownfield-sales`). The Standard and Full fixtures were dry-run through planning. See the [CHANGELOG](CHANGELOG.md) for known limitations. The design is in [docs/design/ai-lab-design.md](docs/design/ai-lab-design.md), and the dry-run reports are in [docs/notes/](docs/notes/).
 
 ---
 
@@ -15,6 +15,7 @@ It works for SaaS products, processing pipelines (gen-AI generation such as Comf
 | Claude Code 2.1.29x or later | `claude --version` |
 | Git access to the private repo `issam2307/ai-lab` (SSH key on GitHub, or `gh auth login` followed by `gh auth setup-git`) | `git ls-remote git@github.com:issam2307/ai-lab.git` |
 | Python 3.9 or later (used by the integrity checker) | `python3 --version` |
+| The project is a git repository (acceptance diffs each work item against the commit it started from; `/ai-lab:start` offers `git init` if it is not) | `git status` |
 
 ---
 
@@ -95,7 +96,9 @@ claude plugin marketplace update ai-lab
 claude plugin update ai-lab@ai-lab --scope project
 ```
 
-Restart Claude Code, or run `/reload-plugins` in an open session. If an update changes the artifact format, the CHANGELOG has a **Migration** section, and `/ai-lab:status` reports any artifact that no longer conforms.
+Restart Claude Code, or run `/reload-plugins` in an open session. If an update changes the artifact format, the CHANGELOG has a **Migration** section, and `/ai-lab:status` reports any artifact that no longer conforms. Approved artifacts are never failed for a section a newer template added (a `template-drift` warning only); they pick it up at their next change request.
+
+If the CHANGELOG says the generated team changed, regenerate it in each project with `/ai-lab:generate-team` — it rewrites `.claude/agents/<project>-*.md` and the deliver skill and keeps your additions inside their `<!-- keep -->` blocks.
 
 ---
 
@@ -111,11 +114,12 @@ Each command below is a phase. Every phase ends with a **gate**: a one-page summ
 | What exactly? | `/ai-lab:define` | Brief (goals, requirements, scope, non-goals, metrics), NFRs, compliance, cost and risks, followed by an audit. |
 | How? | `/ai-lab:design` | Architecture, pipeline or process design, UX flows when relevant, ADRs, and a threat model at Full tier. |
 | In what pieces? | `/ai-lab:plan` | Definition of Ready / Definition of Done, epics, and work items small enough for one agent session, each checked for readiness. |
-| Is this item ready? | `/ai-lab:check-readiness [WI-nnn … \| jit WI-nnn]` | Readiness review of items added or changed after planning, your approval, and the pre-start check (approved, nothing it relies on changed, dependencies accepted). |
+| Is this item ready? | `/ai-lab:check-readiness [WI-nnn … \| jit WI-nnn \| start WI-nnn]` | Readiness review of items added or changed after planning, your approval, and the pre-start check (approved, nothing it relies on changed, dependencies accepted). |
 | Who builds? | `/ai-lab:generate-team` | Writes the project's execution agents and a `/<project>-deliver` skill. |
-| Build | `/<project>-deliver` | For each item: readiness re-check, then the executor agent implements it, then an acceptance review with evidence, then your decision. |
+| Build | `/<project>-deliver [WI-nnn]` | One item per run: just-in-time readiness check, the executor agent implements it (and, at Standard/Full, a verifier checks it), then an acceptance review that runs the item's checks and records evidence, then your accept/reject decision and an offer to commit. An interrupted item resumes; a rejected item is reworked from the acceptance findings. |
 | Something changed | `/ai-lab:change-request` | Finds every affected artifact through IDs, edits them in place, and re-opens the right gates. |
-| Ship | `/ai-lab:release-readiness` | Release gate and delivery notes. |
+| Accept | `/ai-lab:review-acceptance WI-nnn` | Called by the deliver skill; runs on its own to re-review a delivered item. |
+| Ship | `/ai-lab:release-readiness [version] [MS-nn]` | Checks the scope is accepted with evidence and every requirement delivered or deferred, triages leftovers, writes the release note, runs the release gate and offers the git tag (never pushes). |
 | Learn | `/ai-lab:retrospective` | Lessons, pruning of the generated agents, and promotion of lab-level lessons. |
 
 A Lite project produces about seven files plus its work items. A Full project adds NFRs, a risk register, a design document, ADRs, a threat model and a release audit. The phase sequence is the same either way.
@@ -139,6 +143,14 @@ git commit -am "chore: remove AI LAB"
 ```
 
 `docs/lab/` stays in your repo, because it is your project documentation. Delete it yourself if you don't want it.
+
+The generated team also stays, and it calls `/ai-lab:*` skills that are no longer installed. Remove it unless you reinstall later:
+
+```bash
+rm .claude/agents/<project>-*.md
+rm -r .claude/skills/<project>-deliver
+# and delete the block between <!-- ai-lab:begin --> and <!-- ai-lab:end --> in CLAUDE.md
+```
 
 ---
 
@@ -165,7 +177,7 @@ Repository layout:
 .claude-plugin/marketplace.json   marketplace "ai-lab" → ./plugins/ai-lab
 plugins/ai-lab/                   the plugin (only this folder is installed)
   .claude-plugin/plugin.json
-  agents/  skills/                Phases 3–6
+  agents/  skills/                13 skills, 7 agents
   templates/                      one per artifact type, with tier/profile blocks
   profiles/                       saas, processing-pipeline, digital-product, automation
   rules/                          artifact contract, tiers.json, gate procedure, sizing, questions, status, failures
@@ -173,5 +185,5 @@ plugins/ai-lab/                   the plugin (only this folder is installed)
 docs/design/                      design document
 docs/notes/                       research notes
 docs/lessons/inbox.md             lessons promoted from projects
-tests/                            checker tests and dry-run fixtures
+tests/                            checker tests, dry-run harness and fixtures (etsy-lite, saas-full, comfy-standard, brownfield-sales)
 ```

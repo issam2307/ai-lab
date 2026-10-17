@@ -2,9 +2,9 @@
 id: challenge
 type: challenge
 status: approved
-version: 1.0
+version: 2.0
 depends_on: [discovery]
-last_updated: 2026-10-16
+last_updated: 2026-10-17
 ---
 
 # Challenge — RenewalDesk
@@ -23,7 +23,7 @@ last_updated: 2026-10-16
 | 1. A-001 — missed renewals cost brokers enough to pay, and the renewal date is still the retention moment. | Insurers must already send an *avis d'échéance* before the cancellation deadline (Code des assurances L113-15-1); a RenewalDesk email with renewal date, insurer and policy type (Q-014) duplicates it. Since loi Hamon (L113-15-2) auto/home clients can cancel any time after year 1; health cover since Dec 2020 and borrower insurance (loi Lemoine) likewise. Share of these lines in brokers' books: unverified. | Lost-clients review: the 5 contacts list clients lost in the last 12 months with month, line, and at renewal vs mid-term. 1 week, no code. | **Test it first** — lost-clients review with the 5 contacts (KC-02), also showing the line mix of their books. (2026-10-16) |
 | 2. A-007 — brokers will pay €29/seat/month for renewal tracking and reminders only. | Full suites list at the same entry price (Lya Starter €29/month/user, CourtiGo from €29.90/month). Q-012 tests stated intent, not payment. | Paid pre-order or signed letter of intent at €29/seat from the 2 pilots and 3 other contacts. | **Test it first** with a paid commitment — ≥ 2 paid pre-orders / signed LOIs at €29/seat (KC-01). (2026-10-16) |
 | 3. A-004 / A-013 — 50 paying brokerages in year 1 from network, referrals and one association. | 5 contacts today; 50 in 12 months ≈ one new paying brokerage a week, sold on part of the same 15 h/week that covers build and support (Q-008). | Ask the 5 contacts for 20 referrals and request the association meeting now; count demos booked within 3 weeks. | **Test it first**, then set the year-1 target after the pilots — 20 referrals + association meeting (KC-03). (2026-10-16) |
-| 4. A-005 — the MVP fits in ≈ 250 hours. | Multi-tenancy with isolation tests, mandatory MFA, roles, Stripe per-seat billing with trial and VAT, CSV import, batch-approval email flow, bounce/unsubscribe handling (Q-020), GDPR export/deletion (Q-021), pipeline view — a lot for 250 h even on the owner's stack (Q-018). | Hour estimate per item against 250 h this week. | **Test it first** — backlog estimate by 2026-10-30 (KC-04); if > 250 h, v1 is cut to the single-tenant pilot version. (2026-10-16) |
+| 4. A-005 — the MVP fits in ≈ 250 hours. | Multi-tenancy with isolation tests, mandatory MFA, roles, Stripe per-seat billing with trial and VAT, CSV import, batch-approval email flow, bounce/unsubscribe handling (Q-020), GDPR export/deletion (Q-021), pipeline view — a lot for 250 h even on the owner's stack (Q-018). | Hour estimate per item against 250 h this week. | **Test it first** — backlog estimate by 2026-10-30 (KC-04); if > 250 h, v1 is cut to the single-tenant pilot version. (2026-10-16) CR-001: the 308.5 h estimate was re-scoped to 248 h within the multi-tenant MVP instead (Q-078, Q-086). (2026-10-17) |
 | 5. A-002 — switching is cheap because brokers can import a spreadsheet. | Insurer portals are a main tool (Q-005); renewal dates and client emails may be spread across several extranets, not one spreadsheet. | Each pilot sends an anonymised export of its real book; measure the share of rows with both a renewal date and a client email. | **Test it first** — inferred from the concierge-first choice: pilots hand over their real spreadsheets, share of usable rows measured. Confirmed by owner. (2026-10-16) |
 
 ## Fatal-flaw candidates
@@ -44,7 +44,7 @@ last_updated: 2026-10-16
 | Don't build | The lost-clients review shows losses are mostly mid-term or unrelated to renewal dates, or the pilots won't pre-pay. | Not chosen now; owner chose concierge-first (see below). Remains the outcome if KC-01 or KC-02 fails. (2026-10-16) |
 | Buy / use existing (CourtiGo, Lya, or spreadsheet + mail-merge templates) | Brokers want a full suite at a similar price, or a template plus calendar solves the pain. | Not chosen now; owner chose concierge-first. (2026-10-16) |
 | Narrower: 4-week concierge test — the owner sends broker-approved reminder batches by hand from each pilot's spreadsheet with an off-the-shelf mailer | Always before coding: tests A-001, A-006, A-011 for ≈ €0 and < 20 h. | **Chosen** — concierge test first, then build; owner accepts the MVP date moving back ≈ 5 weeks. (2026-10-16) |
-| Narrower: single-tenant build for the 2 pilots, billed by Stripe payment link, no self-serve signup or per-seat automation | Concierge holds up but the A-005 estimate exceeds 250 h; defers multi-tenancy, billing and trial until demand is proven. | **Fallback** — adopted as v1 if the KC-04 estimate exceeds 250 h (owner response to A-005). (2026-10-16) |
+| Narrower: single-tenant build for the 2 pilots, billed by Stripe payment link, no self-serve signup or per-seat automation | Concierge holds up but the A-005 estimate exceeds 250 h; defers multi-tenancy, billing and trial until demand is proven. | **Fallback** — adopted as v1 if the KC-04 estimate exceeds 250 h (owner response to A-005). (2026-10-16) CR-001: not adopted. The multi-tenant MVP was re-scoped to 248 h with pilot billing by payment link. This stays the fallback under C-02 (Q-086). (2026-10-17) |
 
 ## Competitor scan
 | Competitor | Offer & price | Gap we exploit | Source |
@@ -68,6 +68,8 @@ Substitutes: Excel, insurer portals and calendars at no extra cost (Q-005); insu
 | KC-06 | **Dropped by owner (2026-10-16)** — replaced by KC-01. Was: fewer than 3 of 10 interviewed brokers say they would pay €29/seat (stated intent). | A-007, A-008 | — |
 
 Owner kept KC-01 to KC-05 and dropped KC-06 (2026-10-16).
+
+KC-04 record (CR-001, Q-086): fired 2026-10-17 when the design-added work (61.5 h, design.md Q-076) put the estimate at 308.5 h. The owner chose to re-scope, not stop (Q-077). CR-001 cut 60.5 h, giving 248 h before the 2026-10-30 check date. Threshold unchanged.
 
 ## Recommendation
 <!-- Challenger's verdict (go / go-with-conditions / no-go) and the conditions. The owner decides at the gate. -->

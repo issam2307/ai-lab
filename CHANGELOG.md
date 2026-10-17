@@ -2,16 +2,23 @@
 
 All notable changes to AI LAB. Versions follow `plugins/ai-lab/.claude-plugin/plugin.json`; installed copies update only when that version changes. Artifact-format changes carry a **Migration** section.
 
-## [Unreleased] — 0.1.0-dev
+## [0.1.0] — 2026-10-17
+
+First release: the whole lifecycle, from intake to retrospective, dry-run on four fixtures (see `docs/notes/phase-3-dryrun-report.md` and `docs/notes/phase-4-6-dryrun-report.md`).
 
 ### Added
+- **Phases 5–7: execution, delivery and learning.**
+  - Skills: `generate-team` (conventions, the project's own executor and verifier agents, a `/<project>-deliver` skill and a `CLAUDE.md` block, GATE-5), `review-acceptance` (runs the item's checks itself, records evidence, acceptance review, the owner's accept/reject), `change-request` (impact through IDs, reopen with a MAJOR bump, CR gate; tier and profile changes; a `check-correction` light path), `onboard` (brownfield: scoped survey, verified commands, baseline brief, entry at Definition or Planning), `release-readiness` (release check, triage, release note, GATE-7, tag offer — never pushes), `retrospective` (facts from the artifacts, lessons, pruning, promotion to this repo's `docs/lessons/inbox.md`).
+  - Agents: `acceptance-reviewer`, `codebase-analyst`.
+  - Templates for generated agents and the deliver skill, with `<!-- keep -->` blocks that survive regeneration.
+  - `lab_check.py` commands: `start-item`, `accept-item`, `reopen`, `team`, `release-check`; `check-readiness start` (pick, check and start the next item, or resume the one in progress).
 - **Phase 4: design and planning.**
   - Skills: `design` (GATE-3), `plan` (GATE-4), `check-readiness` (review mode, standalone approval, just-in-time mode).
   - Agents: `solution-architect` (design, UX, ADRs, threat model; writes drafts only), `backlog-planner` (epics, milestones, sized work items, delivery order, coverage), `readiness-reviewer` (per-item PASS / CONCERNS / FAIL; writes nothing).
   - `lab_check.py`:
     - New commands: `approve-items` (work items approved outside a phase gate; a risk-flagged item alone), `basis` (what an item relies on, with a fingerprint of its own text) and `jit` (may this item start now?).
     - New checks: backlog delivery order against dependencies; requirement coverage with explicit `deferred` rows; readiness required before an item is approved; risk-flagged items approved in their own gate-log row; stale readiness after an item or a linked artifact changes; ADRs and milestones must trace.
-  - 52 checker tests.
+  - Checker tests: 67.
 - **Phase 3: front of the lifecycle.**
   - Skills: `start`, `status`, `discover`, `define`.
   - Agents: `idea-challenger`, `gap-auditor`.
@@ -29,10 +36,32 @@ All notable changes to AI LAB. Versions follow `plugins/ai-lab/.claude-plugin/pl
   - `automation` and `digital-product` cover any sales channel: Etsy, Amazon/KDP, eBay, Shopify, WooCommerce, print-on-demand, publishers.
 - Lite projects keep a short `backlog.md` (delivery order and coverage only).
 - The design line budget depends on the tier (Lite 140, Standard/Full 220).
+- Planning writes an **outline first** (hours, cut list, first slice, **shared contracts**) for the owner to approve; items are written from it in batches of ≤ 10, and revised in batches of ≤ 8.
+- Approvals carry a fingerprint (`id@ver#hash`): editing an approved artifact is an error, and gates refuse artifacts that have errors.
+- Skipping a gate is allowed only where `tiers.json` says so (`skippable`, `brownfield_skippable`); `lab_check.py gate` enforces it.
+- Every AI LAB agent runs in the foreground; one shell command per Bash call; sessions never read transcripts or harness logs.
+- Risk flags are set only when the item itself does the risky thing.
+- `set` refuses status and version changes on approved files (use `reopen`, or `--cr` to supersede).
+- Approved artifacts missing a section that a newer template added get a `template-drift` warning, not an error.
 
 ### Migration
-- No released version exists yet. A project created with a 0.1.0-dev build that uses `genai-pipeline` must replace it with `processing-pipeline` in `docs/lab/state.md` (`profiles`) and in every work item's `profile`.
+- A project created with a 0.1.0-dev build that uses `genai-pipeline` must replace it with `processing-pipeline` in `docs/lab/state.md` (`profiles`) and in every work item's `profile`.
 
-### Pending
-- Phase 5: `generate-team`, `review-acceptance`, `change-request`, `onboard`; agents `acceptance-reviewer`, `codebase-analyst`.
-- Phase 6: `release-readiness`, `retrospective`; release 0.1.0.
+### Known limitations
+1. **`AskUserQuestion` was not exercised interactively.** All dry-runs were headless (questions printed, answered by a simulated owner). The widget's limits (≤ 4 questions per call, multiSelect) are respected in the skills but untested live. Run one project interactively before relying on it.
+2. **Full tier is expensive.** The Full fixture cost ≈ $75 from intake to a partly written plan (38 of 48 items, no readiness review yet), and nearly every SaaS item carries a `personal-data` flag, so GATE-4 means dozens of individual approvals. Use Full only where the tier rules demand it.
+3. **First-pass readiness is weak on large plans.** Comfy (Standard, 27 items reviewed) had 20 FAIL at pass 1. The shared-contracts step that targets the cause was added after that run; it produced 29 contracts on the SaaS outline, but no readiness review has run on it yet. Neither `comfy-standard` nor `saas-full` reached GATE-4 after the fixes (only `etsy-lite` and `brownfield-sales` did).
+4. **Writes under `.claude/` need the owner's permission.** Headless sessions cannot write the generated team at all; interactively, expect permission prompts during `generate-team`.
+5. **Item length.** 11 of 15 Lite items exceeded the 90-line budget (up to 173 lines); budgets are warnings.
+6. **Answers given in later phases do not flow back** into approved artifacts that still show the question open (lesson L-006, pending).
+7. **Costs and limits.** Long phases (plan, change-request apply) can reach account session limits mid-turn; every skill resumes from its drafts, but a half-written batch must be finished by rerunning the skill.
+8. **Plugin paths with spaces** break the unquoted checker command that permission matching relies on.
+
+### Improvement list (prioritized)
+1. One interactive end-to-end run by the owner (validates the question widget and the permission prompts).
+2. Finish `saas-full` (resume `/ai-lab:plan` at step 3b) and `comfy-standard` planning to GATE-4 and measure first-pass readiness with shared contracts.
+3. `lab_check` warning for questions answered in one artifact but shown open in an approved one (L-006).
+4. A cheaper Full-tier readiness path: review items in waves just before they start instead of all at GATE-4.
+5. Group risk-flagged items with the same flags and rollback into one per-group approval question, keeping one gate-log row per item.
+6. Tighten item length: planner self-check against the 90-line budget before returning.
+7. Release audit and NFR-evidence checks at Full were only partly dry-run (the Full fixture stops at planning): run `saas-full` through one milestone.
