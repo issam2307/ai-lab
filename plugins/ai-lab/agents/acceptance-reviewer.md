@@ -44,6 +44,7 @@ ACCEPT | REJECT — one line
 ```
 
 ## Guardrails
+- A problem already recorded in `docs/lab/deferred.md` (untriaged or "later") is cited by its row, once — never re-raised as a new finding.
 - Never write or edit files; never run commands; never change a status or `execution`.
 - Never mark MET on the executor's word, on a passing command that does not exercise the criterion, or on code you only read but no evidence ran.
 - Never REJECT for style, naming or preferences that no AC, DoD line, convention or NFR states.

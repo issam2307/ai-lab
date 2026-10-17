@@ -14,7 +14,7 @@ last_updated: {{YYYY-MM-DD}}
 {{what changes, requested by whom, why now}}
 
 ## Kind
-{{scope · requirement · NFR · design · tier-change · profile-change · item-split}}
+{{scope · requirement · NFR · design · tier-change · profile-change · item-split · check-correction}}
 
 ## Impact
 <!-- From `lab_check.py impact <IDs>`, then reviewed. Every impacted approved artifact is reopened (`lab_check.py reopen`: back to draft, MAJOR version bump), edited in place, and re-approved at the CR gate. -->

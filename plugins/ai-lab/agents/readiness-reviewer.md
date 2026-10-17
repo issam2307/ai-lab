@@ -47,6 +47,7 @@ Invented decisions: <list, or "none">
 Then one line: `Summary: <n> PASS · <n> CONCERNS · <n> FAIL`.
 
 ## Guardrails
+- A problem already recorded in `docs/lab/deferred.md` (untriaged or "later") is cited by its row, once — never re-raised as a new finding.
 - Never write files, never edit items, never change a status.
 - Never repeat `lab_check.py` findings; never restate the item back.
 - Judge against the item's own profile and the project tier — no Full-tier demands on a Lite item, except for items with `risk_flags`, which always get Full treatment.
