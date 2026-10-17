@@ -34,6 +34,11 @@ claude plugin install ai-lab@ai-lab --scope project
 git add .claude/settings.json && git commit -m "chore: enable AI LAB"
 ```
 
+If git answers `The following paths are ignored by one of your .gitignore files: .claude/settings.json`, **do not use `git add -f`**. Projects usually ignore that file because it holds secrets, such as an MCP server's access token. Look at what it contains first:
+
+- **You work alone on one machine:** skip step 3. Steps 1 and 2 already enabled AI LAB in your local copy of the file, and it works without being committed.
+- **Collaborators or other machines should get AI LAB too:** move the secrets out first. For an MCP server, re-add it with `claude mcp add <name> --scope local -- <command…>`, which stores it in `~/.claude.json` outside the repo, then delete its block from `.claude/settings.json`. Once only `extraKnownMarketplaces` and `enabledPlugins` are left, remove the `.claude/settings.json` line from `.gitignore` and commit both files.
+
 Then start Claude Code in the project and run:
 
 ```
@@ -55,11 +60,13 @@ It does not document the whole codebase.
 
 ## 3. On another machine, or for a collaborator
 
-The marketplace is declared in the committed `.claude/settings.json`, but Claude Code does not download git-hosted plugins by itself. After cloning the project, run this once:
+If `.claude/settings.json` is committed, it already declares the marketplace, but Claude Code does not download git-hosted plugins by itself. After cloning the project, run this once:
 
 ```bash
 claude plugin install ai-lab@ai-lab --scope project
 ```
+
+If the file is gitignored (see step 3 above), the clone doesn't include the marketplace, so run both commands from section 1: `marketplace add`, then `install`.
 
 ## 4. Optional: automatic lesson promotion
 
