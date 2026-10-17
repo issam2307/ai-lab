@@ -51,11 +51,11 @@ size: {{S|M}}
 <!-- /profile -->
 <!-- profile: genai-pipeline -->
 ## Run specification
-{{workflow file, model hashes, seed, parameters, inputs, evaluation metric and threshold}}
+{{entry point and config or workflow file, pinned versions (hashes), seed and parameters, inputs, evaluation metric and threshold}}
 <!-- /profile -->
 <!-- profile: digital-product -->
 ## Asset specification
-{{format, dimensions, variants, license constraints, QA checklist lines}}
+{{format, dimensions, variants and target channels, licence constraints, QA checklist lines}}
 <!-- /profile -->
 <!-- profile: automation -->
 ## Run behavior

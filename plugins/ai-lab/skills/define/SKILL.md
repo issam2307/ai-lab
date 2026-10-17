@@ -13,9 +13,9 @@ Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — follow `question-protocol.md`, `failur
 | Input | Condition |
 |---|---|
 | `docs/lab/state.md` | `phase: 2-definition` |
-| `docs/lab/01-discovery/discovery.md` | `approved` |
-| `docs/lab/01-discovery/challenge.md` | `approved` (Standard/Full) |
-| `docs/lab/risks.md` | exists, `draft` (Standard/Full) |
+| `docs/lab/01-discovery/discovery.md` | `approved` — or, brownfield, GATE-1 `skipped` and `00-intake/onboarding.md` approved (the product exists; onboarding replaces discovery) |
+| `docs/lab/01-discovery/challenge.md` | `approved` (Standard/Full; not for a brownfield entry) |
+| `docs/lab/risks.md` | exists, `draft` (Standard/Full; render it if a brownfield entry has none) |
 
 Otherwise stop with the `BLOCKED` report. Read tier and profiles from `state.md`, and the "NFR & compliance checklist" of each active profile.
 

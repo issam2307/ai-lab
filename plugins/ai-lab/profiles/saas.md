@@ -4,7 +4,8 @@ unit_of_work: user story
 max_files: 8
 size_guide: "≈ ≤500 changed lines excluding tests; one user-visible behavior or one API capability, end to end"
 ux: true
-executor_roles: [backend-dev, frontend-dev, test-engineer]
+executor_roles: [backend-dev, frontend-dev]
+verifier_role: test-engineer
 verification_types: [unit-test, integration-test, e2e-test, manual-check]
 ---
 
@@ -33,6 +34,11 @@ Web applications, multi-tenant products, public or internal APIs.
 
 ## Design sections
 Tenancy model · API surface (resources, versioning, errors) · Data model and migrations · AuthN/AuthZ · Background jobs · Observability · Deployment and environments.
+
+## Executor roles
+- `backend-dev` — items whose files are server code, data access, migrations, background jobs or API contracts.
+- `frontend-dev` — items whose files are UI code, styles, client state or UI tests.
+- `test-engineer` (verifier, Standard/Full) — after the implementer: runs the item's verification, adds the missing tests the DoD requires (tenant-isolation, regression, end-to-end), never changes production code.
 
 ## DoD additions
 - Tenant-isolation test exists for every new data access path.

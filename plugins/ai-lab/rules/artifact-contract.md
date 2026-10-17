@@ -122,10 +122,10 @@ Body: `## Gate log` table, append-only:
 
 `| Gate | Date | Decision | Artifacts (id@version) | Owner's words |`
 
-Decision is one of `approved`, `approved-with-changes`, `go-with-conditions`, `rejected`, `skipped`, `no-go`, `tier-change`. Rows are appended only by `lab_check.py gate` and `lab_check.py approve-items` (work items approved outside a phase gate; label `READY`). Every `approved` artifact's `id@version` must appear in an `approved` or `approved-with-changes` row.
+Decision is one of `approved`, `approved-with-changes`, `go-with-conditions`, `rejected`, `skipped`, `no-go`, `tier-change`, and for execution and change control `accepted` (label `ACCEPT`) and `reopened` (label `CR-nnn`). Rows are appended only by `lab_check.py gate`, `approve-items` (work items approved outside a phase gate; label `READY`), `accept-item` and `reopen`. Every `approved` artifact's `id@version` must appear in an `approved` or `approved-with-changes` row.
 
 ## 8. Working with artifacts
 
 - **Read** with Read / Glob / Grep. **Write and edit** with Write / Edit. Never use shell commands (`cat`, `ls`, `find`, `sed`) on artifacts — they trigger permission prompts and bypass the checks.
-- **Bash** is used only for `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py …` (typed unquoted) and read-only `git log` / `git diff`.
+- **Bash** is used only for `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py …` (typed unquoted) and read-only `git log` / `git diff` / `git status`. Exceptions, each with the owner approving the command: `onboard` runs the project's build and test commands once; `review-acceptance` runs the verification commands an approved item names; executor agents run their item's commands.
 - **Front-matter** changes go through `lab_check.py set <file> key=value`; status transitions to `in-review` and `approved` go through `open-gate` and `gate` only (see `gate-procedure.md`).

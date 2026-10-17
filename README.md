@@ -2,9 +2,9 @@
 
 AI LAB is a Claude Code plugin. It takes a project from a raw description to delivery through phases that you approve one by one. Along the way it writes Markdown artifacts into the project's repo (`docs/lab/`) and generates the project's own execution agents.
 
-It works for SaaS products, gen-AI pipelines (ComfyUI and similar), digital products, business automations (for example an Etsy shop run end to end) and existing codebases. The core stays the same for all of them. What changes is the **profile**, which sets vocabulary, required artifacts and quality criteria, and the **rigor tier** (Lite / Standard / Full), which sets how many artifacts are needed and how deep they go.
+It works for SaaS products, processing pipelines (gen-AI generation such as ComfyUI or LLM batch jobs, data/ETL, media and document processing), digital products (printables, templates, e-books and print-on-demand books), business automations (for example an online shop run across Etsy, Amazon/KDP, Shopify or other channels) and existing codebases. The core stays the same for all of them. What changes is the **profile**, which sets vocabulary, required artifacts and quality criteria, and the **rigor tier** (Lite / Standard / Full), which sets how many artifacts are needed and how deep they go.
 
-> **Status: `0.1.0-dev`.** The scaffolding is in place: manifests, templates, profiles, rules and the `lab_check.py` integrity checker. Skills and agents arrive in Phases 3–6, see [CHANGELOG](CHANGELOG.md). The design is in [docs/design/ai-lab-design.md](docs/design/ai-lab-design.md).
+> **Status: `0.1.0-dev`.** Phases 0–4 work: `start`, `status`, `discover`, `define`, `design`, `plan` and `check-readiness`, with their agents. `generate-team`, delivery support, `change-request`, brownfield `onboard`, `release-readiness` and `retrospective` arrive in Phases 5–6. See the [CHANGELOG](CHANGELOG.md). The design is in [docs/design/ai-lab-design.md](docs/design/ai-lab-design.md).
 
 ---
 
@@ -111,13 +111,14 @@ Each command below is a phase. Every phase ends with a **gate**: a one-page summ
 | What exactly? | `/ai-lab:define` | Brief (goals, requirements, scope, non-goals, metrics), NFRs, compliance, cost and risks, followed by an audit. |
 | How? | `/ai-lab:design` | Architecture, pipeline or process design, UX flows when relevant, ADRs, and a threat model at Full tier. |
 | In what pieces? | `/ai-lab:plan` | Definition of Ready / Definition of Done, epics, and work items small enough for one agent session, each checked for readiness. |
+| Is this item ready? | `/ai-lab:check-readiness [WI-nnn … \| jit WI-nnn]` | Readiness review of items added or changed after planning, your approval, and the pre-start check (approved, nothing it relies on changed, dependencies accepted). |
 | Who builds? | `/ai-lab:generate-team` | Writes the project's execution agents and a `/<project>-deliver` skill. |
 | Build | `/<project>-deliver` | For each item: readiness re-check, then the executor agent implements it, then an acceptance review with evidence, then your decision. |
 | Something changed | `/ai-lab:change-request` | Finds every affected artifact through IDs, edits them in place, and re-opens the right gates. |
 | Ship | `/ai-lab:release-readiness` | Release gate and delivery notes. |
 | Learn | `/ai-lab:retrospective` | Lessons, pruning of the generated agents, and promotion of lab-level lessons. |
 
-A Lite project produces about six files. A Full project adds NFRs, a risk register, a design document, ADRs, a threat model and a release audit. The phase sequence is the same either way.
+A Lite project produces about seven files plus its work items. A Full project adds NFRs, a risk register, a design document, ADRs, a threat model and a release audit. The phase sequence is the same either way.
 
 **Where things are** in your project:
 

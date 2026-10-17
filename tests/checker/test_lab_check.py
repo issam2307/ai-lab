@@ -424,5 +424,111 @@ last_updated: 2026-10-16
         self.assertEqual(rc, 1)
         self.assertIn("text changed", err)
 
+    # -- Phase 5: execution and change control
+    def approve_wi001(self):
+        self.add_readiness("WI-001")
+        rc, out, err = run(self.tmp, "approve-items", "--items", "WI-001", "--words", "yes")
+        self.assertEqual(rc, 0, out + err)
+
+    def write_acceptance(self, verdict="ACCEPT"):
+        (self.tmp / "docs/lab/evidence").mkdir(exist_ok=True)
+        (self.tmp / "docs/lab/evidence/WI-001-1.md").write_text(
+            "---\nid: WI-001-1\ntype: evidence\nsubject: WI-001\nkind: acceptance\nverdict: recorded\ndate: 2026-10-17\n---\n\n# e\n")
+        (self.tmp / "docs/lab/reviews/WI-001-acceptance-1.md").write_text(
+            f"---\nid: WI-001-acceptance-1\ntype: review\nsubject: WI-001\nkind: acceptance\nverdict: {verdict}\n"
+            "reviewer: ai-lab:acceptance-reviewer\ndate: 2026-10-17\n---\n\n# a\n")
+
+    def test_set_refuses_execution_shortcuts(self):
+        rc, _, err = run(self.tmp, "set", WI, "execution=accepted")
+        self.assertEqual(rc, 1)
+        rc, _, err = run(self.tmp, "set", WI, "execution=in-progress")
+        self.assertEqual(rc, 1)
+
+    def test_start_item_requires_ready(self):
+        rc, _, _ = run(self.tmp, "start-item", "WI-001")
+        self.assertEqual(rc, 1)
+        self.approve_wi001()
+        rc, out, err = run(self.tmp, "start-item", "WI-001")
+        self.assertEqual(rc, 0, out + err)
+        self.assertIn("execution: in-progress", (self.tmp / WI).read_text())
+        rc, out, _ = run(self.tmp, "check")
+        self.assertEqual(rc, 0, out)  # base_commit (if any) does not make readiness stale
+
+    def test_accept_item_needs_delivery_evidence_and_accept_verdict(self):
+        self.approve_wi001()
+        run(self.tmp, "start-item", "WI-001")
+        rc, _, err = run(self.tmp, "accept-item", "WI-001", "--decision", "accepted", "--words", "ok")
+        self.assertEqual(rc, 1)
+        self.assertIn("delivered", err)
+        run(self.tmp, "set", WI, "execution=delivered")
+        self.write_acceptance("REJECT")
+        rc, _, err = run(self.tmp, "accept-item", "WI-001", "--decision", "accepted", "--words", "ok")
+        self.assertEqual(rc, 1)
+        self.assertIn("ACCEPT", err)
+        self.write_acceptance("ACCEPT")
+        rc, out, err = run(self.tmp, "accept-item", "WI-001", "--decision", "accepted", "--words", "Accept WI-001")
+        self.assertEqual(rc, 0, out + err)
+        self.assertIn("| ACCEPT |", (self.tmp / "docs/lab/state.md").read_text())
+        rc, out, _ = run(self.tmp, "check")
+        self.assertEqual(rc, 0, out)
+
+    def test_reopen_bumps_major_and_marks_reopened(self):
+        (self.tmp / "docs/lab/changes").mkdir()
+        (self.tmp / "docs/lab/changes/CR-001-x.md").write_text(
+            "---\nid: CR-001\ntype: change-request\nstatus: draft\nversion: 0.1\ndepends_on: [brief]\n"
+            "last_updated: 2026-10-17\n---\n\n# CR-001: x\n")
+        rc, out, err = run(self.tmp, "reopen", "--cr", "CR-001", "--artifacts", "brief", "--words", "yes, change R-001")
+        self.assertEqual(rc, 0, out + err)
+        b = (self.tmp / "docs/lab/02-definition/brief.md").read_text()
+        self.assertIn("version: 2.0", b)
+        self.assertIn("status: draft", b)
+        self.assertIn("| CR-001 |", (self.tmp / "docs/lab/state.md").read_text())
+        self.assertNotIn("phase", self.codes())
+        self.assertIn("reopened", self.codes("warning"))
+        rc, _, err = run(self.tmp, "reopen", "--cr", "CR-001", "--artifacts", "quality", "--words", "x")
+        self.assertEqual(rc, 1)  # not approved
+
+    def test_team_validation(self):
+        rc, out, _ = run(self.tmp, "team")
+        self.assertEqual(rc, 1)
+        self.assertIn("no generated agent", out)
+        (self.tmp / ".claude/agents").mkdir(parents=True)
+        (self.tmp / ".claude/skills/sample-shop-deliver").mkdir(parents=True)
+        agent = ("---\nname: sample-shop-automation-engineer\ndescription: x\ntools: Read, Edit, Bash\nmodel: inherit\n---\n"
+                 "body\n<!-- keep -->\n<!-- /keep -->\n")
+        (self.tmp / ".claude/agents/sample-shop-automation-engineer.md").write_text(agent)
+        (self.tmp / ".claude/skills/sample-shop-deliver/SKILL.md").write_text(
+            "---\nname: sample-shop-deliver\ndescription: d\n---\n| `sample-shop-automation-engineer` | all |\n"
+            "| `sample-shop-test-engineer` | verify |\n<!-- keep -->\n<!-- /keep -->\n")
+        (self.tmp / "CLAUDE.md").write_text("<!-- ai-lab:begin -->\nx\n<!-- ai-lab:end -->\n")
+        rc, out, _ = run(self.tmp, "team")
+        self.assertEqual(rc, 1)
+        self.assertIn("sample-shop-test-engineer", out)  # routed but not generated
+        (self.tmp / ".claude/agents/sample-shop-test-engineer.md").write_text(
+            agent.replace("automation-engineer", "test-engineer").replace("tools: Read, Edit, Bash", "tools: Read, Agent"))
+        rc, out, _ = run(self.tmp, "team")
+        self.assertIn("must not have the Agent tool", out)
+        (self.tmp / ".claude/agents/sample-shop-test-engineer.md").write_text(agent.replace("automation-engineer", "test-engineer"))
+        rc, out, _ = run(self.tmp, "team")
+        self.assertEqual(rc, 0, out)
+
+    def test_render_generated_templates(self):
+        rc, out, _ = run(self.tmp, "render", "generated/agent", "--tier", "lite", "--profiles", "automation")
+        self.assertEqual(rc, 0)
+        self.assertIn("<!-- keep -->", out)
+
+    def test_release_check(self):
+        rc, out, _ = run(self.tmp, "release-check")
+        self.assertEqual(rc, 1)
+        self.assertIn("must be accepted", out)
+        self.approve_wi001()
+        run(self.tmp, "start-item", "WI-001")
+        run(self.tmp, "set", WI, "execution=delivered")
+        self.write_acceptance("ACCEPT")
+        run(self.tmp, "accept-item", "WI-001", "--decision", "accepted", "--words", "ok")
+        rc, out, _ = run(self.tmp, "release-check")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("READY", out)
+
 if __name__ == "__main__":
     unittest.main()

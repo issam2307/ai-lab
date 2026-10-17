@@ -1,7 +1,7 @@
 ---
 name: check-readiness
-description: Check AI LAB work items against the Definition of Ready - run lab_check, have the readiness-reviewer agent judge each item (could an executor deliver it using only what it links, without inventing a decision?), record a readiness verdict per item, and on the owner's explicit approval mark ready items approved. Also the just-in-time check before an item starts (approved, readiness still current, dependencies accepted). Use when the owner asks whether items are ready, to approve work items, or before starting an item. Arguments - WI ids, "all", or "jit WI-nnn". Do not use to write or split items (use /ai-lab:plan) or to accept delivered work (use /ai-lab:review-acceptance).
-argument-hint: "[WI-nnn … | all | jit WI-nnn]"
+description: Check AI LAB work items against the Definition of Ready - run lab_check, have the readiness-reviewer agent judge each item (could an executor deliver it using only what it links, without inventing a decision?), record a readiness verdict per item, and on the owner's explicit approval mark ready items approved. Also the just-in-time check before an item starts (approved, readiness still current, dependencies accepted). Use when the owner asks whether items are ready, to approve work items, or before starting an item. Arguments - WI ids, "all", "jit WI-nnn", or "start [WI-nnn]" (used by the generated deliver skill). Do not use to write or split items (use /ai-lab:plan) or to accept delivered work (use /ai-lab:review-acceptance).
+argument-hint: "[WI-nnn … | all | jit WI-nnn | start [WI-nnn]]"
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *)
 ---
 
@@ -21,6 +21,7 @@ Otherwise stop with the `BLOCKED` report.
 
 **Modes** (from `$ARGUMENTS`):
 - `jit WI-nnn` → **JIT mode** (step J).
+- `start [WI-nnn]` → **start mode** (step S), used by the project's generated `/<slug>-deliver` skill.
 - `WI-nnn …` → review those items. `all` or empty → every item with `status: draft` or `in-review`, plus approved items whose readiness is stale (`stale-readiness` warning).
 - **Called from `/ai-lab:plan`** ("plan mode") → steps 1–4 only: no approval question, GATE-4 approves the items.
 
@@ -53,6 +54,12 @@ Unselected items stay as they are. Never approve an item by inference.
 2. `READY` → reply in one line and stop. Nothing is written.
 3. `NOT READY` only because linked artifacts changed since readiness → run steps 2–4 for this one item. A new PASS/CONCERNS record with the current `basis` clears it (the item stays approved; its text did not change). A FAIL means the item must change → `/ai-lab:change-request`; do not start it.
 4. `NOT READY` for any other reason (dependency not accepted, not approved, item errors) → reply with the reasons and the skill that fixes each. Do not start the item.
+
+### S. Start mode
+1. `LAB summary`. The item is the one named, or else the first item of the backlog's **Delivery order** whose row in the summary's work-item table is startable (`approved`, `todo` or `rejected`, dependencies accepted).
+2. None startable → reply `NOT STARTED: <reason from the summary>` and the command that unblocks it; stop.
+3. `LAB start-item <WI>`. If it prints `NOT READY` only because linked artifacts changed, run step J.3 for that item, then `LAB start-item <WI>` once more.
+4. Reply exactly `STARTED <WI> <item path>` on the first line (the deliver skill parses it), then at most 3 lines of context (title, risk flags, base commit). Or `NOT STARTED: <reasons>`.
 
 ### 6. Report
 At most 6 lines: verdicts, items approved (and by which answer), items still blocked and the fix for each, next command (`LAB summary` → the next startable item, or `/ai-lab:plan` to fix FAIL items).

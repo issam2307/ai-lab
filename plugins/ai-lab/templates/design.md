@@ -43,17 +43,17 @@ last_updated: {{YYYY-MM-DD}}
 
 <!-- profile: genai-pipeline -->
 ## Pipeline graph
-{{steps/nodes with inputs and outputs; workflow files}}
+{{steps with inputs and outputs; config or workflow files; where each step runs}}
 
 ## Models and assets
-| Model / LoRA / node | Source | Hash / version | License |
+| Engine / model / library / dataset | Source | Hash / version | Licence |
 |---|---|---|---|
 
 ## Compute budget
-{{GPU/API, cost per asset, cost per training run, throughput}}
+{{compute or API used, cost per output unit and per training or batch run, throughput, spending cap}}
 
 ## Evaluation
-{{metric, threshold, reference set, who reviews}}
+{{metric, threshold, reference set, who reviews; storage, naming and lineage of outputs}}
 <!-- /profile -->
 
 <!-- profile: digital-product -->
@@ -61,7 +61,7 @@ last_updated: {{YYYY-MM-DD}}
 {{pipeline from source files to deliverables, tools}}
 
 ## Formats and packaging
-{{formats, dimensions, variants, file naming, delivery method}}
+{{formats, dimensions, variants per channel, file naming, delivery method}}
 
 ## Licensing and attribution
 {{buyer license, third-party assets and their licenses}}

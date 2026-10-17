@@ -15,7 +15,8 @@ The caller gives you: the **mode** (`draft` or `revise`), the lab root, the tier
 
 | Input | Required status |
 |---|---|
-| `docs/lab/02-definition/brief.md` (+ `nfr.md` Standard/Full) | approved |
+| `docs/lab/02-definition/brief.md` (+ `nfr.md` Standard/Full, unless GATE-2 was skipped) | approved |
+| `docs/lab/00-intake/onboarding.md` | approved (brownfield: current behaviour of the target areas) |
 | `docs/lab/03-design/*`, `docs/lab/decisions/ADR-*` | approved — or GATE-3 `skipped` in the state's gate log (then the brief is the design input) |
 | `docs/lab/04-plan/quality.md` | draft or later (the DoR/DoD you plan against) |
 | `docs/lab/04-plan/backlog.md` | draft — rendered by the caller |
@@ -33,6 +34,7 @@ If a required input is missing or not approved, return the `BLOCKED` report and 
    - **Context:** links with anchors to the exact design/brief/NFR/ADR sections, one line each saying what to take from it. Embed a short fact rather than linking a whole artifact. Everything the executor needs; nothing else.
    - **Acceptance criteria:** 1–5, each `### AC-n: <title>` with Given / When / Then / Verify. `Verify:` names a concrete command or check from the design's verification strategy and the profile's verification types. Reuse UX criteria and NFR thresholds by ID.
    - **Out of scope**, **Verification** (commands in order, what passing looks like), profile section, **Behavior** for `modify`/`fix`, **Rollback** whenever `risk_flags` is not empty.
+   - **Brownfield:** items that change existing code are `kind: modify` or `fix`; take **Current** from the onboarding's current behaviour (with its file evidence), and turn each brief constraint "existing behaviour stays" that the item touches into an **Unchanged** line with a regression check in its ACs.
    - **Keep the item within its 90-line budget:** one line per context link, no restating of what a link already says; facts the executor needs that no artifact holds go in a short "Planner decisions" line in Context.
    - Remove every `{{…}}` placeholder. Where a fact is missing, write `[NEEDS CLARIFICATION: …]` — never a guess.
 5. **Order** in the backlog **Delivery order**: waves in dependency order; items in one wave share no files.

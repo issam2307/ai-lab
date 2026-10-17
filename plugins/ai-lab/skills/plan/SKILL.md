@@ -13,7 +13,7 @@ Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — follow `sizing.md`, `question-protocol
 | Input | Condition |
 |---|---|
 | `docs/lab/state.md` | `phase: 4-planning` |
-| `docs/lab/02-definition/brief.md` (+ `nfr.md` Standard/Full) | `approved` |
+| `docs/lab/02-definition/brief.md` (+ `nfr.md` Standard/Full, unless GATE-2 was `skipped` at a brownfield planning entry) | `approved` |
 | `docs/lab/03-design/*`, `docs/lab/decisions/*` | `approved` — or a GATE-3 `skipped` row in the gate log |
 
 Otherwise stop with the `BLOCKED` report. Read tier and profiles from `state.md`.

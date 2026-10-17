@@ -14,6 +14,11 @@ Subcommands:
   approve-items  Approve ready work items outside a phase gate (one gate-log row; risk-flagged items alone).
   basis      Print the id@version of every lab artifact a work item relies on (stored in readiness records).
   jit        Just-in-time check before starting an item: approved, readiness current, dependencies accepted.
+  start-item Run the JIT check and, if READY, set execution in-progress and record the base commit.
+  accept-item  Record the owner's acceptance decision on a delivered item (needs evidence + acceptance record).
+  reopen     Change request: reopen approved artifacts (MAJOR version bump, back to draft), logged.
+  team       Validate the generated execution team: agents, deliver skill, CLAUDE.md block.
+  release-check  Is a release scope (all items, a milestone, or a list) accepted, covered and triaged?
 
 Exit codes: 0 ok, 1 errors found (check) or bad input, 2 internal error.
 """
@@ -49,6 +54,7 @@ LIFECYCLE_TYPES = (
 )
 GATE_APPROVALS = ("approved", "approved-with-changes", "go-with-conditions")
 GATE_DECISIONS = GATE_APPROVALS + ("rejected", "skipped", "no-go", "tier-change")
+LOG_DECISIONS = GATE_DECISIONS + ("accepted", "reopened")  # accept-item and reopen rows
 
 PREFIX_WIDTH = {"G": 2, "M": 2, "C": 2, "R": 3, "NFR": 3, "A": 3, "Q": 3, "KC": 2, "RISK": 3,
                 "T": 3, "EP": 2, "MS": 2, "WI": 3, "ADR": 4, "CR": 3}
@@ -681,7 +687,8 @@ class Lab:
     @staticmethod
     def fingerprint(doc: Doc):
         """Hash of the item's own content, ignoring keys that gates and execution change."""
-        keep = {k: v for k, v in sorted(doc.fm.items()) if k not in ("status", "version", "last_updated", "execution")}
+        keep = {k: v for k, v in sorted(doc.fm.items())
+                if k not in ("status", "version", "last_updated", "execution", "base_commit")}
         text = json.dumps(keep, sort_keys=True) + "\n" + "\n".join(l.rstrip() for l in doc.lines).strip()
         return hashlib.sha256(text.encode("utf-8")).hexdigest()[:8]
 
@@ -809,7 +816,12 @@ class Lab:
                 if not d:
                     self.add("error", f, "phase", f"{p['id']} is complete but required artifact is missing")
                 elif d.status not in ("approved", "superseded"):
-                    self.add("error", d, "phase", f"{p['id']} is complete but artifact status is '{d.status}'")
+                    tok = f"{d.fm.get('id')}@{d.fm.get('version')}"
+                    cr = next((r[0] for r in self.gate_rows if r[2] == "reopened" and tok in r[3]), None)
+                    if cr:
+                        self.add("warning", d, "reopened", f"reopened by {cr} — re-approve it through the CR gate")
+                    else:
+                        self.add("error", d, "phase", f"{p['id']} is complete but artifact status is '{d.status}'")
         # coverage: every requirement covered by ≥1 work item once planning is reached
         if cur_i >= ids.index("4-planning") and self.work_items():
             covered = self.deferred_requirements()
@@ -898,7 +910,7 @@ def cmd_items(args):
             "id": id_, "title": title.split(":", 1)[-1].strip(), "status": d.status,
             "execution": d.fm.get("execution"), "depends_on": deps, "deps_accepted": deps_ok,
             "readiness": (rr[-1].fm.get("verdict") + (" (stale)" if lab.stale_basis(d, rr[-1]) else "")) if rr else None,
-            "startable": d.status == "approved" and d.fm.get("execution") == "todo" and deps_ok,
+            "startable": d.status == "approved" and d.fm.get("execution") in ("todo", "rejected") and deps_ok,
             "risk_flags": d.fm.get("risk_flags") or [], "path": d.rel,
         })
     if args.json:
@@ -1021,6 +1033,9 @@ def cmd_set(args):
             return 1
         if k == "status" and v == "in-review":
             print("refused: use `open-gate` to move artifacts to in-review (it checks markers)", file=sys.stderr)
+            return 1
+        if k == "execution" and v in ("in-progress", "accepted", "rejected"):
+            print(f"refused: execution={v} is set by `start-item` / `accept-item`", file=sys.stderr)
             return 1
         updates[k] = v
     fm, _, _ = split_front_matter(path.read_text(encoding="utf-8"))
@@ -1247,6 +1262,227 @@ def cmd_jit(args):
     return 0
 
 
+def git_head(cwd: Path):
+    import subprocess
+    try:
+        out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=cwd, capture_output=True, text=True)
+        return out.stdout.strip() or None
+    except OSError:
+        return None
+
+
+def append_log_row(state: Path, gate, decision, tokens, words):
+    row = f"| {gate} | {today()} | {decision} | {', '.join(tokens) or '—'} | \"{words.strip(chr(34))}\" |"
+    state.write_text(state.read_text(encoding="utf-8").rstrip("\n") + "\n" + row + "\n", encoding="utf-8")
+    set_front_matter(state, {"last_updated": today()})
+    return row
+
+
+def cmd_start_item(args):
+    rc = cmd_jit(args)
+    if rc != 0:
+        print("not started", file=sys.stderr)
+        return rc
+    p = find_by_id(Path(args.root), args.item)
+    upd = {"execution": "in-progress", "last_updated": today()}
+    head = git_head(Path(args.root).resolve().parent.parent)
+    if head:
+        upd["base_commit"] = head
+    set_front_matter(p, upd)
+    print(f"started {args.item}: execution in-progress" + (f", base_commit {head}" if head else ""))
+    return 0
+
+
+def cmd_accept_item(args):
+    root = Path(args.root)
+    words = (args.words or "").strip()
+    if not words:
+        print("refused: --words must quote the owner's answer", file=sys.stderr)
+        return 1
+    if args.decision not in ("accepted", "rejected"):
+        print("refused: --decision is accepted or rejected", file=sys.stderr)
+        return 1
+    lab = Lab(root)
+    lab.run()
+    doc = lab.by_file_id.get(args.item)
+    if not doc or doc.type != "work-item":
+        print(f"refused: no work item {args.item}", file=sys.stderr)
+        return 1
+    problems = []
+    if doc.fm.get("execution") != "delivered":
+        problems.append(f"execution is {doc.fm.get('execution')}, must be delivered")
+    ar = lab.records(args.item, "acceptance")
+    ev = [d for d in lab.docs if d.type == "evidence" and d.fm.get("subject") == args.item]
+    if not ev:
+        problems.append("no evidence record (evidence/<WI>-<n>.md) — run /ai-lab:review-acceptance")
+    if not ar:
+        problems.append("no acceptance review record — run /ai-lab:review-acceptance")
+    elif args.decision == "accepted" and ar[-1].fm.get("verdict") != "ACCEPT":
+        problems.append(f"latest acceptance verdict is {ar[-1].fm.get('verdict')}; an item is accepted only on ACCEPT")
+    if problems:
+        print("refused:\n" + "\n".join(f"- {x}" for x in problems), file=sys.stderr)
+        return 1
+    set_front_matter(doc.path, {"execution": args.decision, "last_updated": today()})
+    row = append_log_row(root / "state.md", "ACCEPT", args.decision,
+                         [f"{args.item}@{doc.fm.get('version')}"], words)
+    print(f"recorded {row}")
+    return 0
+
+
+def cmd_reopen(args):
+    root = Path(args.root)
+    words = (args.words or "").strip()
+    if not words:
+        print("refused: --words must quote the owner's answer", file=sys.stderr)
+        return 1
+    if not find_by_id(root, args.cr):
+        print(f"refused: change request {args.cr} not found — write it first", file=sys.stderr)
+        return 1
+    plan, problems = [], []
+    for fid in [a for a in args.artifacts.split(",") if a]:
+        p = find_by_id(root, fid)
+        if not p:
+            problems.append(f"{fid}: no artifact with this id")
+            continue
+        fm, _, _ = split_front_matter(p.read_text(encoding="utf-8"))
+        ver = str(fm.get("version", ""))
+        if fm.get("status") != "approved" or not VERSION_RE.match(ver):
+            problems.append(f"{fid}: status {fm.get('status')} — only approved artifacts are reopened")
+            continue
+        if fm.get("type") == "work-item" and fm.get("execution") not in ("todo", "rejected"):
+            problems.append(f"{fid}: execution {fm.get('execution')} — delivered or accepted work is not reopened; "
+                            "plan the rework as a new item")
+            continue
+        plan.append((fid, p, f"{int(ver.split('.')[0]) + 1}.0"))
+    if problems:
+        print("refused:\n" + "\n".join(f"- {x}" for x in problems), file=sys.stderr)
+        return 1
+    for fid, p, nv in plan:
+        set_front_matter(p, {"status": "draft", "version": nv, "last_updated": today()})
+    row = append_log_row(root / "state.md", args.cr, "reopened", [f"{fid}@{nv}" for fid, _, nv in plan], words)
+    print(f"recorded {row}")
+    return 0
+
+
+def cmd_team(args):
+    root = Path(args.root)
+    project = root.resolve().parent.parent
+    state = root / "state.md"
+    fm, _, _ = split_front_matter(state.read_text(encoding="utf-8")) if state.exists() else (None, "", 0)
+    if not fm:
+        print("ERROR state.md missing")
+        return 1
+    slug = fm.get("project", "")
+    problems, agents = [], {}
+    for a in sorted((project / ".claude" / "agents").glob(f"{slug}-*.md")):
+        text = a.read_text(encoding="utf-8")
+        afm, body, _ = split_front_matter(text)
+        rel = os.path.relpath(a)
+        if not afm:
+            problems.append(f"{rel}: missing front-matter")
+            continue
+        agents[afm.get("name")] = a
+        if afm.get("name") != a.stem:
+            problems.append(f"{rel}: name '{afm.get('name')}' must equal the file name")
+        for k in ("description", "tools"):
+            if not afm.get(k):
+                problems.append(f"{rel}: missing '{k}'")
+        tools = afm.get("tools") or ""
+        tools = tools if isinstance(tools, list) else [t.strip() for t in str(tools).split(",")]
+        if any(t.split("(")[0].strip() in ("Agent", "Task") for t in tools):
+            problems.append(f"{rel}: generated agents must not have the Agent tool")
+        if "{{" in text:
+            problems.append(f"{rel}: placeholders left")
+        if "<!-- keep -->" not in text or "<!-- /keep -->" not in text:
+            problems.append(f"{rel}: keep block missing")
+    if not agents:
+        problems.append(f".claude/agents/{slug}-*.md: no generated agent")
+    sk = project / ".claude" / "skills" / f"{slug}-deliver" / "SKILL.md"
+    if not sk.exists():
+        problems.append(f"{os.path.relpath(sk)}: deliver skill missing")
+    else:
+        text = sk.read_text(encoding="utf-8")
+        sfm, _, _ = split_front_matter(text)
+        if not sfm or sfm.get("name") != f"{slug}-deliver":
+            problems.append(f"{os.path.relpath(sk)}: name must be {slug}-deliver")
+        if "{{" in text:
+            problems.append(f"{os.path.relpath(sk)}: placeholders left")
+        for ref in sorted(set(re.findall(rf"`({re.escape(slug)}-[a-z0-9-]+)`", text))):
+            if ref != f"{slug}-deliver" and ref not in agents:
+                problems.append(f"{os.path.relpath(sk)}: routes to '{ref}' but no such agent was generated")
+        if "<!-- keep -->" not in text:
+            problems.append(f"{os.path.relpath(sk)}: keep block missing")
+    cm = project / "CLAUDE.md"
+    if not cm.exists() or "<!-- ai-lab:begin -->" not in cm.read_text(encoding="utf-8"):
+        problems.append("CLAUDE.md: AI LAB block missing")
+    for x in problems:
+        print(f"ERROR {x}")
+    print(f"team: {len(agents)} agent(s) [{', '.join(sorted(agents))}], {len(problems)} error(s)")
+    return 1 if problems else 0
+
+
+def cmd_release_check(args):
+    root = Path(args.root)
+    lab = Lab(root)
+    lab.run()
+    items = {d.fm.get("id"): d for d in lab.work_items() if d.status != "superseded"}
+    if args.items:
+        scope = [x for x in args.items.split(",") if x]
+    elif args.milestone:
+        epics = set()
+        for bl in (d for d in lab.docs if d.type == "backlog"):
+            sec = next((x for x in bl.sections if x.level == 2 and x.title == "Epics"), None)
+            for i in range(sec.start + 1, sec.end) if sec else []:
+                line = bl.lines[i]
+                ids = ID_RE.findall(line)
+                if ids and ids[0].startswith("EP-") and args.milestone in ids:
+                    epics.add(ids[0])
+        scope = sorted(k for k, d in items.items() if d.fm.get("epic") in epics)
+    else:
+        scope = sorted(items)
+    problems = []
+    print("| Item | Execution | Acceptance | Evidence |\n|---|---|---|---|")
+    for wi in scope:
+        d = items.get(wi)
+        if not d:
+            problems.append(f"{wi}: no such (non-superseded) work item")
+            continue
+        ar = lab.records(wi, "acceptance")
+        ev = [x for x in lab.docs if x.type == "evidence" and x.fm.get("subject") == wi]
+        verdict = ar[-1].fm.get("verdict") if ar else "-"
+        print(f"| {wi} | {d.fm.get('execution')} | {verdict} | {len(ev)} file(s) |")
+        if d.fm.get("execution") != "accepted":
+            problems.append(f"{wi}: execution is {d.fm.get('execution')}, must be accepted")
+        elif verdict != "ACCEPT" or not ev:
+            problems.append(f"{wi}: accepted without ACCEPT record and evidence")
+    if not args.items and not args.milestone:
+        deferred = lab.deferred_requirements()
+        accepted = set()
+        for wi in scope:
+            if wi in items and items[wi].fm.get("execution") == "accepted":
+                accepted.update(items[wi].fm.get("traces") or [])
+        for id_ in sorted(k for k in lab.defs if prefix_of(k) == "R"):
+            if id_ not in accepted and id_ not in deferred:
+                problems.append(f"{id_}: no accepted item delivers it and it is not deferred")
+    log = root / "deferred.md"
+    untriaged = 0
+    if log.exists():
+        for line in log.read_text(encoding="utf-8").splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.strip().startswith("|") else []
+            if len(cells) >= 5 and not TABLE_SEP_RE.match(line) and cells[0].lower() != "date":
+                if cells[-1].lower() in ("", "untriaged", "-", "—"):
+                    untriaged += 1
+    if untriaged:
+        problems.append(f"deferred.md: {untriaged} untriaged finding(s) — triage each (WI later, RISK, CR, dropped)")
+    errors = [f for f in lab.findings if f.severity == "error"]
+    if errors:
+        problems.append(f"lab_check: {len(errors)} error(s) — run check")
+    for x in problems:
+        print(f"- {x}")
+    print(("NOT READY" if problems else "READY") + f" — {len(scope)} item(s) in scope")
+    return 1 if problems else 0
+
+
 def cmd_summary(args):
     root = Path(args.root)
     state = root / "state.md"
@@ -1257,7 +1493,7 @@ def cmd_summary(args):
     print("## State")
     for k, v in (fm or {}).items():
         print(f"{k}: {', '.join(v) if isinstance(v, list) else v}")
-    rows = [line for line in body.splitlines() if line.startswith(("| GATE", "| READY"))]
+    rows = [line for line in body.splitlines() if line.startswith(("| GATE", "| READY", "| ACCEPT", "| CR-"))]
     print("\n## Last gate-log rows")
     print("\n".join(rows[-3:]) if rows else "(none)")
     lab = Lab(root)
@@ -1330,12 +1566,33 @@ def main(argv=None):
     j = sub.add_parser("jit", help="may this item start now? exit 0 READY / 1 NOT READY")
     j.add_argument("item")
     j.add_argument("--root", default="docs/lab")
+    si = sub.add_parser("start-item", help="JIT check, then execution in-progress + base_commit")
+    si.add_argument("item")
+    si.add_argument("--root", default="docs/lab")
+    ac = sub.add_parser("accept-item", help="record the owner's acceptance decision")
+    ac.add_argument("item")
+    ac.add_argument("--decision", required=True, help="accepted | rejected")
+    ac.add_argument("--words", required=True)
+    ac.add_argument("--root", default="docs/lab")
+    rl = sub.add_parser("release-check", help="is a release scope accepted, covered and triaged?")
+    rl.add_argument("--items", default="")
+    rl.add_argument("--milestone", default="")
+    rl.add_argument("--root", default="docs/lab")
+    tm = sub.add_parser("team", help="validate the generated execution team")
+    tm.add_argument("--root", default="docs/lab")
+    ro = sub.add_parser("reopen", help="change request: reopen approved artifacts (MAJOR bump, draft)")
+    ro.add_argument("--cr", required=True)
+    ro.add_argument("--artifacts", required=True)
+    ro.add_argument("--words", required=True)
+    ro.add_argument("--root", default="docs/lab")
     args = ap.parse_args(argv)
     try:
         return {"check": cmd_check, "render": cmd_render, "items": cmd_items,
                 "impact": cmd_impact, "next-id": cmd_next_id, "summary": cmd_summary,
                 "set": cmd_set, "open-gate": cmd_open_gate, "gate": cmd_gate,
-                "approve-items": cmd_approve_items, "basis": cmd_basis, "jit": cmd_jit}[args.cmd](args)
+                "approve-items": cmd_approve_items, "basis": cmd_basis, "jit": cmd_jit,
+                "start-item": cmd_start_item, "accept-item": cmd_accept_item, "reopen": cmd_reopen,
+                "team": cmd_team, "release-check": cmd_release_check}[args.cmd](args)
     except Exception as exc:  # noqa: BLE001
         print(f"lab_check internal error: {exc!r}", file=sys.stderr)
         return 2
