@@ -58,8 +58,9 @@ Unselected items stay as they are. Never approve an item by inference.
 ### S. Start mode
 1. `LAB summary`. The item is the one named, or else the first item of the backlog's **Delivery order** whose row in the summary's work-item table is startable (`approved`, `todo` or `rejected`, dependencies accepted).
 2. None startable → reply `NOT STARTED: <reason from the summary>` and the command that unblocks it; stop.
-3. `LAB start-item <WI>`. If it prints `NOT READY` only because linked artifacts changed, run step J.3 for that item, then `LAB start-item <WI>` once more.
-4. Reply exactly `STARTED <WI> <item path>` on the first line (the deliver skill parses it), then at most 3 lines of context (title, risk flags, base commit). Or `NOT STARTED: <reasons>`.
+3. **DoR conditions that depend on the world** — read `quality.md` → Definition of Ready additions that apply to this item (sandbox account, backup confirmed, a trial run, the owner re-reading a policy). The script cannot see these: ask the owner to confirm each one now (fact question, the condition quoted). Any not met → `NOT STARTED: DoR <n> not met — <condition>`.
+4. `LAB start-item <WI>`. If it prints `NOT READY` only because linked artifacts changed, run step J.3 for that item, then `LAB start-item <WI>` once more.
+5. Reply exactly `STARTED <WI> <item path>` on the first line (the deliver skill parses it), then at most 3 lines of context (title, risk flags, base commit). Or `NOT STARTED: <reasons>`.
 
 ### 6. Report
 At most 6 lines: verdicts, items approved (and by which answer), items still blocked and the fix for each, next command (`LAB summary` → the next startable item, or `/ai-lab:plan` to fix FAIL items).

@@ -42,6 +42,8 @@ For each `[NEEDS CLARIFICATION]` the architect could not verify: ask the owner i
 If any answer differs from the recommendation, or changes more than the ADR itself, invoke the architect again:
 > Mode: revise. Lab root: docs/lab. Tier: <tier>. Profiles: <list>. Apply these owner decisions and keep all artifacts consistent: <list>. Return your report in your fixed output format.
 
+**Never edit an approved artifact** (brief, NFRs, risks) — not even to "hold" a change. When the design needs one changed, write it as a draft change request at once (`LAB next-id CR`, `LAB render change-request … --out docs/lab/changes/CR-nnn-<slug>.md`, status `draft`) and tell the owner it will be applied with `/ai-lab:change-request` after GATE-3 — or, if the design cannot be approved without it, before. Do not park pending changes, effort tables or work lists in `design.md`.
+
 ### 5. GATE-3
 Follow `gate-procedure.md`:
 - `LAB check`; fix design-phase errors (small fixes yourself, larger ones through an architect `revise` pass).

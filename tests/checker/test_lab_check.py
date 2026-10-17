@@ -530,5 +530,14 @@ last_updated: 2026-10-16
         self.assertEqual(rc, 0, out)
         self.assertIn("READY", out)
 
+    def test_edit_after_approval_is_an_error(self):
+        rc, out, err = run(self.tmp, "open-gate", "GATE-4", "--artifacts", "quality,backlog")
+        rc, out, err = run(self.tmp, "gate", "GATE-4", "--decision", "approved", "--artifacts", "quality,backlog",
+                           "--words", "ok", "--next-phase", "5-enablement")
+        self.assertEqual(rc, 0, out + err)
+        self.assertRegex((self.tmp / "docs/lab/state.md").read_text(), r"quality@1\.0#[0-9a-f]{8}")
+        self.edit("docs/lab/04-plan/quality.md", "Sizing rules apply.", "Sizing rules apply, mostly.")
+        self.assertIn("edited-after-approval", self.codes())
+
 if __name__ == "__main__":
     unittest.main()

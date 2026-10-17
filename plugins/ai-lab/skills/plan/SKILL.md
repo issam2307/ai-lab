@@ -37,6 +37,9 @@ Render the work-item template for each active profile: `LAB render work-item --t
 
 If it returns `BLOCKED`, fix what is yours or stop and report.
 
+**Who edits items:** the planner, always — through a `revise` pass with the full list of changes. You edit an item yourself only for a mechanical fix (a broken link or anchor, a typo in an ID). Editing items in the main thread skips the planner's sizing discipline and is how items outgrow their budget.
+**New external facts** found while planning (an SDK's behaviour, an API limit, a library detail) never go into an item on your own authority: cite the URL and either ask the owner or write them as an assumption `A-nnn` the readiness review can see.
+
 ### 4. Mechanical check
 `LAB check`. Item errors (sizing S2–S8, links, traces, order, coverage) go back to the planner in **one** `revise` pass listing every error; fix trivial ones (a typo in a link) yourself.
 
@@ -50,7 +53,7 @@ Implementation details the planner fixed *inside* the design's boundaries (a fun
 
 ### 6. Readiness on every item
 Follow `${CLAUDE_PLUGIN_ROOT}/skills/check-readiness/SKILL.md` steps 1–4 in **plan mode** on all items (no approval question). Then:
-- **Before revising**, show the verdict table and ask one multiSelect question: which CONCERNS items to accept as they are (each option names its concern). Accepted CONCERNS items are not revised and not re-reviewed.
+- **Before revising**, show the verdict table and ask one `AskUserQuestion` with `multiSelect: true`: "Which CONCERNS items do you accept as they are?" — **one option per CONCERNS item**, its label the item ID and its description the concern (more than 4 items → several questions of ≤ 4 options). Never a single "fix all / accept all" choice. Accepted CONCERNS items are not revised and not re-reviewed.
 - FAIL items, the blocker/major findings of the CONCERNS items the owner did not accept, and owner changes from step 5 → **one** planner `revise` pass with that list, then re-review only the items whose text changed (pass 2). Any edit to an item makes its readiness record stale (`lab_check` shows `(stale)`): only items with a current PASS/CONCERNS record can be approved.
 - After pass 2, anything still not PASS goes to the owner as **one** decision (`gate-procedure.md` step 2): fix now yourself · approve as CONCERNS (CONCERNS only — a FAIL item is never approved) · leave the item in draft (it is excluded from GATE-4 and its requirement shows as a coverage gap until fixed).
 

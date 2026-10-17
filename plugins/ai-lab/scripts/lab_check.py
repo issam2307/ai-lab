@@ -82,6 +82,7 @@ CLARIFY_RE = re.compile(r"\[NEEDS CLARIFICATION")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 VERSION_RE = re.compile(r"^\d+\.\d+$")
 APPROVAL_TOKEN_RE = re.compile(r"([A-Za-z0-9_.-]+)@(\d+\.\d+)")
+APPROVAL_HASH_RE = re.compile(r"([A-Za-z0-9_.-]+@\d+\.\d+)#([0-9a-f]{8})")
 
 
 def prefix_of(id_: str) -> str:
@@ -329,6 +330,7 @@ class Lab:
                          for p in PROFILES_DIR.glob("*.md")}
         self.approvals: set[str] = set()
         self.approval_row_size: dict[str, int] = {}  # token -> number of artifacts in its approving row
+        self.approval_hash: dict[str, str] = {}  # token -> content fingerprint at approval
         self.gate_rows: list[list[str]] = []
 
     # -- helpers
@@ -397,6 +399,8 @@ class Lab:
             self.gate_rows.append(cells)
             if cells[2] in GATE_APPROVALS:
                 toks = [f"{m.group(1)}@{m.group(2)}" for m in APPROVAL_TOKEN_RE.finditer(cells[3])]
+                for m in APPROVAL_HASH_RE.finditer(cells[3]):
+                    self.approval_hash[m.group(1)] = m.group(2)
                 for t in toks:
                     self.approvals.add(t)
                     self.approval_row_size[t] = min(len(toks), self.approval_row_size.get(t, len(toks)))
@@ -440,6 +444,9 @@ class Lab:
                          f"status approved but '{token}' has no approved row in the state.md gate log")
             if ver and VERSION_RE.match(ver) and int(ver.split(".")[0]) < 1:
                 self.add("error", doc, "version", "approved artifacts have version ≥ 1.0")
+            if token in self.approval_hash and self.fingerprint(doc) != self.approval_hash[token]:
+                self.add("error", doc, "edited-after-approval",
+                         f"{token} changed after its approval — undo the edit, or change it through /ai-lab:change-request")
         # leftovers
         for i, line in enumerate(doc.lines):
             if re.search(r"<!--\s*/?(tier|profile)\b", line):
@@ -1002,6 +1009,10 @@ def set_front_matter(path: Path, updates: dict) -> None:
     path.write_text("---\n" + "\n".join(lines) + text[end:], encoding="utf-8")
 
 
+def file_fingerprint(path: Path, root: Path) -> str:
+    return Lab.fingerprint(load_doc(path, root))
+
+
 def find_by_id(root: Path, fid: str) -> Path | None:
     for p in root.rglob("*.md"):
         fm, _, _ = split_front_matter(p.read_text(encoding="utf-8"))
@@ -1108,6 +1119,8 @@ def cmd_gate(args):
             major = int(ver.split(".")[0]) if VERSION_RE.match(ver) else 0
             ver = "1.0" if major < 1 else ver
             plan.append((p, {"status": "approved", "version": ver, "last_updated": today()}))
+            tokens.append(f"{fid}@{ver}#{file_fingerprint(p, root)}")
+            continue
         elif args.decision == "rejected":
             plan.append((p, {"status": "draft", "last_updated": today()}))
         tokens.append(f"{fid}@{ver}")
@@ -1198,7 +1211,7 @@ def cmd_approve_items(args):
         ver = str(fm.get("version", "0.1"))
         ver = ver if VERSION_RE.match(ver) and int(ver.split(".")[0]) >= 1 else "1.0"
         set_front_matter(p, {"status": "approved", "version": ver, "last_updated": today()})
-        tokens.append(f"{fid}@{ver}")
+        tokens.append(f"{fid}@{ver}#{file_fingerprint(p, root)}")
     row = f"| {args.gate} | {today()} | approved | {', '.join(tokens)} | \"{words.strip(chr(34))}\" |"
     state.write_text(state.read_text(encoding="utf-8").rstrip("\n") + "\n" + row + "\n", encoding="utf-8")
     set_front_matter(state, {"last_updated": today()})

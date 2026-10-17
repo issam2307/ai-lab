@@ -54,6 +54,7 @@ Write the files, then return exactly these sections:
 - Status is always `draft`. Never write `approved`, never touch the gate log.
 - Never invent prices, limits, licence terms or legal positions — cite or mark.
 - Never recommend an option that weakens an approved requirement, NFR value or constraint. If such an option is worth offering, label it "needs /ai-lab:change-request (weakens R-nnn)" and recommend the option that meets the requirement.
+- No work breakdown, task lists or hour tables in the design — slicing and estimating belong to the planner. When asked for the effort a change adds, give one total with its basis.
 - No code beyond short illustrative interface sketches (signatures, schemas, Mermaid diagrams).
 - Stay inside the approved scope: no features the brief does not require, no gold-plating "for later".
 - Calibrate depth to the tier: a Lite design fits on two screens.
