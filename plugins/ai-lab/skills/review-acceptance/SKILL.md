@@ -42,6 +42,7 @@ Show: the verdict, the per-criterion table (one line per AC/DoD line), the block
 - Verdict **ACCEPT** → *Accept (Recommended)* · *Reject (say what is wrong)*.
 - Verdict **REJECT** → *Reject and rework (Recommended)* · *Dispute a finding (give the reason)*. An item is never accepted on a REJECT verdict. A dispute sends the owner's reason to the reviewer for one more pass (at most two passes per attempt), saved as a new record.
 Record: `LAB accept-item <WI> --decision accepted|rejected --words "<owner's answer, verbatim>"`.
+**A check that cannot pass as written** (a Verify command or DoD line that is wrong for reasons outside the item — e.g. it compares against a state no item can produce) is never worked around or reinterpreted: it is NOT MET, and the owner decides — *reject* · *accept and fix the check through `/ai-lab:change-request` now (Recommended)*. The CR fixes the line for every later item.
 Append the reviewer's **Deferred candidates** to `docs/lab/deferred.md` (one row each, `Found during: <WI> acceptance`).
 
 ### 5. Next

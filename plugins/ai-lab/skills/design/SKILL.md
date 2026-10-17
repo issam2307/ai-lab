@@ -46,7 +46,7 @@ If any answer differs from the recommendation, or changes more than the ADR itse
 
 ### 5. GATE-3
 Follow `gate-procedure.md`:
-- `LAB check`; fix design-phase errors (small fixes yourself, larger ones through an architect `revise` pass).
+- `LAB check`; fix design-phase errors (small fixes yourself, larger ones through an architect `revise` pass). A design artifact more than 25% over its line budget gets one architect `revise` pass to trim it first — work lists, effort tables and planning content leave `design.md` (effort belongs to the backlog outline).
 - Reviewers from `tiers.json` → `reviewers.3-design` for the tier (none at Lite). For **`ai-lab:gap-auditor`**:
   > Scope: 3-design. Artifacts: <design, ux, threat-model and ADR paths>. Tier: <tier>. Profiles: <list>. lab_check output: <paste>. Check the design against the approved brief, NFRs and risks: every in-scope R and every NFR has a design answer and a verification approach; ADRs agree with the design; the threat model covers every trust boundary (Full). Return your report in your fixed output format.
   Save as `docs/lab/reviews/design-audit-<n>.md` (kind `audit`). Present findings, collect an explicit response to each blocker and major (fix · accept as `RISK-nnn` · defer as `Q-nnn`), apply fixes through one architect `revise` pass, and re-audit at most once (two passes per gate).

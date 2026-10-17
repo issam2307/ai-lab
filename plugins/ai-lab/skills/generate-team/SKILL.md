@@ -43,14 +43,14 @@ Render it if missing (`LAB render conventions --tier <tier> --profiles <list> --
 Route items to roles with the profile's **Executor roles** lines (by item `profile` and `files`). Do not generate a role no item routes to. State the team and routing in ≤ 8 lines; ask the owner only if a routing is ambiguous.
 
 ### 4. Generate the agents
-For each role: `LAB render generated/agent --tier <tier> --profiles <profile> --out .claude/agents/<slug>-<role>.md` (add `--force` when regenerating — first copy out the existing `<!-- keep -->` block and put it back afterwards). Fill every placeholder:
+For each role: `LAB render generated/agent --tier <tier> --profiles <profile>` (no `--out`: it prints the template). Compose the filled file, then write it **once** with Write to `.claude/agents/<slug>-<role>.md` — never leave a raw template there (an agent named `{{slug}}-{{role}}` would load). When regenerating, Read the existing file first and put its `<!-- keep -->` block back unchanged. Writes under `.claude/` need the owner's permission: if one is refused, stop and tell the owner which files to allow — never write them another way. Fill every placeholder:
 - `description`: which items it takes (from the routing).
 - `tools`: implementers `Read, Glob, Grep, Edit, Write, Bash`; verifiers the same (they add tests). Never `Agent`.
 - **How you work:** 4–7 steps specific to this project — the conventions' commands, the profile's DoD additions, the design's verification strategy for this kind of item. Concrete commands, no generic advice.
 - The Full-tier / risk-flag line: keep it when the tier is Full or any routed item has `risk_flags`; delete it otherwise.
 
 ### 5. Generate the deliver skill
-`LAB render generated/deliver-skill --tier <tier> --profiles <list> --out .claude/skills/<slug>-deliver/SKILL.md` (same keep-block rule). Fill the routing table from step 3; keep step 3b only at Standard/Full with the verifier's name; remove every `{{…}}`.
+`LAB render generated/deliver-skill --tier <tier> --profiles <list>` (prints it), compose, then Write `.claude/skills/<slug>-deliver/SKILL.md` once (same keep-block and permission rules). Fill the routing table from step 3; keep step 3b only at Standard/Full with the verifier's name; remove every `{{…}}`.
 
 ### 6. CLAUDE.md pointer
 In the project's `CLAUDE.md` (create it if missing), write or replace only the block between `<!-- ai-lab:begin -->` and `<!-- ai-lab:end -->`:

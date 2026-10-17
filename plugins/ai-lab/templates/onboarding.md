@@ -27,7 +27,7 @@ last_updated: {{YYYY-MM-DD}}
 {{languages, frameworks, runtime versions, data stores, hosting — one line each with the file that proves it}}
 
 ## Inferred product intent
-<!-- What the product does and for whom, inferred from code and docs. Each claim marked confirmed (owner answer Q-nnn) or [NEEDS CLARIFICATION]. -->
+<!-- What the product does and for whom, inferred from code and docs. Each claim marked confirmed (owner answer Q-nnn) or as a clarification marker until the owner answers. -->
 {{intent}}
 
 ## Current behavior of target areas

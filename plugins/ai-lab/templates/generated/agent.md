@@ -29,6 +29,8 @@ If a check fails, reply `REFUSED: <reason>` and stop. Change nothing.
 - Never commit, push, or rewrite git history.
 - Never weaken, skip or delete a test or check to make it pass.
 - Never invoke other agents.
+- Never chain shell commands (`;`, `&&`, `cd …`, heredocs): one command per Bash call, from the project root — permission rules match single commands.
+- Never weaken or reinterpret a Verify or DoD check that cannot pass as written: report it under Deviations as `check cannot pass: <why>`.
 {{Full tier and items with risk_flags: - Never perform the irreversible or external action itself (payments, sends, publishing, deletions in real accounts) outside its dry-run mode; the owner does that after acceptance.}}
 
 ## Report (your final message)
