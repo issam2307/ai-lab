@@ -31,6 +31,12 @@ last_updated: {{YYYY-MM-DD}}
 |---|---|---|---|
 <!-- /tier -->
 
+## Shared contracts
+<!-- optional -->
+<!-- Formats, rules and interfaces more than one item relies on. Each is defined here once (or cites the design section that defines it); items link #shared-contracts instead of restating it. -->
+| Contract | Rule | Used by | Defined in |
+|---|---|---|---|
+
 ## Delivery order
 <!-- Topological order: every item comes in a later wave than each item it depends on. Items in one wave are parallel-safe (no shared files). -->
 | Wave | Item | Epic | Depends on | Size | Hours |

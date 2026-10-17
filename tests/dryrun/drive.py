@@ -34,7 +34,7 @@ def main():
     ap.add_argument("--message-file", required=True)
     ap.add_argument("--resume")
     ap.add_argument("--log", required=True)
-    ap.add_argument("--timeout", type=int, default=1800)
+    ap.add_argument("--timeout", type=int, default=3600)
     a = ap.parse_args()
 
     msg = Path(a.message_file).read_text()

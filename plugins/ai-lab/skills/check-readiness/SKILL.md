@@ -31,11 +31,11 @@ Otherwise stop with the `BLOCKED` report.
 `LAB check`. Item errors (S2–S8, links, traces) are fixed before any agent is spent: in plan mode they go back to the planner; otherwise list them with the fix (`/ai-lab:plan` before GATE-4, `/ai-lab:change-request` after) and drop those items from this run.
 
 ### 2. Review
-Invoke **`ai-lab:readiness-reviewer`** (Agent tool, `subagent_type: "ai-lab:readiness-reviewer"`) with at most 8 items per call (several calls in parallel for more):
+Invoke **`ai-lab:readiness-reviewer`** (Agent tool, `subagent_type: "ai-lab:readiness-reviewer"`) with at most 8 items per call and `run_in_background: false` on every call (for more items, several calls in one message — all in the foreground; wait for every report):
 > Tier: <tier>. Profiles: <list>. Items: <paths>. lab_check output: <paste the lines about these items, or "clean">. Judge each item and return your report in your fixed output format.
 
 ### 3. Record
-For each item: `LAB basis <WI-nnn> [<WI-nnn> …]` (several items in one call), then write `docs/lab/reviews/<WI-nnn>-readiness-<n>.md` from `${CLAUDE_PLUGIN_ROOT}/templates/review.md` (kind `readiness`, `n` = next free number for that item, `reviewer: ai-lab:readiness-reviewer`, `basis:` the list printed for that item, verdict and findings from the report). Records are append-only: a re-review is a new record, never an edit.
+For each item: `LAB basis <WI-nnn> [<WI-nnn> …]` (several items in one call), then write `docs/lab/reviews/<WI-nnn>-readiness-<n>.md` from `${CLAUDE_PLUGIN_ROOT}/templates/review.md` (kind `readiness`, `n` = next free number for that item, `reviewer: ai-lab:readiness-reviewer`, `basis:` the list printed for that item, verdict and findings from the report). Cite only IDs that exist in `docs/lab/` now — a finding naming a removed or never-written item is rewritten to name what exists. Run `LAB check` once all records are written and fix any dangling reference in the records of this run before presenting them. After that, records are append-only: a re-review is a new record, never an edit.
 
 ### 4. Present
 One table: item · verdict · top finding · fix with. Then the summary line. FAIL items cannot be approved; CONCERNS items can, with the concern named in the approval question.

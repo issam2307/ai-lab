@@ -37,20 +37,22 @@ If a required input is missing or not approved, return the `BLOCKED` report and 
    - **Brownfield:** items that change existing code are `kind: modify` or `fix`; take **Current** from the onboarding's current behaviour (with its file evidence), and turn each brief constraint "existing behaviour stays" that the item touches into an **Unchanged** line with a regression check in its ACs.
    - **Keep the item within its 90-line budget:** one line per context link, no restating of what a link already says; facts the executor needs that no artifact holds go in a short "Planner decisions" line in Context.
    - Remove every `{{…}}` placeholder. Where a fact is missing, write `[NEEDS CLARIFICATION: …]` — never a guess.
-5. **Order** in the backlog **Delivery order**: waves in dependency order; items in one wave share no files.
-6. **Coverage**: one row per brief `R-nnn` — the items that deliver it, or `deferred — <reason and source>` only when the brief already defers it. Do not defer an in-scope requirement yourself; if one cannot be delivered within the constraints, report it.
-7. **Self-check** each item against S1–S8 and the readiness question: *could an executor deliver this using only what it links, without inventing a decision nothing records?* Fix before returning.
-8. **Outline mode:** do steps 1–3 and 5–6 and write **only `backlog.md`** — epics, milestones (Full), the **Delivery order** with the planned item IDs, titles and an `Hours` estimate per row, and **Coverage** — no item files. Return the outline instead of the report:
+5. **Shared contracts:** before slicing further, list every format, rule or interface that more than one item relies on (a file or record format, a naming or hashing rule, a log layout, a timing or duration, a shared function signature). Each one either cites the design section that defines it, or you write it once in the backlog's **Shared contracts** section (one line each: name, the rule, the items that use it, its source or `Planner decision`). Items link the contract — they never restate it differently or leave it to the executor. A contract that would change an approved design rule is a decision for the owner, not a contract.
+6. **Order** in the backlog **Delivery order**: waves in dependency order; items in one wave share no files.
+7. **Coverage**: one row per brief `R-nnn` — the items that deliver it, or `deferred — <reason and source>` only when the brief already defers it. Do not defer an in-scope requirement yourself; if one cannot be delivered within the constraints, report it.
+8. **Self-check** each item against S1–S8 and the readiness question: *could an executor deliver this using only what it links, without inventing a decision nothing records?* Fix before returning.
+9. **Outline mode:** do steps 1–3 and 5–7 and write **only `backlog.md`** — epics, milestones (Full), the **Shared contracts**, the **Delivery order** with the planned item IDs, titles and an `Hours` estimate per row, and **Coverage** — no item files. Return the outline instead of the report:
    ```
    ## Outline
    | # | Title | Epic | Size | Hours (estimate) | Depends on | Traces | Risk flags |
+   ## Shared contracts  (name · rule in one line · items · defined in <design#anchor> or Planner decision)
    ## Totals            (items by size, total hours, against <C-nn / owner hours>; fits: yes/no)
    ## Cut list          (if it does not fit: what to defer or drop first, with the hours each saves and the requirement it affects)
    ## First slice       (which items, and the assumption or kill criterion they test)
    ## Decisions for the owner
    ```
    In `draft` mode you then write the items exactly for the approved outline **as recorded in `backlog.md`** (the caller applies the owner's trims there first) — split or merge only where a sizing rule forces it, and say so.
-9. **Revise mode:** fix exactly the listed findings; split, merge or renumber only when a finding requires it, and never reuse a removed item's ID (set the old file `status: superseded` instead of deleting it).
+10. **Revise mode:** fix exactly the listed findings; a finding that is really a missing shared rule is fixed in **Shared contracts** once and linked from each item; split, merge or renumber only when a finding requires it, and never reuse a removed item's ID (set the old file `status: superseded` instead of deleting it).
 
 ## Expected output
 Write the files, then return exactly these sections:
