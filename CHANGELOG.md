@@ -60,8 +60,7 @@ First release: the whole lifecycle, from intake to retrospective, dry-run on fou
 
 ### Improvement list (prioritized)
 1. One interactive end-to-end run by the owner (validates the question widget and the permission prompts).
-2. Finish `saas-full` (resume `/ai-lab:plan` at step 3b) and `comfy-standard` planning to GATE-4 and measure first-pass readiness with shared contracts.
+2. Measure first-pass readiness with shared contracts on a real project (the SaaS pass 1 still had 17 FAIL of 49, many from open owner questions).
 3. `lab_check` warning for questions answered in one artifact but shown open in an approved one (L-006).
-4. Group risk-flagged items with the same flags and rollback into one per-group approval question, keeping one gate-log row per item.
-5. Tighten item length: planner self-check against the 90-line budget before returning.
-6. Release audit and NFR-evidence checks at Full were only partly dry-run (the Full fixture stops at planning): run `saas-full` through one milestone.
+4. Tighten item length: planner self-check against the 90-line budget before returning.
+5. Full-tier GATE-4 audit, release audit and NFR-evidence checks were not dry-run (the Full fixture stops at readiness pass 1).
