@@ -100,6 +100,11 @@ def parse_scalar(val: str):
     return val
 
 
+def split_row(line: str):
+    """Cells of a Markdown table row; an escaped pipe (\\|) stays inside its cell."""
+    return re.split(r"(?<!\\)\|", line.strip().strip("|"))
+
+
 def split_front_matter(text: str):
     """Return (front_matter dict or None, body text, body start line number (1-based))."""
     if not text.startswith("---\n"):
@@ -393,7 +398,7 @@ class Lab:
             s = line.strip()
             if not s.startswith("|") or TABLE_SEP_RE.match(s):
                 continue
-            cells = [c.strip() for c in s.strip("|").split("|")]
+            cells = [c.strip() for c in split_row(s)]
             if len(cells) < 5 or cells[0].lower() == "gate":
                 continue
             self.gate_rows.append(cells)
@@ -468,7 +473,11 @@ class Lab:
                 continue
             sec = present.get(title)
             if sec is None:
-                if not optional:
+                if not optional and doc.fm.get("status") in ("approved", "superseded"):
+                    # approved before the template gained this section (plugin update): not a defect
+                    self.add("warning", doc, "template-drift", f"section '## {title}' (added to the template "
+                             "after this artifact was approved) is missing — add it at the next change request")
+                elif not optional:
                     self.add(self.soft(doc), doc, "missing-section", f"required section '## {title}' missing")
                 continue
             if not optional and not content_lines(doc.lines, sec.start + 1, sec.end):
@@ -580,7 +589,7 @@ class Lab:
 
     def records(self, subject, kind):
         return sorted((d for d in self.docs if d.type == "review" and d.fm.get("subject") == subject
-                       and d.fm.get("kind") == kind), key=lambda d: d.rel)
+                       and d.fm.get("kind") == kind), key=record_number)
 
     def check_work_items(self):
         items = {d.fm.get("id"): d for d in self.work_items()}
@@ -732,7 +741,7 @@ class Lab:
             s = bl.lines[i].strip()
             if not s.startswith("|"):
                 continue
-            cells = [c.strip() for c in s.strip("|").split("|")]
+            cells = [c.strip() for c in split_row(s)]
             ids = ID_RE.findall(cells[1]) if len(cells) > 1 else []
             wi = next((x for x in ids if x.startswith("WI-")), None)
             if not wi:
@@ -873,6 +882,27 @@ def cmd_check(args):
     return 1 if errors else 0
 
 
+def prune_depends_on(text: str, dst: Path) -> str:
+    """Rendering into a lab: keep only depends_on artifact ids that exist there (Lite has no nfr,
+    brownfield no discovery, a skipped design no design). IDs with a prefix (WI-001, ADR-0001) stay."""
+    lab = next((d for d in [dst.resolve().parent, *dst.resolve().parents] if (d / "state.md").exists()), None)
+    if lab is None:
+        return text
+    fm, _, _ = split_front_matter(text)
+    deps = (fm or {}).get("depends_on")
+    if not isinstance(deps, list) or not deps:
+        return text
+    known = set()
+    for p in lab.rglob("*.md"):
+        f, _, _ = split_front_matter(p.read_text(encoding="utf-8"))
+        if f and f.get("id"):
+            known.add(str(f["id"]))
+    keep = [d for d in deps if not isinstance(d, str) or ID_RE.fullmatch(d) or d in known]
+    if keep == deps:
+        return text
+    return re.sub(r"(?m)^depends_on:.*$", "depends_on: [" + ", ".join(map(str, keep)) + "]", text, count=1)
+
+
 def cmd_render(args):
     tp = template_path(args.template)
     if not tp.exists():
@@ -890,6 +920,7 @@ def cmd_render(args):
     out = out.replace("{{YYYY-MM-DD}}", _dt.date.today().isoformat()).replace("{{lab_version}}", lab_version())
     if args.out:
         dst = Path(args.out)
+        out = prune_depends_on(out, dst)
         if dst.exists() and not args.force:
             print(f"refusing to overwrite {dst} (use --force)", file=sys.stderr)
             return 1
@@ -1013,6 +1044,18 @@ def file_fingerprint(path: Path, root: Path) -> str:
     return Lab.fingerprint(load_doc(path, root))
 
 
+def record_number(doc):
+    """Sort key for review records: the trailing attempt number (-10 sorts after -2)."""
+    m = re.search(r"-(\d+)$", Path(doc.rel).stem)
+    return (int(m.group(1)) if m else 0, doc.rel)
+
+
+def log_words(words: str) -> str:
+    """Owner's words as one gate-log cell: no newlines, no bare pipes."""
+    w = " ".join(words.strip().strip('"').split())
+    return w.replace("\\|", "|").replace("|", "\\|")
+
+
 def find_by_id(root: Path, fid: str) -> Path | None:
     for p in root.rglob("*.md"):
         fm, _, _ = split_front_matter(p.read_text(encoding="utf-8"))
@@ -1031,6 +1074,8 @@ def cmd_set(args):
         print(f"not found: {path}", file=sys.stderr)
         return 1
     updates = {}
+    cur_fm, _, _ = split_front_matter(path.read_text(encoding="utf-8"))
+    cur_status = (cur_fm or {}).get("status")
     for kv in args.pairs:
         k, sep, v = kv.partition("=")
         if not sep:
@@ -1044,6 +1089,10 @@ def cmd_set(args):
             return 1
         if k == "status" and v == "in-review":
             print("refused: use `open-gate` to move artifacts to in-review (it checks markers)", file=sys.stderr)
+            return 1
+        if k in ("status", "version") and cur_status == "approved" and not args.cr:
+            print(f"refused: {path} is approved — change it with `reopen --cr CR-nnn` "
+                  f"(or pass --cr CR-nnn to supersede it under a change request)", file=sys.stderr)
             return 1
         if k == "execution" and v in ("in-progress", "accepted", "rejected"):
             print(f"refused: execution={v} is set by `start-item` / `accept-item`", file=sys.stderr)
@@ -1092,6 +1141,21 @@ def cmd_open_gate(args):
     return 1 if errors else 0
 
 
+def skip_problems(state: Path, gate: str):
+    """A gate may be skipped only where tiers.json allows it for the project's tier (and mode)."""
+    fm, _, _ = split_front_matter(state.read_text(encoding="utf-8"))
+    tier, mode = (fm or {}).get("tier"), (fm or {}).get("mode")
+    phase = next((p for p in json.loads(TIERS_FILE.read_text())["phases"] if p.get("gate") == gate), None)
+    if phase is None:
+        return [f"{gate}: not a phase gate, cannot be skipped"]
+    allowed = list(phase.get("skippable") or [])
+    if mode == "brownfield":
+        allowed += phase.get("brownfield_skippable") or []
+    if tier not in allowed:
+        return [f"{gate}: phase {phase['id']} cannot be skipped at tier {tier} ({mode}) — tiers.json allows {sorted(set(allowed)) or 'none'}"]
+    return []
+
+
 def cmd_gate(args):
     root = Path(args.root)
     state = root / "state.md"
@@ -1104,6 +1168,8 @@ def cmd_gate(args):
         return 1
     fids = [a for a in (args.artifacts or "").split(",") if a]
     tokens, problems, plan = [], [], []
+    if args.decision == "skipped":
+        problems += skip_problems(state, args.gate)
     if args.decision in GATE_APPROVALS:
         problems += item_approval_problems(root, fids)
         problems += artifact_error_problems(root, fids)
@@ -1130,7 +1196,7 @@ def cmd_gate(args):
         return 1
     for p, upd in plan:
         set_front_matter(p, upd)
-    row = f"| {args.gate} | {today()} | {args.decision} | {', '.join(tokens) or '—'} | \"{words.strip(chr(34))}\" |"
+    row = f"| {args.gate} | {today()} | {args.decision} | {', '.join(tokens) or '—'} | \"{log_words(words)}\" |"
     text = state.read_text(encoding="utf-8").rstrip("\n") + "\n" + row + "\n"
     state.write_text(text, encoding="utf-8")
     upd = {"open_gates": "[]", "last_updated": today()}
@@ -1138,7 +1204,7 @@ def cmd_gate(args):
         if args.next_phase:
             upd["phase"] = args.next_phase
         upd["phase_status"] = "in-progress"
-    elif args.decision == "rejected":
+    elif args.decision in ("rejected", "tier-change"):
         upd["phase_status"] = "in-progress"
     elif args.decision == "no-go":
         upd["phase_status"] = "done"
@@ -1226,7 +1292,7 @@ def cmd_approve_items(args):
         ver = ver if VERSION_RE.match(ver) and int(ver.split(".")[0]) >= 1 else "1.0"
         set_front_matter(p, {"status": "approved", "version": ver, "last_updated": today()})
         tokens.append(f"{fid}@{ver}#{file_fingerprint(p, root)}")
-    row = f"| {args.gate} | {today()} | approved | {', '.join(tokens)} | \"{words.strip(chr(34))}\" |"
+    row = f"| {args.gate} | {today()} | approved | {', '.join(tokens)} | \"{log_words(words)}\" |"
     state.write_text(state.read_text(encoding="utf-8").rstrip("\n") + "\n" + row + "\n", encoding="utf-8")
     set_front_matter(state, {"last_updated": today()})
     lab = Lab(root)
@@ -1299,7 +1365,7 @@ def git_head(cwd: Path):
 
 
 def append_log_row(state: Path, gate, decision, tokens, words):
-    row = f"| {gate} | {today()} | {decision} | {', '.join(tokens) or '—'} | \"{words.strip(chr(34))}\" |"
+    row = f"| {gate} | {today()} | {decision} | {', '.join(tokens) or '—'} | \"{log_words(words)}\" |"
     state.write_text(state.read_text(encoding="utf-8").rstrip("\n") + "\n" + row + "\n", encoding="utf-8")
     set_front_matter(state, {"last_updated": today()})
     return row
@@ -1311,8 +1377,11 @@ def cmd_start_item(args):
         print("not started", file=sys.stderr)
         return rc
     p = find_by_id(Path(args.root), args.item)
+    fm, _, _ = split_front_matter(p.read_text(encoding="utf-8"))
     upd = {"execution": "in-progress", "last_updated": today()}
     head = git_head(Path(args.root).resolve().parent.parent)
+    if fm.get("execution") == "rejected" and fm.get("base_commit"):
+        head = None  # rework keeps the first attempt's base, so the acceptance diff covers every attempt
     if head:
         upd["base_commit"] = head
     set_front_matter(p, upd)
@@ -1495,7 +1564,7 @@ def cmd_release_check(args):
     untriaged = 0
     if log.exists():
         for line in log.read_text(encoding="utf-8").splitlines():
-            cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.strip().startswith("|") else []
+            cells = [c.strip() for c in split_row(line.strip())] if line.strip().startswith("|") else []
             if len(cells) >= 5 and not TABLE_SEP_RE.match(line) and cells[0].lower() != "date":
                 if cells[-1].lower() in ("", "untriaged", "-", "—"):
                     untriaged += 1
@@ -1520,7 +1589,7 @@ def cmd_summary(args):
     print("## State")
     for k, v in (fm or {}).items():
         print(f"{k}: {', '.join(v) if isinstance(v, list) else v}")
-    rows = [line for line in body.splitlines() if line.startswith(("| GATE", "| READY", "| ACCEPT", "| CR-"))]
+    rows = [line for line in body.splitlines() if line.startswith(("| GATE", "| READY", "| ACCEPT", "| CR-", "| RETRO"))]
     print("\n## Last gate-log rows")
     print("\n".join(rows[-3:]) if rows else "(none)")
     lab = Lab(root)
@@ -1570,6 +1639,7 @@ def main(argv=None):
     st = sub.add_parser("set", help="set front-matter keys in a file")
     st.add_argument("file")
     st.add_argument("pairs", nargs="+", metavar="key=value")
+    st.add_argument("--cr", help="change request authorising a status/version change on an approved file")
     og = sub.add_parser("open-gate", help="artifacts → in-review, state → awaiting-gate")
     og.add_argument("gate")
     og.add_argument("--artifacts", required=True, help="comma-separated artifact ids")

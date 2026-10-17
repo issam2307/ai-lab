@@ -21,6 +21,7 @@ The caller gives you: the lab root (`docs/lab`), the **mode** (`discovery` or `b
 | `docs/lab/02-definition/brief.md` | draft or in-review | brief |
 | `${CLAUDE_PLUGIN_ROOT}/profiles/<profile>.md` | — | both (read "Known pitfalls" and "NFR & compliance checklist") |
 
+**Brownfield** (`state.md` `mode: brownfield` with GATE-1 `skipped`): in brief mode, `docs/lab/00-intake/onboarding.md` (approved) replaces discovery and the challenge — the product exists; challenge the next change against the confirmed current behaviour.
 If discovery has no answered interview rows, or a required file is missing, return the `BLOCKED` report from the failure rules and stop.
 
 ## How you operate

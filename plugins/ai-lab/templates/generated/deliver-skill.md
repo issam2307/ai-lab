@@ -21,8 +21,9 @@ When two rows match, take the first. When none matches, ask the owner which agen
 ## Procedure — one item per run
 
 ### 1. Pick and start
-Run `/ai-lab:check-readiness start $ARGUMENTS` (Skill tool). It picks the named item or the next startable one in the delivery order, runs the just-in-time check, and starts it. Continue only if it reports `STARTED <WI> <path>`; otherwise relay its reasons and stop.
-`git status --short` must be clean apart from `docs/lab/`; otherwise ask the owner to commit or stash first, and stop.
+`git status --short` first. Changes outside `docs/lab/` are allowed only when they belong to the item being resumed or reworked (an `in-progress` or `rejected` item, inside its `files`); any other change → ask the owner to commit or stash it, and stop before anything is started.
+Run `/ai-lab:check-readiness start $ARGUMENTS` (Skill tool). It picks the named item or the next startable one in the delivery order, runs the just-in-time check, and starts it — or resumes the item already `in-progress`. Continue only if it reports `STARTED <WI> <path>`; otherwise relay its reasons and stop.
+**Rework** (the item was rejected): read its latest `docs/lab/reviews/<WI>-acceptance-<n>.md` and pass the findings to the implementer in step 2. The item keeps its first `base_commit`, so the acceptance diff covers every attempt.
 
 ### 2. Implement
 Invoke the routed agent (Agent tool, `subagent_type: "{{slug}}-<role>"`) with:

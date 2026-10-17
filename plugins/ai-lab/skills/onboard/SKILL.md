@@ -43,7 +43,8 @@ Ask, under `question-protocol.md` (one round, ≤ 5 questions): the inferred pro
 
 ### 7. Entry point and GATE-0
 Ask: "Where should this change enter the lifecycle?"
-- *Planning (Recommended for a small, clear change)* — the baseline brief is approved now; discovery, definition and design are skipped (design can be kept if the change touches structure: offer it as a third option *Design, then planning*).
+Offer only the entry points `tiers.json` allows for the tier (`brownfield_skippable`; `lab_check.py gate` refuses other skips): at **Full**, discovery may be skipped but definition and design may not — enter at *Definition*, so the NFRs, compliance and the threat model of the touched areas are written.
+- *Planning (Recommended for a small, clear change; Lite and Standard)* — the baseline brief is approved now; discovery, definition and design are skipped (design can be kept if the change touches structure: offer it as a third option *Design, then planning*).
 - *Definition* — for a new capability: discovery is skipped (the product exists), `/ai-lab:define` completes the brief, NFRs and risks.
 Then follow `gate-procedure.md`: `LAB check`; no reviewer agents; gate summary `docs/lab/reviews/gate-0-intake-1.md` (target areas, verified commands, confirmed intent, entry point, what is skipped and why). Ask: "Approve GATE-0 — <artifacts>, entering at <phase>?" — Approve · Approve with changes · Reject.
 Record (the owner's same answer is quoted in each row):

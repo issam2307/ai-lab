@@ -1,6 +1,6 @@
 ---
 name: change-request
-description: Change something already approved in an AI LAB project - capture the change, find every impacted artifact and work item through IDs, get the owner's decision on scope and on work in flight, reopen the impacted artifacts (major version bump), apply the edits, re-check readiness of changed items, audit, and approve the change at its own gate. Also changes the tier or the profiles. Use when the owner wants to change scope, a requirement, an NFR, the design, a delivered item, the tier or profiles after the corresponding gate passed.
+description: Change something already approved in an AI LAB project - capture the change, find every impacted artifact and work item through IDs, get the owner's decision on scope and on work in flight, reopen the impacted artifacts (major version bump), apply the edits, re-check readiness of changed items, audit, and approve the change at its own gate. Also changes the tier or the profiles. Use when the owner wants to change scope, a requirement, an NFR, the design, a delivered item, the tier or profiles after the corresponding gate passed. Do not use for drafts still in their own phase (the phase skill edits them) or to deliver new work (use /<slug>-deliver).
 disable-model-invocation: true
 argument-hint: "[what to change]"
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *)
@@ -21,7 +21,7 @@ Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — `question-protocol.md`, `failure-behav
 ## Procedure
 
 ### 1. Capture
-`LAB summary`. Get the change from `$ARGUMENTS`, or ask one free-text question: what should change, and why now. `LAB next-id CR`; `LAB render change-request --tier <tier> --profiles <list> --out docs/lab/changes/CR-nnn-<slug>.md`. Fill **Change** and **Kind**.
+`LAB summary`. Get the change from `$ARGUMENTS`, or ask one free-text question: what should change, and why now. First Glob `docs/lab/changes/CR-*.md`: a `draft` CR that already describes this change (written by `design` or another phase) is used as is — no new ID. Otherwise `LAB next-id CR`; `LAB render change-request --tier <tier> --profiles <list> --out docs/lab/changes/CR-nnn-<slug>.md`. Fill **Change** and **Kind**.
 
 ### 2. Impact
 Name the IDs the change touches directly (requirements, NFRs, constraints, design sections, ADRs, items) — state your reading and let the owner correct it. Then `LAB impact <ID> [<ID> …]` for the transitive list. Fill **Impact**: one row per impacted artifact or ID with the action — *edit* · *supersede* (replaced; file kept, `status: superseded`) · *no change (why)*.
@@ -37,7 +37,7 @@ On *Apply*: `LAB reopen --cr CR-nnn --artifacts <approved impacted ids> --words 
 - `brief`, `nfr`, `risks`, `quality`, `backlog`: edit them yourself, exactly as the CR says; record the CR ID next to each changed row.
 - `design`, `ux`, `threat-model`, ADRs: invoke `ai-lab:solution-architect` in **revise** mode with the CR as the change list.
 - Items: invoke `ai-lab:backlog-planner` in **revise** mode — new items for new or reworked behaviour, `status: superseded` for replaced items (never delete, never reuse an ID); approved items whose text must change were reopened in step 3.
-- **Tier or profile change:** `LAB set docs/lab/state.md tier=<tier>` (or `profiles=[a, b]`). The phases whose required artifact set grew (`tiers.json`) must now produce their new artifacts: set `phase` back to the earliest of them (`LAB set docs/lab/state.md phase=<phase>`) and tell the owner which phase skill to run next; approved artifacts stay approved.
+- **Tier or profile change:** record the owner's decision first — `LAB gate CR-nnn --decision tier-change --words "<owner's answer>"` — then `LAB set docs/lab/state.md tier=<tier>` (or `profiles=[a, b]`). The phase does not move back. Every artifact the new tier or profile requires (`tiers.json`) in a phase already passed is produced **inside this CR**: render it, write it as its phase skill would (that skill's drafting step, its producing agent in draft mode), and add it to the CR gate's artifacts. Approved artifacts stay approved unless the CR also changes them. Going down a tier removes nothing: extra artifacts stay approved.
 - Then readiness on every new or changed item: follow `${CLAUDE_PLUGIN_ROOT}/skills/check-readiness/SKILL.md` steps 1–4 in plan mode.
 
 ### 5. CR gate
@@ -45,7 +45,7 @@ Follow `gate-procedure.md` with gate name `CR-nnn`:
 - `LAB check` at 0 errors (warnings `reopened` disappear when the gate approves).
 - `LAB open-gate CR-nnn --artifacts CR-nnn,<reopened ids>,<new items>`; gate summary `docs/lab/reviews/gate-CR-nnn-1.md`.
 - Ask: "Approve CR-nnn and these artifacts?" — Approve · Approve with changes · Reject. Risk-flagged new items: one question each, recorded first with `LAB approve-items --items <WI> --gate CR-nnn --words "…"`.
-- Record: `LAB gate CR-nnn --decision approved --artifacts <ids> --words "…" --next-action "<command — reason>"` (no `--next-phase` unless step 4 moved the phase; for a tier/profile change use `--decision tier-change`).
+- Record: `LAB gate CR-nnn --decision approved --artifacts <ids> --words "…" --next-action "<command — reason>"` (no `--next-phase`; a tier/profile change was logged as its own `tier-change` row in step 4 and is approved here like any other CR).
 Items not changed by the CR but linked to a reopened artifact become stale; their just-in-time check re-reviews them before they start.
 
 ### 6. Report

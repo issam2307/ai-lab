@@ -66,6 +66,8 @@ class LabCheckMutations(unittest.TestCase):
     # -- structure
     def test_missing_required_section_strict(self):
         self.edit("docs/lab/02-definition/brief.md", "## Non-goals\n- Refunds.\n", "")
+        self.assertIn("template-drift", self.codes("warning"))  # approved: a template change is not a defect
+        self.edit("docs/lab/02-definition/brief.md", "status: approved", "status: in-review")
         self.assertError("missing-section")
 
     def test_empty_required_section_strict(self):
@@ -546,6 +548,55 @@ last_updated: 2026-10-16
                          "--words", "ok", "--next-phase", "5-enablement")
         self.assertEqual(rc, 1)
         self.assertIn("dangling-ref", err)
+
+    # -- audit fixes (Phase 6)
+    def test_latest_record_is_highest_attempt_number(self):
+        self.add_readiness("WI-001", "PASS", n=2)
+        self.add_readiness("WI-001", "FAIL", n=10)
+        rc, out, err = run(self.tmp, "approve-items", "--items", "WI-001", "--words", "yes")
+        self.assertEqual(rc, 1, out + err)
+
+    def test_owner_words_with_pipe_and_newline_stay_in_one_cell(self):
+        self.approve_wi001()
+        state = (self.tmp / "docs/lab/state.md")
+        run(self.tmp, "open-gate", "GATE-4", "--artifacts", "quality,backlog")
+        rc, out, err = run(self.tmp, "gate", "GATE-4", "--decision", "approved", "--artifacts", "quality,backlog",
+                           "--words", "yes | but\nlater", "--next-phase", "5-enablement")
+        self.assertEqual(rc, 0, out + err)
+        row = [l for l in state.read_text().splitlines() if l.startswith("| GATE-4")][-1]
+        self.assertIn("yes \\| but", row)
+        self.assertEqual(self.codes(), set())
+
+    def test_set_refuses_status_change_on_approved_file(self):
+        rc, _, err = run(self.tmp, "set", "docs/lab/02-definition/brief.md", "status=draft")
+        self.assertEqual(rc, 1)
+        self.assertIn("reopen", err)
+        rc, _, err = run(self.tmp, "set", "docs/lab/02-definition/brief.md", "status=superseded", "--cr", "CR-001")
+        self.assertEqual(rc, 0, err)
+
+    def test_render_drops_missing_depends_on(self):
+        rc, out, err = run(self.tmp, "render", "design", "--tier", "lite", "--profiles", "automation",
+                           "--out", "docs/lab/03-design/design.md")
+        self.assertEqual(rc, 0, err)
+        text = (self.tmp / "docs/lab/03-design/design.md").read_text()
+        self.assertIn("depends_on: [brief]", text)
+
+    def test_tier_change_row_leaves_phase_in_progress(self):
+        self.edit("docs/lab/state.md", "phase_status: in-progress", "phase_status: awaiting-gate")
+        rc, out, err = run(self.tmp, "gate", "CR-001", "--decision", "tier-change", "--words", "go standard")
+        self.assertEqual(rc, 0, out + err)
+        self.assertIn("phase_status: in-progress", (self.tmp / "docs/lab/state.md").read_text())
+
+    def test_skip_only_where_tiers_allow(self):
+        rc, _, err = run(self.tmp, "gate", "GATE-1", "--decision", "skipped", "--words", "skip")
+        self.assertEqual(rc, 1)
+        self.assertIn("cannot be skipped", err)
+        self.edit("docs/lab/state.md", "mode: greenfield", "mode: brownfield")
+        rc, out, err = run(self.tmp, "gate", "GATE-1", "--decision", "skipped", "--words", "skip")
+        self.assertIn("recorded | GATE-1", out, err)  # (the fixture then lacks onboarding.md: an unrelated error)
+        self.edit("docs/lab/state.md", "tier: lite", "tier: full")
+        rc, _, err = run(self.tmp, "gate", "GATE-2", "--decision", "skipped", "--words", "skip")
+        self.assertEqual(rc, 1)
 
 if __name__ == "__main__":
     unittest.main()

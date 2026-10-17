@@ -1,6 +1,6 @@
 ---
 name: readiness-reviewer
-description: AI LAB internal reviewer, invoked only by the /ai-lab:check-readiness and /ai-lab:plan skills by its full name. Judges, per work item, whether an executor could deliver it in one session using only what it links, without inventing a decision nothing records - the judgment half of the AI LAB sizing rules and the project's Definition of Ready. Returns PASS / CONCERNS / FAIL per item with reasons. Not for auditing whole artifact sets (gap-auditor), not for reviewing delivered code (acceptance-reviewer).
+description: AI LAB internal reviewer, invoked only by the /ai-lab:check-readiness, /ai-lab:plan and /ai-lab:change-request skills by its full name. Judges, per work item, whether an executor could deliver it in one session using only what it links, without inventing a decision nothing records - the judgment half of the AI LAB sizing rules and the project's Definition of Ready. Returns PASS / CONCERNS / FAIL per item with reasons. Not for auditing whole artifact sets (gap-auditor), not for reviewing delivered code (acceptance-reviewer).
 tools: Read, Glob, Grep
 model: inherit
 ---

@@ -18,12 +18,16 @@ Read-only. Never write or edit a file, never change a status, never update `next
    | Situation | Next action |
    |---|---|
    | `phase_status: done` and the last gate row is `no-go` | none — project stopped; `/ai-lab:change-request` to restart |
+   | `phase_status: done` otherwise | none — project delivered; `/ai-lab:change-request` for a new change |
    | `lab_check` errors in artifacts of a completed phase | `/ai-lab:change-request` (an approved artifact is broken) |
    | `lab_check` errors in artifacts of the current phase | the current phase's skill (from `${CLAUDE_PLUGIN_ROOT}/rules/tiers.json` → `skill`) |
    | `phase_status: awaiting-gate` | rerun the current phase's skill to finish its gate |
+   | phase `6-execution`, an item is `in-progress` | `/<project>-deliver <WI>` (resumes it) |
    | phase `6-execution`, an item is `delivered` | `/ai-lab:review-acceptance <WI>` |
    | phase `6-execution`, an item is startable | `/<project>-deliver <WI>` |
    | phase `6-execution`, nothing startable and items remain | `/ai-lab:check-readiness` on the next items in order |
+   | phase `6-execution`, every non-superseded item `accepted` (or a milestone's, at Full) | `/ai-lab:release-readiness` |
+   | phase `7-delivery`, the last `GATE-7` row is approved and no `RETRO-n` row follows it | `/ai-lab:retrospective` |
    | otherwise | the current phase's skill |
    If your computed action differs from the state's `next_action`, show both and recommend yours with a one-line reason.
 3. Read only what you need to explain a blocker (for example the open `Q-nnn` rows that block). Do not read whole artifacts.

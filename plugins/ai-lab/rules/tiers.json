@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for which artifacts each phase requires per tier. Paths are relative to docs/lab/. Read by lab_check.py and by every phase skill. 'skippable' phases may be skipped with the owner's logged confirmation.",
+  "_comment": "Single source of truth for which artifacts each phase requires per tier. Paths are relative to docs/lab/. Read by lab_check.py and by every phase skill. 'skippable' phases may be skipped with the owner's logged confirmation; 'brownfield_skippable' adds the tiers at which a brownfield onboarding may skip the phase (lab_check.py gate refuses any other skip).",
   "phases": [
     {
       "id": "0-intake",
@@ -38,7 +38,12 @@
           "01-discovery/challenge.md"
         ]
       },
-      "skippable": []
+      "skippable": [],
+      "brownfield_skippable": [
+        "lite",
+        "standard",
+        "full"
+      ]
     },
     {
       "id": "2-definition",
@@ -59,7 +64,11 @@
           "risks.md"
         ]
       },
-      "skippable": []
+      "skippable": [],
+      "brownfield_skippable": [
+        "lite",
+        "standard"
+      ]
     },
     {
       "id": "3-design",
@@ -82,6 +91,10 @@
       },
       "skippable": [
         "lite"
+      ],
+      "brownfield_skippable": [
+        "lite",
+        "standard"
       ]
     },
     {

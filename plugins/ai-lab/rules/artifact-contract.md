@@ -21,7 +21,7 @@ docs/lab/
 ├── 03-design/threat-model.md    type: threat-model (Full)
 ├── decisions/ADR-nnnn-<slug>.md type: adr
 ├── 04-plan/quality.md           type: quality   — DoR + DoD
-├── 04-plan/backlog.md           type: backlog (Standard/Full)
+├── 04-plan/backlog.md           type: backlog (Lite: order + coverage)
 ├── 04-plan/items/WI-nnn-<slug>.md type: work-item
 ├── 05-enablement/conventions.md type: conventions
 ├── changes/CR-nnn-<slug>.md     type: change-request
@@ -122,12 +122,12 @@ Body: `## Gate log` table, append-only:
 
 `| Gate | Date | Decision | Artifacts (id@version) | Owner's words |`
 
-Decision is one of `approved`, `approved-with-changes`, `go-with-conditions`, `rejected`, `skipped`, `no-go`, `tier-change`, and for execution and change control `accepted` (label `ACCEPT`) and `reopened` (label `CR-nnn`). Rows are appended only by `lab_check.py gate`, `approve-items` (work items approved outside a phase gate; label `READY`), `accept-item` and `reopen`. Every `approved` artifact's `id@version` must appear in an `approved` or `approved-with-changes` row.
+Decision is one of `approved`, `approved-with-changes`, `go-with-conditions`, `rejected`, `skipped`, `no-go`, `tier-change`, and for execution and change control `accepted` (label `ACCEPT`) and `reopened` (label `CR-nnn`). Rows are appended only by `lab_check.py gate`, `approve-items` (work items approved outside a phase gate; label `READY`), `accept-item` and `reopen`. Every `approved` artifact's `id@version` must appear in an `approved`, `approved-with-changes` or `go-with-conditions` row.
 
 ## 8. Working with artifacts
 
 - **Read** with Read / Glob / Grep. **Write and edit** with Write / Edit. Never use shell commands (`cat`, `ls`, `find`, `sed`) on artifacts — they trigger permission prompts and bypass the checks.
-- **Bash** is used only for `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py …` (typed unquoted) and read-only `git log` / `git diff` / `git status`. Exceptions, each with the owner approving the command: `onboard` runs the project's build and test commands once; `review-acceptance` runs the verification commands an approved item names; executor agents run their item's commands.
+- **Bash** is used only for `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py …` (typed unquoted) and read-only `git log` / `git diff` / `git status`. Exceptions, each with the owner approving the command: `onboard` runs the project's build and test commands once; `review-acceptance` runs the verification commands an approved item names; executor agents run their item's commands; the generated deliver skill runs `git add` / `git commit` after an accepted item; `release-readiness` runs `git tag -a`; `start` may run `git init`; `retrospective` reads and appends to `<lab_repo_path>/docs/lessons/inbox.md` (the plugin option) — outside the project, on the owner's yes.
 - **Read scope.** Read only the project (its `docs/lab/` and its code) and the plugin's files. Never read session transcripts, tool-result caches or logs under `~/.claude/`, nor any test-harness log: the artifacts are the only memory of the project. What they do not record is unknown — ask, or mark it.
 - **Agents run in the foreground.** Invoke every AI LAB agent with the Agent tool and wait for its final report before you continue or end your turn — never `run_in_background`, never "it will finish in the background". A follow-up to the same agent is a new invocation (or SendMessage) that you also wait for. Work left running when a turn ends is lost.
 - **Front-matter** changes go through `lab_check.py set <file> key=value`; status transitions to `in-review` and `approved` go through `open-gate` and `gate` only (see `gate-procedure.md`).

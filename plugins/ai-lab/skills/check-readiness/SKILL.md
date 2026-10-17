@@ -57,6 +57,7 @@ Unselected items stay as they are. Never approve an item by inference.
 
 ### S. Start mode
 1. `LAB summary`. The item is the one named, or else the first item of the backlog's **Delivery order** whose row in the summary's work-item table is startable (`approved`, `todo` or `rejected`, dependencies accepted).
+   **Resume:** if the named item — or, with no name, any item — is already `in-progress`, it is resumed instead: reply `STARTED <WI> <item path>` with "resumed" on the second line, and skip steps 2–4 (it was checked when it started). Only one item is in progress at a time.
 2. None startable → reply `NOT STARTED: <reason from the summary>` and the command that unblocks it; stop.
 3. **DoR conditions that depend on the world** — read `quality.md` → Definition of Ready additions that apply to this item (sandbox account, backup confirmed, a trial run, the owner re-reading a policy). The script cannot see these: ask the owner to confirm each one now (fact question, the condition quoted). Any not met → `NOT STARTED: DoR <n> not met — <condition>`.
 4. `LAB start-item <WI>`. If it prints `NOT READY` only because linked artifacts changed, run step J.3 for that item, then `LAB start-item <WI>` once more.

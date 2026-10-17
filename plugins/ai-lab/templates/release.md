@@ -22,7 +22,7 @@ last_updated: {{YYYY-MM-DD}}
 | NFR evidence present | {{…}} | {{…}} |
 | Open risks closed or accepted | {{…}} | {{…}} |
 | Rollback / recovery path ready | {{…}} | {{…}} |
-<!-- tier: full -->
+<!-- tier: standard full -->
 | Release audit (gap-auditor) passed | {{…}} | {{…}} |
 <!-- /tier -->
 

@@ -17,7 +17,7 @@ last_updated: {{YYYY-MM-DD}}
 {{scope · requirement · NFR · design · tier-change · profile-change · item-split}}
 
 ## Impact
-<!-- From `lab_check.py impact <IDs>`, then reviewed. Every impacted artifact is edited in place with a MAJOR version bump and set back to in-review. -->
+<!-- From `lab_check.py impact <IDs>`, then reviewed. Every impacted approved artifact is reopened (`lab_check.py reopen`: back to draft, MAJOR version bump), edited in place, and re-approved at the CR gate. -->
 | Artifact / ID | Impact | Action |
 |---|---|---|
 

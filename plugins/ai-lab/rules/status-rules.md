@@ -8,7 +8,7 @@
 | work item `draft`/`in-review` → `approved` | `plan` (inside GATE-4) or `check-readiness`, with `lab_check.py gate` or `approve-items`, on the owner's explicit answer | refused unless the item's latest readiness record is PASS or CONCERNS with a current `basis`; an item with `risk_flags` is approved alone, in its own gate-log row |
 | `in-review` → `draft` | the phase skill | owner rejects or asks for changes |
 | `approved` → `draft` (reopened) | `change-request` only, with `lab_check.py reopen --cr CR-nnn` | MAJOR version bump; gate-log row `reopened` with the owner's words; re-approved at the CR gate |
-| any → `superseded` | `change-request` only | replacement exists; file is kept, never deleted |
+| any → `superseded` | `change-request` (approved artifacts, with `lab_check.py set … --cr CR-nnn`); the planner in revise mode for a **draft** item it replaces | replacement exists; file is kept, never deleted |
 
 Hard rules:
 - Agents write `draft` only. A reviewer agent writes nothing.

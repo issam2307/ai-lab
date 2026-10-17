@@ -1,6 +1,6 @@
 ---
 name: retrospective
-description: Run an AI LAB retrospective after a release or a milestone - collect facts from the lab (items, rework, readiness failures, change requests, deferred findings), ask the owner what worked and what hurt, write lessons with evidence, apply project lessons (conventions and generated agents through the right path), prune generated agent rules whose cause is gone, and promote lab-level lessons to the AI LAB repository. Use after /ai-lab:release-readiness, at the end of a milestone, or when the owner asks for a retro or lessons learned.
+description: Run an AI LAB retrospective after a release or a milestone - collect facts from the lab (items, rework, readiness failures, change requests, deferred findings), ask the owner what worked and what hurt, write lessons with evidence, apply project lessons (conventions and generated agents through the right path), prune generated agent rules whose cause is gone, and promote lab-level lessons to the AI LAB repository. Use after /ai-lab:release-readiness, at the end of a milestone, or when the owner asks for a retro or lessons learned. Do not use before at least one item is accepted, or to change approved artifacts (it hands those to /ai-lab:change-request).
 disable-model-invocation: true
 argument-hint: "[release version or MS-nn]"
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *) Bash(git log *)
@@ -27,7 +27,7 @@ Lab repository for promoted lessons (plugin option `lab_repo_path`): `${user_con
 One round (≤ 5 questions, `question-protocol.md`). Turn the facts into questions with options — e.g. "WI-004 needed 3 attempts because of <finding>: what was the cause?" — *the item was underspecified* · *the design missed it* · *executor error* · *other*. Ask what worked best and what cost the most time, as choices built from the facts. Record answers under **What worked** / **What hurt**, each with its evidence.
 
 ### 3. Lessons
-For each pattern with evidence (not opinions), one row in the retro's **Lessons** table and in `docs/lab/lessons.md` (`L-nnn`, date, scope, lesson, evidence, proposed change, status):
+For each pattern with evidence (not opinions), one row in the retro's **Lessons** table and in `docs/lab/lessons.md` (`L-nnn` — the next number after the highest in `lessons.md`, found with Grep; date, scope, lesson, evidence, proposed change, status):
 - **scope `project`** — fixes this project's way of working: a conventions rule, a DoD line, a profile-section note for future items, a generated agent's procedure.
 - **scope `lab`** — the AI LAB plugin itself caused or missed it (a template, a rule, an agent, a skill), so other projects would hit it too.
 Ask the owner to confirm the list in one multiSelect question (keep / drop each). Dropped lessons are recorded with status `dropped`.
@@ -44,7 +44,7 @@ For each kept `lab` lesson, ask the owner: *Promote (Recommended)* · *Keep in t
 - Otherwise print the entries in a fenced block for the owner to paste into the AI LAB repository's `docs/lessons/inbox.md`, and say how to set the option to automate it (the README's "Optional: automatic lesson promotion").
 
 ### 6. Close
-`LAB open-gate RETRO-<n> --artifacts retro-<n>`; ask "Approve retro-<n> and these lessons?" — Approve · Approve with changes.
+`LAB check` (0 errors), then `LAB open-gate RETRO-<n> --artifacts retro-<n>`; gate summary `docs/lab/reviews/gate-retro-<n>.md` (facts, lessons kept, applied, promoted); ask "Approve retro-<n> and these lessons?" — Approve · Approve with changes.
 Record: `LAB gate RETRO-<n> --decision approved --artifacts retro-<n> --words "…" --next-action "<next>"` where next is `/<slug>-deliver` (items or milestones remain — add `--next-phase 6-execution`), or "none — project delivered" (then `LAB set docs/lab/state.md phase_status=done`).
 
 ### 7. Report

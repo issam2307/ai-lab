@@ -12,7 +12,7 @@ last_updated: {{YYYY-MM-DD}}
 
 ## Definition of Ready
 <!-- The base is fixed: the sizing rules. Add only project-specific conditions. -->
-A work item is ready when it passes every rule in `${CLAUDE_PLUGIN_ROOT}/rules/sizing.md` and the readiness review returns PASS. Project additions:
+A work item is ready when it passes every AI LAB sizing rule (S1–S8) and its latest readiness review returns PASS — or CONCERNS the owner accepted. Project additions:
 
 | # | Condition | Why |
 |---|---|---|

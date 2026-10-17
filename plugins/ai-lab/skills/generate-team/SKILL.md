@@ -1,6 +1,7 @@
 ---
 name: generate-team
 description: Run AI LAB Phase 5 (execution enablement) - write the project's conventions (only what an executor would get wrong by default), generate the project's own execution agents from the profile roles and the approved plan, generate its /<slug>-deliver skill and a CLAUDE.md pointer, then run GATE-5. Regenerates idempotently, keeping manual additions in keep blocks. Use when docs/lab/state.md is at phase 5-enablement, or the owner asks to generate, regenerate or update the execution team or delivery skill. Do not use before the plan is approved (use /ai-lab:plan) or to deliver an item (use /<slug>-deliver).
+disable-model-invocation: true
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *)
 ---
 

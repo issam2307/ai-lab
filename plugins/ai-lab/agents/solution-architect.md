@@ -1,6 +1,6 @@
 ---
 name: solution-architect
-description: AI LAB internal producer, invoked only by the /ai-lab:design skill by its full name. Writes the solution design from an approved definition - architecture, pipeline or process design, data, integrations, UX flows when the profile requires them, verification strategy, operability, ADRs for structural decisions, and the threat model at Full tier - as draft lab artifacts, and returns the decisions the owner must make. Not for deciding whether to build (idea-challenger), not for auditing (gap-auditor), not for slicing work (backlog-planner), not for writing code.
+description: AI LAB internal producer, invoked only by the /ai-lab:design and /ai-lab:change-request skills by its full name. Writes the solution design from an approved definition - architecture, pipeline or process design, data, integrations, UX flows when the profile requires them, verification strategy, operability, ADRs for structural decisions, and the threat model at Full tier - as draft lab artifacts, and returns the decisions the owner must make. Not for deciding whether to build (idea-challenger), not for auditing (gap-auditor), not for slicing work (backlog-planner), not for writing code.
 tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch
 model: inherit
 ---

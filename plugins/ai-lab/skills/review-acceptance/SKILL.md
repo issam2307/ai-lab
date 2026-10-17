@@ -29,7 +29,7 @@ Ask the caller (or the owner, when run directly) for the delivery notes if you d
 - **Change:** `git diff --stat <base_commit>` (from the item's front-matter) and `git status --short` for new files.
 - **Verification runs:** run, from the project root, every `Verify:` command of every AC and every command in the item's **Verification** section, in order. One row each: check, command, exit code, the output lines that matter (≤ 10). Commands come from the approved item — run them as written; if one needs a secret, network access to a real account, or an irreversible action, do not run it: ask the owner to run it (or its dry-run variant) and paste the result, as a fact question.
 - **Manual checks** (visual review, QA checklist, a sample judged by the owner): ask the owner, one fact question per check, and record the answer with the date.
-- **Risk-flagged items:** add one row per traced NFR with its evidence, and confirm the Rollback path still applies to what was built.
+- **NFR evidence:** risk-flagged items, and at Full every item that traces an NFR — one row per traced NFR with its evidence (the measurement or check the NFR names). Risk-flagged items also confirm the Rollback path still applies to what was built.
 - **Executor notes:** deviations and owner decisions from the delivery notes.
 
 ### 3. Acceptance review

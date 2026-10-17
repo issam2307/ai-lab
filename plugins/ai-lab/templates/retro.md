@@ -18,12 +18,15 @@ last_updated: {{YYYY-MM-DD}}
 {{facts}}
 
 ## What worked
+<!-- optional -->
 - {{observation — evidence}}
 
 ## What hurt
+<!-- optional -->
 - {{observation — evidence}}
 
 ## Lessons
+<!-- optional -->
 <!-- Each lesson is also appended to lessons.md with scope project or lab. -->
 | Lesson | Scope (project/lab) | Proposed change | Applied? |
 |---|---|---|---|

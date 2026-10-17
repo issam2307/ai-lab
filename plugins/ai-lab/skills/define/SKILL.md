@@ -46,6 +46,7 @@ Walk every line of every active profile checklist, plus the universal list (perf
 - **Compliance and platform terms:** for each law or platform term that applies, cite its source URL — use WebSearch/WebFetch on the official source. If you cannot verify it, write `[NEEDS CLARIFICATION: verify <obligation> in <source>]`. Never state a legal obligation from memory alone.
 - **Operating cost:** one row per paid dependency, unit cost with the pricing-page URL, expected volume (from discovery), monthly cost, and cost at 10×. Unknown volumes → ask the owner.
 - **Third-party dependencies:** failure impact and fallback for each.
+- **Data protection assessment** (Full, when the project processes personal data of others): fill the section — data, purpose and lawful basis, retention, access, transfers, and whether a formal DPIA is needed (official source). Each obligation becomes an NFR row.
 Then one owner round (≤ 5 questions) on the NFR values with the highest uncertainty (availability target, data retention, latency, budget ceiling…).
 
 ### 5. Risk register (Standard / Full)
@@ -53,7 +54,7 @@ Update `risks.md`: keep the discovery seeds, add risks from NFR work (unverified
 
 ### 6. Full tier: challenge the brief
 Invoke **`ai-lab:idea-challenger`** with:
-> Mode: brief. Lab root: docs/lab. Tier: full. Profiles: <list>. Check docs/lab/02-definition/brief.md against the approved discovery and challenge. Return your report in your fixed output format.
+> Mode: brief. Lab root: docs/lab. Tier: full. Profiles: <list>. Check docs/lab/02-definition/brief.md against the approved discovery and challenge (brownfield with discovery skipped: against the approved onboarding.md). Return your report in your fixed output format.
 Save it as a record (`LAB render review … --out docs/lab/reviews/brief-challenge-<n>.md`, kind `challenge`). Present the findings; apply what the owner accepts.
 
 ### 7. GATE-2
