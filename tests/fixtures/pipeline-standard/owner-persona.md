@@ -36,3 +36,10 @@ Purpose of this fixture: a **Standard-tier processing pipeline** with several st
 - (define r3) Q-029 copy approved outputs to a second local drive (recommended); accept RISK-012 only, RISK-015 stays a mitigation (checked before first listing); "pay for nothing" also covers fonts and models.
 - (define audit) Q-030 supersede KC-01 (follows reset, only show notes cut); Q-031 Volume 1 ~12 episodes, free waitlist; Q-032 podcast host "I don't know" (not in persona; left open); Q-033 add M-09, target set after 2 held-out episodes; Q-034 apply all fixes.
 - (define audit 2) Q-035 fix now, confirm Volume 1 supersede.
+- (define GATE-2) Approve; three Supersedes confirmed.
+- (design r1) Q-036 Windows 11 + WSL2 Ubuntu (persona); Q-037 "I don't know" -> "A little" (harmless); Q-038 Markdown files + approve command (persona: no web app).
+- (design r1 ADRs) accept ADR-0002 and ADR-0004; Q-039 D1 WSL home; Q-040 Mistral Small 3.2 24B; Q-041 inline flags; Q-042 Rijksmuseum CC0 references (all recommended, none in persona).
+- (design r2) Q-044 accept ADR-0007 option A; Q-046 drop timestamps in book; Q-047 cream paper; Q-043 design's rule, owner picks numbers at first eval item (all recommended).
+- (design audit) fix all; cover prompt = title + chapter titles; loopback allowed (Q-048); pod doctor + built-in fallbacks (all recommended).
+- (design audit 2) fix all 11; Q-052 yes (proposed titles for first candidates).
+- (design GATE-3) Q-054 replace with archive (recommended); Approve.

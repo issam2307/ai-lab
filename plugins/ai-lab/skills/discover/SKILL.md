@@ -49,7 +49,7 @@ Write its report:
 - **Lite** — summarize the report in the **Challenge** section of `discovery.md` (bet, top 3 assumptions, flaws, alternatives, verdict) and fill **Kill criteria** there.
 
 ### 4. Owner responses
-Present the findings that matter (top assumptions, fatal-flaw candidates, and the verdict) and collect the owner's response to each with `AskUserQuestion` — options: *accept the risk* · *test it first (becomes a kill criterion or an early work item)* · *change the idea* · *disagree (give the reason)*. Then ask the challenger's "Questions for the owner" that are still open, under the question protocol.
+Present the findings that matter (top assumptions, fatal-flaw candidates, and the verdict) with your recommended response to each — *accept the risk* · *test it first (becomes a kill criterion or an early work item)* · *change the idea* · *disagree (give the reason)*. Collect the responses with `AskUserQuestion`: first one multiSelect per group of ≤ 4 findings, "Which of these do you answer as recommended?" (each option the finding and its recommended response); then ask each finding left unselected, and every *accept the risk*, individually. Then ask the challenger's "Questions for the owner" that are still open, under the question protocol.
 
 Every finding the owner must respond to gets an explicit answer — never record a response, a risk acceptance or a kill criterion by inference (`question-protocol.md` rule 9). Record each response in the **Owner response** column (Standard/Full) or next to the finding (Lite). If the owner changes the idea, update the Problem and the affected assumptions, and invoke the challenger once more on the changed idea.
 

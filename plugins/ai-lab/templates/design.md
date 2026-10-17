@@ -43,7 +43,7 @@ last_updated: {{YYYY-MM-DD}}
 
 <!-- profile: processing-pipeline -->
 ## Pipeline graph
-{{steps with inputs and outputs; config or workflow files; where each step runs}}
+{{one row per stage: name · input (format, location) · output (format, location) · engine · config or workflow file · where it runs; the input and output columns are the contracts between stages}}
 
 ## Models and assets
 | Engine / model / library / dataset | Source | Hash / version | Licence |

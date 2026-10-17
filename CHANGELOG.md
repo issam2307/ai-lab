@@ -4,7 +4,7 @@ All notable changes to AI LAB. Versions follow `plugins/ai-lab/.claude-plugin/pl
 
 ## [0.1.0] — 2026-10-17
 
-First release: the whole lifecycle, from intake to retrospective, dry-run on four fixtures (see `docs/notes/phase-3-dryrun-report.md` and `docs/notes/phase-4-6-dryrun-report.md`).
+First release: the whole lifecycle, from intake to retrospective, dry-run on five fixtures (see `docs/notes/phase-3-dryrun-report.md` and `docs/notes/phase-4-6-dryrun-report.md`).
 
 ### Added
 - **Phases 5–7: execution, delivery and learning.**
@@ -41,6 +41,7 @@ First release: the whole lifecycle, from intake to retrospective, dry-run on fou
 - Skipping a gate is allowed only where `tiers.json` says so (`skippable`, `brownfield_skippable`); `lab_check.py gate` enforces it.
 - Every AI LAB agent runs in the foreground; one shell command per Bash call; sessions never read transcripts or harness logs.
 - Risk flags are set only when the item itself does the risky thing; risk-flagged items are approved through multiSelect questions, one option and one gate-log row per item.
+- The second review pass at a gate only verifies the first pass's fixes. Discovery challenge responses and ADRs are answered "as recommended" in multiSelect groups, risk acceptances one by one.
 - Readiness at GATE-4 covers the first slice (first milestone, or ≤ 15 items); later waves are reviewed with `check-readiness` before they start.
 - `set` refuses status and version changes on approved files (use `reopen`, or `--cr` to supersede).
 - Approved artifacts missing a section that a newer template added get a `template-drift` warning, not an error.

@@ -4,7 +4,7 @@ AI LAB is a Claude Code plugin. It takes a project from a raw description to del
 
 It works for SaaS products, processing pipelines (gen-AI generation such as ComfyUI or LLM batch jobs, data/ETL, media and document processing), digital products (printables, templates, e-books and print-on-demand books), business automations (for example an online shop run across Etsy, Amazon/KDP, Shopify or other channels) and existing codebases. The core stays the same for all of them. What changes is the **profile**, which sets vocabulary, required artifacts and quality criteria, and the **rigor tier** (Lite / Standard / Full), which sets how many artifacts are needed and how deep they go.
 
-> **Status: `0.1.0`.** The whole lifecycle works, from `start` to `retrospective`, including brownfield onboarding, the generated team, delivery, change requests and release. It was dry-run end to end on an existing codebase (`tests/fixtures/brownfield-sales`). The Standard and Full fixtures were dry-run through planning. See the [CHANGELOG](CHANGELOG.md) for known limitations. The design is in [docs/design/ai-lab-design.md](docs/design/ai-lab-design.md), and the dry-run reports are in [docs/notes/](docs/notes/).
+> **Status: `0.1.0`.** The whole lifecycle works, from `start` to `retrospective`, including brownfield onboarding, the generated team, delivery, change requests and release. It was dry-run end to end on an existing codebase (`tests/fixtures/brownfield-sales`). A Standard local multi-stage pipeline (speech-to-text, local LLM, image generation, PDF/EPUB) was dry-run through design, and the Full SaaS fixture through planning. See the [CHANGELOG](CHANGELOG.md) for known limitations. The design is in [docs/design/ai-lab-design.md](docs/design/ai-lab-design.md), and the dry-run reports are in [docs/notes/](docs/notes/).
 
 ---
 
@@ -185,5 +185,5 @@ plugins/ai-lab/                   the plugin (only this folder is installed)
 docs/design/                      design document
 docs/notes/                       research notes
 docs/lessons/inbox.md             lessons promoted from projects
-tests/                            checker tests, dry-run harness and fixtures (etsy-lite, saas-full, comfy-standard, brownfield-sales)
+tests/                            checker tests, dry-run harness and fixtures (etsy-lite, saas-full, pipeline-standard, brownfield-sales; comfy-standard/v1 archived)
 ```
