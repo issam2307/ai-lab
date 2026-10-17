@@ -2,9 +2,22 @@
 
 All notable changes to AI LAB. Versions follow `plugins/ai-lab/.claude-plugin/plugin.json`; installed copies update only when that version changes. Artifact-format changes carry a **Migration** section.
 
+## [0.1.1] — 2026-10-17
+
+Fixes from two more dry-runs: a Standard local multi-stage pipeline (`tests/fixtures/pipeline-standard`) and the Full SaaS plan (`saas-full`). No artifact-format change; no migration.
+
+### Changed
+- `plan`: the owner's backlog answers are applied in one planner revise **before** readiness. Readiness at GATE-4 covers the first slice (first milestone, or ≤ 15 items); later waves are reviewed and approved with `/ai-lab:check-readiness` before they start.
+- Risk-flagged items are approved through multiSelect questions — one option per item, one gate-log row per approved item.
+- The second review pass at a gate is a verification pass: it checks the first pass's findings and the files the fixes touched, instead of re-auditing everything.
+- `discover`: challenge responses that match the recommendation are confirmed in multiSelect groups; risk acceptances are still asked one by one.
+- Design template (processing pipelines): one row per stage with its input and output — the contracts between stages.
+- Skills invoke only `ai-lab:*` agents (and the project's generated agents), never `fork`, `general-purpose` or global agents.
+- Dry-run harness: `drive.py --model`; fixture `comfy-standard` archived as `v1`, replaced by `pipeline-standard`.
+
 ## [0.1.0] — 2026-10-17
 
-First release: the whole lifecycle, from intake to retrospective, dry-run on five fixtures (see `docs/notes/phase-3-dryrun-report.md` and `docs/notes/phase-4-6-dryrun-report.md`).
+First release: the whole lifecycle, from intake to retrospective, dry-run on four fixtures (see `docs/notes/phase-3-dryrun-report.md` and `docs/notes/phase-4-6-dryrun-report.md`).
 
 ### Added
 - **Phases 5–7: execution, delivery and learning.**
@@ -40,9 +53,7 @@ First release: the whole lifecycle, from intake to retrospective, dry-run on fiv
 - Approvals carry a fingerprint (`id@ver#hash`): editing an approved artifact is an error, and gates refuse artifacts that have errors.
 - Skipping a gate is allowed only where `tiers.json` says so (`skippable`, `brownfield_skippable`); `lab_check.py gate` enforces it.
 - Every AI LAB agent runs in the foreground; one shell command per Bash call; sessions never read transcripts or harness logs.
-- Risk flags are set only when the item itself does the risky thing; risk-flagged items are approved through multiSelect questions, one option and one gate-log row per item.
-- The second review pass at a gate only verifies the first pass's fixes. Discovery challenge responses and ADRs are answered "as recommended" in multiSelect groups, risk acceptances one by one.
-- Readiness at GATE-4 covers the first slice (first milestone, or ≤ 15 items); later waves are reviewed with `check-readiness` before they start.
+- Risk flags are set only when the item itself does the risky thing.
 - `set` refuses status and version changes on approved files (use `reopen`, or `--cr` to supersede).
 - Approved artifacts missing a section that a newer template added get a `template-drift` warning, not an error.
 

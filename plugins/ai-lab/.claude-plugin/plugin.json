@@ -1,7 +1,7 @@
 {
   "name": "ai-lab",
   "displayName": "AI LAB",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Takes any project (SaaS, processing pipelines incl. gen-AI and data, digital products, business automation across sales channels, brownfield) from raw description to delivery through owner-approved gates, and generates the project's own execution team.",
   "author": {
     "name": "Issam Zouaoui"
