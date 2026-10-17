@@ -1,0 +1,139 @@
+330b6a7 2026-10-17 feat(cli): Wire rates, conversion and failures into the CLI (WI-004)
+
+ docs/lab/04-plan/items/WI-004-cli-wiring.md        |   3 +-
+ docs/lab/deferred.md                               |   1 +
+ docs/lab/evidence/WI-004-1.md                      |  56 ++++++++++
+ docs/lab/reviews/WI-004-acceptance-1.md            |  54 ++++++++++
+ docs/lab/reviews/WI-004-readiness-2.md             |  26 +++++
+ docs/lab/state.md                                  |   3 +-
+ salesbook/__main__.py                              |  33 +++++-
+ .../missing-gbp/kdp-royalties-2026-09.csv          |   5 +
+ tests/data_kdp_cases/missing-gbp/rates.csv         |   2 +
+ .../unknown-type/kdp-royalties-2026-09.csv         |   4 +
+ tests/test_cli.py                                  | 117 +++++++++++++++++++++
+ 11 files changed, 300 insertions(+), 4 deletions(-)
+3e8d32e 2026-10-17 feat(summary): Bring KDP sales into the summary with a separate royalty column (WI-003)
+
+ docs/lab/04-plan/items/WI-003-kdp-in-summary.md |   3 +-
+ docs/lab/evidence/WI-003-1.md                   |  46 ++++++++
+ docs/lab/reviews/WI-003-acceptance-1.md         |  49 ++++++++
+ docs/lab/state.md                               |   3 +-
+ salesbook/importers/__init__.py                 |   8 +-
+ salesbook/summary.py                            |  60 ++++++++--
+ tests/data_kdp/rates.csv                        |   3 +
+ tests/test_kdp_summary.py                       | 150 ++++++++++++++++++++++++
+ 8 files changed, 307 insertions(+), 15 deletions(-)
+96b7509 2026-10-17 feat(importers): Carry KDP refunded units on Sale (CR-001) (WI-005)
+
+ docs/lab/02-definition/brief.md                    |  6 +-
+ docs/lab/03-design/design.md                       | 26 +++----
+ docs/lab/04-plan/backlog.md                        | 13 ++--
+ docs/lab/04-plan/items/WI-003-kdp-in-summary.md    | 33 ++++----
+ .../lab/04-plan/items/WI-005-kdp-refunded-units.md | 90 ++++++++++++++++++++++
+ .../changes/CR-001-kdp-refunds-negative-units.md   | 57 ++++++++++++++
+ docs/lab/deferred.md                               |  1 +
+ docs/lab/evidence/WI-005-1.md                      | 49 ++++++++++++
+ docs/lab/reviews/WI-003-readiness-2.md             | 29 +++++++
+ docs/lab/reviews/WI-003-readiness-3.md             | 27 +++++++
+ docs/lab/reviews/WI-005-acceptance-1.md            | 49 ++++++++++++
+ docs/lab/reviews/WI-005-readiness-1.md             | 25 ++++++
+ docs/lab/reviews/WI-005-readiness-2.md             | 25 ++++++
+ docs/lab/reviews/gate-CR-001-1.md                  | 42 ++++++++++
+ docs/lab/state.md                                  |  5 ++
+ salesbook/importers/kdp.py                         |  3 +
+ salesbook/model.py                                 |  1 +
+ tests/test_kdp.py                                  | 48 ++++++++++++
+ 18 files changed, 492 insertions(+), 37 deletions(-)
+80e6163 2026-10-17 feat(importers): Add the KDP importer (detect, parse, Excluded) (WI-002)
+
+ docs/lab/04-plan/items/WI-002-kdp-importer.md |   3 +-
+ docs/lab/deferred.md                          |   2 +
+ docs/lab/evidence/WI-002-1.md                 |  47 +++++++++
+ docs/lab/reviews/WI-002-acceptance-1.md       |  48 ++++++++++
+ docs/lab/state.md                             |   3 +-
+ salesbook/importers/kdp.py                    |  67 +++++++++++++
+ tests/data_kdp/kdp-royalties-2026-09.csv      |   5 +
+ tests/test_kdp.py                             | 132 ++++++++++++++++++++++++++
+ 8 files changed, 305 insertions(+), 2 deletions(-)
+851d7bf 2026-10-17 feat(rates): Add currency and royalty to Sale, the rates file and EUR conversion (WI-001)
+
+ .../items/WI-001-sale-currency-rates-conversion.md |   3 +-
+ docs/lab/deferred.md                               |   2 +
+ docs/lab/evidence/WI-001-1.md                      |  49 +++++++
+ docs/lab/reviews/WI-001-acceptance-1.md            |  52 +++++++
+ docs/lab/state.md                                  |   3 +-
+ salesbook/model.py                                 |  12 ++
+ salesbook/money.py                                 |   8 ++
+ salesbook/rates.py                                 |  93 ++++++++++++
+ tests/test_rates.py                                | 159 +++++++++++++++++++++
+ 9 files changed, 379 insertions(+), 2 deletions(-)
+5a4ea5d 2026-10-17 chore: ignore __pycache__ and untrack compiled .pyc files
+
+ .gitignore                                               |   2 ++
+ salesbook/__pycache__/__init__.cpython-314.pyc           | Bin 281 -> 0 bytes
+ salesbook/__pycache__/__main__.cpython-314.pyc           | Bin 1242 -> 0 bytes
+ salesbook/__pycache__/model.cpython-314.pyc              | Bin 994 -> 0 bytes
+ salesbook/__pycache__/money.cpython-314.pyc              | Bin 1735 -> 0 bytes
+ salesbook/__pycache__/summary.cpython-314.pyc            | Bin 4663 -> 0 bytes
+ salesbook/importers/__pycache__/__init__.cpython-314.pyc | Bin 472 -> 0 bytes
+ salesbook/importers/__pycache__/etsy.cpython-314.pyc     | Bin 1415 -> 0 bytes
+ salesbook/importers/__pycache__/shopify.cpython-314.pyc  | Bin 1431 -> 0 bytes
+ tests/__pycache__/test_salesbook.cpython-314.pyc         | Bin 3562 -> 0 bytes
+ 10 files changed, 2 insertions(+)
+1711a62 2026-10-17 docs(lab): AI LAB phases 0-5 artifacts, generated execution team and CLAUDE.md
+
+ .claude/agents/salesbook-pipeline-engineer.md      |  56 ++++++++
+ .claude/skills/salesbook-deliver/SKILL.md          |  44 +++++++
+ CLAUDE.md                                          |   7 +
+ docs/lab/00-intake/intake.md                       |  41 ++++++
+ docs/lab/00-intake/onboarding.md                   |  91 +++++++++++++
+ docs/lab/02-definition/brief.md                    |  98 ++++++++++++++
+ docs/lab/03-design/design.md                       | 141 +++++++++++++++++++++
+ docs/lab/04-plan/backlog.md                        |  65 ++++++++++
+ .../items/WI-001-sale-currency-rates-conversion.md |  88 +++++++++++++
+ docs/lab/04-plan/items/WI-002-kdp-importer.md      |  74 +++++++++++
+ docs/lab/04-plan/items/WI-003-kdp-in-summary.md    |  87 +++++++++++++
+ docs/lab/04-plan/items/WI-004-cli-wiring.md        |  84 ++++++++++++
+ docs/lab/04-plan/quality.md                        |  40 ++++++
+ docs/lab/05-enablement/conventions.md              |  64 ++++++++++
+ docs/lab/decisions/ADR-0001-rates-file.md          |  46 +++++++
+ .../ADR-0002-currency-royalty-conversion.md        |  43 +++++++
+ docs/lab/decisions/ADR-0003-unknown-kdp-rows.md    |  44 +++++++
+ docs/lab/deferred.md                               |  16 +++
+ docs/lab/lessons.md                                |  10 ++
+ docs/lab/reviews/WI-001-readiness-1.md             |  27 ++++
+ docs/lab/reviews/WI-001-readiness-2.md             |  26 ++++
+ docs/lab/reviews/WI-002-readiness-1.md             |  25 ++++
+ docs/lab/reviews/WI-003-readiness-1.md             |  27 ++++
+ docs/lab/reviews/WI-004-readiness-1.md             |  26 ++++
+ docs/lab/reviews/gate-0-intake-1.md                |  46 +++++++
+ docs/lab/reviews/gate-3-design-1.md                |  47 +++++++
+ docs/lab/reviews/gate-4-planning-1.md              |  53 ++++++++
+ docs/lab/reviews/gate-5-enablement-1.md            |  43 +++++++
+ docs/lab/state.md                                  |  31 +++++
+ 29 files changed, 1490 insertions(+)
+4864a40 2026-10-17 salesbook 0.3.0
+
+ README.md                                          |   9 ++++
+ salesbook/__init__.py                              |   2 +
+ salesbook/__main__.py                              |  20 +++++++++
+ salesbook/__pycache__/__init__.cpython-314.pyc     | Bin 0 -> 281 bytes
+ salesbook/__pycache__/__main__.cpython-314.pyc     | Bin 0 -> 1242 bytes
+ salesbook/__pycache__/model.cpython-314.pyc        | Bin 0 -> 994 bytes
+ salesbook/__pycache__/money.cpython-314.pyc        | Bin 0 -> 1735 bytes
+ salesbook/__pycache__/summary.cpython-314.pyc      | Bin 0 -> 4663 bytes
+ salesbook/importers/__init__.py                    |   5 +++
+ .../importers/__pycache__/__init__.cpython-314.pyc | Bin 0 -> 472 bytes
+ .../importers/__pycache__/etsy.cpython-314.pyc     | Bin 0 -> 1415 bytes
+ .../importers/__pycache__/shopify.cpython-314.pyc  | Bin 0 -> 1431 bytes
+ salesbook/importers/etsy.py                        |  21 ++++++++++
+ salesbook/importers/shopify.py                     |  21 ++++++++++
+ salesbook/model.py                                 |  13 ++++++
+ salesbook/money.py                                 |  18 ++++++++
+ salesbook/summary.py                               |  46 +++++++++++++++++++++
+ samples/kdp-royalties-2026-09.csv                  |   5 +++
+ tests/__pycache__/test_salesbook.cpython-314.pyc   | Bin 0 -> 3562 bytes
+ tests/data/etsy-sold-orders.csv                    |   5 +++
+ tests/data/shopify-orders.csv                      |   3 ++
+ tests/test_salesbook.py                            |  40 ++++++++++++++++++
+ 22 files changed, 208 insertions(+)
