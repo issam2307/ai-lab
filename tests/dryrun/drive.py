@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Drive one turn of a headless Claude Code session with the AI LAB plugin loaded.
+"""Drive one turn of a headless Claude Code session with the lab plugin (0.2) loaded.
 
 The simulated owner (a human or another session) reads the printed reply, writes the
 answers, and calls this script again with --resume.
@@ -22,8 +22,8 @@ ALLOWED = ["Skill", "Agent", "WebSearch", "WebFetch", "Read", "Glob", "Grep",
            "Bash(python3:*)", "Bash(git log:*)", "Bash(git rev-parse:*)", "Bash(ls:*)",
            "Bash(git status:*)", "Bash(git diff:*)", "Bash(git add:*)", "Bash(git commit:*)", "Bash(git tag:*)"]
 
-PREAMBLE = """DRY RUN — headless test of the AI LAB plugin. No human is attached, so AskUserQuestion is unavailable.
-Whenever a skill tells you to ask the owner something (including gate approvals), do NOT answer for the owner and do NOT assume an answer: print the questions exactly as you would ask them — numbered, each with its options (marking "(Recommended)" or "(Likely — …)" exactly as the question protocol says), the one-line "why it matters", and multiSelect noted where it applies — under a heading `## OWNER QUESTIONS`, then END YOUR TURN immediately. The owner's answers arrive in the next message. Everything else proceeds exactly as the skill says.
+PREAMBLE = """DRY RUN — headless test of the lab plugin. No human is attached.
+Follow the skills exactly. When a skill sends its message to the owner and ends the turn (rules/interaction.md: plain text, "Reply ok …"), print that message exactly as the owner would see it and END YOUR TURN. Never answer for the owner. The owner's reply arrives in the next message.
 
 """
 

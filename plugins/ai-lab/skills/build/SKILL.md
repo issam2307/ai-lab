@@ -21,11 +21,12 @@ Header while building: `Step 3 of 4 · Build · Item <k> of <m>: <item title> ·
 ### 1. Pick and start
 - `git status --short`. Changes outside `docs/lab/` that do not belong to the item being resumed or reworked → say so in one message (no question): commit or stash them, then run `/lab:build` again. Stop.
 - `$ARGUMENTS` = `ship`, or `LAB summary` shows every item accepted → **Ship** below.
-- `LAB start-item [<WI>]` — it picks the named item or the next startable one, checks it may start, records the base commit, or resumes the item already in progress. Continue only on `STARTED <WI> <path>`. Anything else → one message with the reason in plain words and the command that unblocks it.
+- `LAB start-item [<WI>]` — it picks the named item or the next startable one, checks it may start (approved, dependencies accepted, no open change touching it, no unverified fact it depends on), records the base commit, or resumes the item already in progress. Continue only on `STARTED <WI> <path>`.
+- `NOT STARTED` only because of an unverified fact → step 2, then `LAB start-item` again. Anything else → one message with the reason in plain words and the command that unblocks it.
 - **Rework** (the item was rejected): pass the findings of its latest evidence record to the builder.
 
 ### 2. Unverified facts first
-Rows in `assumptions.md` → **Unverified outside facts** whose "check before" names this item: look each up now on its official source. If a fact is still unverified, the item does not get built. Send one message with an objection — `[high] <fact> is still unverified. Puts <what> at risk. Fix: check <source> and reply with what it says.` — and stop.
+Rows in `assumptions.md` → **Unverified outside facts** whose "check before" names this item: look each up now on its official source. Found → set the row to `verified` and add the source (or `wrong`, and say what changes). Still unverified → the item does not get built. Send one message with an objection — `[high] <fact> is still unverified. Puts <what> at risk. Fix: check <source> and reply with what it says.` — and stop.
 
 ### 3. Build
 Route the item to the project's builder agent (`.claude/agents/<slug>-<role>.md`, by `type_profile` and `files`). Invoke it (foreground):
@@ -52,7 +53,7 @@ Layout of `interaction.md` §2. Summary: what changed (files, in plain words), c
 - Checker says reject → closing: `Reply "ok" to send it back for rework with the fixes.` If the owner answers "noted, continue" to **every** finding that blocks acceptance, send one confirming message (no new questions) whose closing is `Reply "ok" to accept it with these gaps written in the release notes.`
 
 ### 7. Apply the reply
-- **Accept:** `LAB accept-item <WI> --decision accepted --words "<owner's reply, verbatim>"`. Commit, one command per call: `git add -A`, then `git commit -m "<type>(<scope>): <item title> (<WI>)"`. Then go back to step 1 for the next item in the same run, unless the owner said to stop after this one.
+- **Accept:** `LAB accept-item <WI> --decision accepted --words "<owner's reply, verbatim>"` (add `--with-gaps` when the checker rejected it and the owner noted every blocking finding; write those gaps into `deferred.md` as *ships as a known limitation*). Commit, one command per call: `git add -A`, then `git commit -m "<type>(<scope>): <item title> (<WI>)"`. Then go back to step 1 for the next item in the same run, unless the owner said to stop after this one.
 - **Rework:** `LAB accept-item <WI> --decision rejected --words "…"`; go back to step 1 (the item restarts as rework).
 - Noted findings → `noted` in `challenges.md` with the owner's words; never raised again.
 

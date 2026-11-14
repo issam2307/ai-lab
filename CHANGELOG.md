@@ -27,6 +27,12 @@ A usability rework from [AUDIT.md](AUDIT.md): the same rigour in the files, far 
 - **Project profile** = type (`saas`, `game`, `digital-product`, `automation`, `other`; one or two) + stage (`new`, `ongoing`), set by `/lab`. It replaces profiles + tiers + greenfield/brownfield. The `processing-pipeline` profile is folded into `automation`. `game` and `other` are new.
 - **Files**: `brief.md` · `plan.md` (solution, decisions, done rules, shared rules, item order with hours, coverage) · `items/` · `evidence/` (checks run and the acceptance verdict, in one record) · `assumptions.md` · `challenges.md` · `changes/` · `release-<v>.md`. Gate summaries, review records, discovery, challenge, NFR, risks, design, UX, threat-model, ADR, quality and backlog files are gone. `rules/step-procedure.md` and `rules/steps.json` replace `gate-procedure.md` and `tiers.json`.
 - The plugin is renamed `ai-lab` → `lab` (the marketplace keeps its name `ai-lab`).
+- **`lab_check.py`** reworked for the new layout:
+  - `approve <step>` replaces `open-gate`, `gate` and `approve-items`: one call per owner reply, which refuses placeholders and check errors and moves the step on. There is no `in-review` status any more.
+  - `start-item` picks or resumes the next item, and refuses one that an open change touches or that depends on an unverified outside fact. `basis`, `jit` and the readiness records are removed.
+  - `accept-item --with-gaps` records an acceptance after the owner noted every blocking finding.
+  - New checks for the logs (objection statuses, noted points need the owner's words) and for item order and coverage in `plan.md`. Clarification markers are now an error.
+- Tests: 53 checker and plugin-structure tests (every skill and agent loads the interaction rules; nothing project-specific in the plugin). The fixture is built by `tests/checker/build_fixture.py`. The 0.1 dry-run fixtures moved, unchanged, to `tests/fixtures/archive-0.1/`.
 
 ### Migration
 - Reinstall: `claude plugin uninstall ai-lab@ai-lab --scope project`, then `claude plugin install lab@ai-lab --scope project`.

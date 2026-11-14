@@ -1,25 +1,25 @@
 ---
 type: state
-schema_version: 1
-lab_version: 0.1.0-dev
-project: sample-shop
-mode: greenfield
-tier: lite
-profiles: [automation]
-phase: 4-planning
-phase_status: in-progress
-open_gates: []
-next_action: "/ai-lab:plan — finish items"
-last_updated: 2026-10-16
+schema_version: 2
+lab_version: 0.2.0
+project: order-mailer
+types: [automation]
+stage: new
+mode: quick
+step: 3-build
+step_status: in-progress
+next_action: "/lab:build — build Read paid orders"
+last_updated: 2026-11-14
 ---
 
-# Lab state — Sample shop
+# Lab state — Order mailer
 
-## Gate log
+<!-- Machine state lives in the front-matter. The body holds only the append-only approval log, written by lab_check.py. -->
 
-| Gate | Date | Decision | Artifacts (id@version) | Owner's words |
+## Approvals
+
+| Step | Date | Decision | Files (id@version) | Owner's words |
 |---|---|---|---|---|
-| GATE-0 | 2026-10-16 | approved | intake@1.0 | "ok" |
-| GATE-1 | 2026-10-16 | approved | discovery@1.0 | "go" |
-| GATE-2 | 2026-10-16 | approved | brief@1.0 | "approved" |
-| GATE-3 | 2026-10-16 | skipped | — | "skip design" |
+| 1-shape | 2026-11-14 | approved | brief@1.0#80c7a54a | "ok" |
+| 2-plan | 2026-11-14 | approved | plan@1.0#17404dbe, conventions@1.0#49096f46, WI-001@1.0#293f8d36, WI-002@1.0#7a2343d8 | "ok" |
+| 3-build | 2026-11-14 | accepted | WI-001@1.0 | "ok" |

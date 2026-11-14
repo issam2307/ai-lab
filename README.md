@@ -97,7 +97,8 @@ claude plugin marketplace remove ai-lab
 ```bash
 claude --plugin-dir ./plugins/ai-lab                         # load the working copy, no install
 claude plugin validate . --strict                            # manifests
-python3 -m unittest discover -s tests/checker -v             # checker tests
+python3 -m unittest discover -s tests/checker -v             # checker and plugin-structure tests
+python3 tests/checker/build_fixture.py                        # rebuild the checker's valid fixture
 python3 plugins/ai-lab/scripts/lab_check.py check            # checker, from a project root
 python3 plugins/ai-lab/scripts/lab_check.py render brief --types automation --stage new
 ```
