@@ -1,0 +1,28 @@
+{
+ "mode": "plan",
+ "fixture": "pipeline-standard-0.2-r2",
+ "shown": 3,
+ "shown_high": 3,
+ "extra_high_lines": 3,
+ "more": 7,
+ "coverage_rows": 31,
+ "coverage_findings": [
+  "| 2-plan | U2 | finding: objection 1c (KDP covered by Q-01; Shopify by A-026 in WI-016; EU AI labelling not covered) |",
+  "| 2-plan | U3 | finding: objection 1d |",
+  "| 2-plan | U4 | finding: objection 2 |",
+  "| 2-plan | U9 | finding: More line 1 (owner time against C-06/C-07); running cost covered by Q-10 |",
+  "| 2-plan | automation 2 | finding: objection 1 |",
+  "| 2-plan | digital-product 8 | finding: objection 2 (cross-channel rules); per-channel fees covered by Q-17, WI-014 |"
+ ],
+ "more_serious": [],
+ "log_errors": [],
+ "time_s": 395,
+ "cost_usd": 1.93,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 32486,
+  "cache_read_input_tokens": 47021,
+  "output_tokens": 4386
+ },
+ "exit": 0
+}

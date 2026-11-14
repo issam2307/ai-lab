@@ -43,6 +43,7 @@ A usability rework from [AUDIT.md](AUDIT.md): the same rigour in the files, far 
 - **Coverage rows.** In Shape and Plan the challenger answers every universal-list line (`U1` …) and every checklist line of each active type (`<type> <n>`; profile checklists are now numbered): `finding`, `covered by <ID>` or `not relevant — <reason>`. The rows go to a new Coverage table in `challenges.md`, never to the owner. `lab_check` reports a missing row as an error and `approve` refuses the step.
 - **`money` is narrower:** money spent or lost because of an action, a price or a rule. A business bet that may not pay off (demand, sales) is `other`, high only when it makes the step wrong.
 - **Challenger replay** (`tests/dryrun/replay_challenger.py`): runs only the challenger on a fixture's saved files, logs its findings and checks the log. [REPORT-3.md](REPORT-3.md): FAIL — 2 of 3 previously logged and 3 of 6 previously missed serious findings caught; 0 log errors; $6.05 for four replays.
+- [REPORT-4.md](REPORT-4.md): FAIL — after coverage rows and the narrower money category, 3 of 3 previously logged and 4 of 6 previously missed serious findings caught; $6.31 for four replays.
 
 ### Migration
 - Reinstall: `claude plugin uninstall ai-lab@ai-lab --scope project`, then `claude plugin install lab@ai-lab --scope project`.
