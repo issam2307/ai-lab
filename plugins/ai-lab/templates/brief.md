@@ -3,62 +3,66 @@ id: brief
 type: brief
 status: draft
 version: 0.1
-depends_on: [discovery]
+depends_on: []
 last_updated: {{YYYY-MM-DD}}
 ---
-<!-- tier: lite -->
-<!-- budget: 110 -->
-<!-- /tier -->
-<!-- tier: standard full -->
-<!-- budget: 150 -->
-<!-- /tier -->
+<!-- budget: 130 -->
 
 # Brief — {{project name}}
 
+## Starting point
+<!-- The owner's description, verbatim, then the type(s) and stage /lab assumed and why. -->
+{{description}}
+
+## Evidence
+<!-- One row per source the brief draws on. Sources today: the description, the repository, the code survey (ongoing project), lookups on official pages, owner answers. Extension point: new evidence sources (for example user research) add rows here and nothing else changes. -->
+| Source | What it says | Where |
+|---|---|---|
+
 ## Problem and value
-<!-- Two to four sentences: who, problem, why now, what changes for them. -->
+<!-- Two to four sentences: who has the problem, what it costs them today, why now, what changes for them. -->
 {{problem}}
 
 ## Goals
-| ID | Goal (outcome, not feature) | Horizon |
-|---|---|---|
-
-## Success metrics
-| ID | Metric | Target | Measured how | Goal |
-|---|---|---|---|---|
-
-## Users and actors
-{{actor — what they need — one line each}}
-
-## Requirements
-<!-- Functional only. Each traces to a goal. Write what, not how. -->
-| ID | Requirement | Priority (must/should/could) | Goal |
+| ID | Goal (an outcome, not a feature) | Measured how | Target |
 |---|---|---|---|
 
-## Scope
-{{in scope for this delivery — bullet list referencing R IDs}}
+## Who it is for
+{{who — what they need — one line each}}
 
-## Non-goals
-{{explicitly out — bullet list}}
+## First version
+<!-- stage: ongoing -->
+<!-- For an ongoing project: the next change only. -->
+<!-- /stage -->
+| ID | Requirement (what, not how) | Must / should | Goal |
+|---|---|---|---|
+
+## Not now
+{{explicitly out of the first version — one line each, with the reason}}
 
 ## Constraints
 | ID | Constraint | Source |
 |---|---|---|
 
-<!-- tier: lite -->
-## Quality bar
-<!-- Lite replaces nfr.md with the few NFRs that matter. Each traces to a G or C. -->
-| ID | Requirement (measurable) | Traces | Verification |
+## Quality requirements
+<!-- From the type profile's checklist: each line becomes a measurable requirement here, a constraint, a risk, or one "not relevant — reason" line under the table. -->
+| ID | Requirement (measurable) | Goal or constraint | How it is checked |
 |---|---|---|---|
 
 ## Risks
 | ID | Risk | Likelihood | Impact | Response |
 |---|---|---|---|---|
-<!-- /tier -->
 
-## Assumptions carried
-<!-- optional -->
-<!-- A-nnn from discovery still unproven, and what happens if false. -->
+<!-- stage: new -->
+## Stop if
+<!-- 2–3 measurable, dated signs that the project should stop or change course. -->
+| ID | Stop if | Tests which assumption | Checked by (date) |
+|---|---|---|---|
+<!-- /stage -->
 
-## Open questions
-<!-- optional -->
+<!-- stage: ongoing -->
+## Must not change
+<!-- Current behaviours the change touches, each with file evidence. Each becomes a regression check in the items. -->
+| Behaviour | Evidence (file) |
+|---|---|
+<!-- /stage -->

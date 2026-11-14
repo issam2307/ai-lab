@@ -4,7 +4,7 @@ type: log
 
 # Lessons — {{project name}}
 
-<!-- Append-only. scope: project → applied in this project; lab → candidate improvement for the AI LAB plugin. -->
+<!-- Append-only, written at Ship. scope: project → applied here; lab → candidate improvement for the plugin. -->
 
 | ID | Date | Scope | Lesson | Evidence | Proposed change | Status (applied / promoted / dropped) |
 |---|---|---|---|---|---|---|

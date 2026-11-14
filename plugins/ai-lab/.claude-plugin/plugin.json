@@ -1,8 +1,8 @@
 {
-  "name": "ai-lab",
+  "name": "lab",
   "displayName": "AI LAB",
-  "version": "0.1.1",
-  "description": "Takes any project (SaaS, processing pipelines incl. gen-AI and data, digital products, business automation across sales channels, brownfield) from raw description to delivery through owner-approved gates, and generates the project's own execution team.",
+  "version": "0.2.0",
+  "description": "Takes a solo founder's or small team's project - SaaS, game, digital product, automation or other, new idea or ongoing - from idea to release in four steps (shape, plan, build, ship), with at most 3 questions and 3 objections per step, evidence-based acceptance, and the project's own builder agents.",
   "author": {
     "name": "Issam Zouaoui"
   },
@@ -18,7 +18,7 @@
     "lab_repo_path": {
       "type": "directory",
       "title": "AI LAB repository path (optional)",
-      "description": "Local clone of the ai-lab repo. When set, /ai-lab:retrospective appends lab-scoped lessons to docs/lessons/inbox.md there. Leave empty to promote lessons manually."
+      "description": "Local clone of the ai-lab repo. When set, /lab:build (ship) can append lab-scoped lessons to docs/lessons/inbox.md there. Leave empty to copy lessons by hand."
     }
   }
 }

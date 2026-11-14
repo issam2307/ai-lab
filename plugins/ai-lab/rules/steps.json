@@ -1,0 +1,77 @@
+{
+  "_comment": "Single source of truth for the steps, the files each step requires per stage, and where the challenger runs. Paths are relative to docs/lab/. Read by lab_check.py and by every skill. Quick mode only.",
+  "mode": "quick",
+  "types": [
+    "saas",
+    "game",
+    "digital-product",
+    "automation",
+    "other"
+  ],
+  "stages": [
+    "new",
+    "ongoing"
+  ],
+  "steps": [
+    {
+      "id": "1-shape",
+      "number": 1,
+      "name": "Shape",
+      "skill": "shape",
+      "required": {
+        "new": [
+          "brief.md"
+        ],
+        "ongoing": [
+          "brief.md"
+        ]
+      },
+      "challenge": "shape"
+    },
+    {
+      "id": "2-plan",
+      "number": 2,
+      "name": "Plan",
+      "skill": "plan",
+      "required": {
+        "new": [
+          "plan.md",
+          "conventions.md"
+        ],
+        "ongoing": [
+          "plan.md",
+          "conventions.md"
+        ]
+      },
+      "challenge": "plan"
+    },
+    {
+      "id": "3-build",
+      "number": 3,
+      "name": "Build",
+      "skill": "build",
+      "required": {
+        "new": [],
+        "ongoing": []
+      },
+      "challenge": "acceptance, once per item"
+    },
+    {
+      "id": "4-ship",
+      "number": 4,
+      "name": "Ship",
+      "skill": "build",
+      "required": {
+        "new": [],
+        "ongoing": []
+      },
+      "challenge": "ship"
+    }
+  ],
+  "logs": [
+    "assumptions.md",
+    "challenges.md",
+    "deferred.md",
+    "lessons.md"
+  ]
+}

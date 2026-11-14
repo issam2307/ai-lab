@@ -1,12 +1,14 @@
 {
   "name": "ai-lab",
-  "owner": { "name": "Issam Zouaoui" },
+  "owner": {
+    "name": "Issam Zouaoui"
+  },
   "description": "AI LAB marketplace: product-level agents and skills that take a project from idea to delivery.",
   "plugins": [
     {
-      "name": "ai-lab",
+      "name": "lab",
       "source": "./plugins/ai-lab",
-      "description": "Gated lifecycle from raw idea to delivery: challenge, discovery, definition, design, planning, execution support, release.",
+      "description": "Idea to release in four steps - shape, plan, build, ship - with few questions, one challenge per step and evidence-based acceptance.",
       "category": "productivity"
     }
   ]
