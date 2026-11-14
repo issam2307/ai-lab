@@ -298,6 +298,23 @@ class Commands(Base):
         self.assertIn("conventions@2.0", out)
         self.assertEqual(self.lab("reopen", "--cr", "CR-001", "--files", "WI-001", "--words", "ok")[0], 1)  # built work
 
+    def test_approve_refuses_when_the_approval_would_create_errors(self):
+        self.lab("render", "change", "--types", "automation", "--stage", "new", "--out", f"{LAB}/changes/CR-001-x.md")
+        self.edit(f"{LAB}/changes/CR-001-x.md", "{{nnn}}", "001")
+        self.assertEqual(self.lab("reopen", "--cr", "CR-001", "--files", "plan", "--words", "ok")[0], 0)
+        self.edit(f"{LAB}/plan.md", "| 2 | WI-002 Send confirmations once | M | 3 | WI-001 | sends to customers |\n", "")
+        self.assertNotIn("order", self.codes())  # a draft plan: only a warning
+        before = {f: (self.tmp / LAB / f).read_bytes() for f in ("state.md", "plan.md")}
+        rc, _, err = self.lab("approve", "change", "--files", "plan", "--words", "ok")
+        self.assertEqual(rc, 1)
+        self.assertIn("approving would create lab_check [order]", err)
+        for f, data in before.items():
+            self.assertEqual((self.tmp / LAB / f).read_bytes(), data, f"{f} must be restored")
+        self.edit(f"{LAB}/plan.md", "| 1 | WI-001 Read paid orders | S | 1.5 | — | — |\n",
+                  "| 1 | WI-001 Read paid orders | S | 1.5 | — | — |\n| 2 | WI-002 Send confirmations once | M | 3 | WI-001 | sends to customers |\n")
+        rc, out, err = self.lab("approve", "change", "--files", "plan", "--words", "ok")
+        self.assertEqual(rc, 0, out + err)
+
     def test_approve_moves_the_step(self):
         d = Path(tempfile.mkdtemp())
         try:

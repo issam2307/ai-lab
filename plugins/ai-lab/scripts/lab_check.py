@@ -1139,9 +1139,37 @@ def cmd_approve(args):
             tokens.append(f"{fid}@{ver}")
     if problems:
         return refuse(problems)
-    for doc, nv in plan:
-        set_front_matter(doc.path, {"status": "approved", "version": nv, "last_updated": today()})
-        tokens.append(f"{doc.id}@{nv}#{fingerprint(load_doc(doc.path))}")
+    # Refuse when the approval itself would create lab_check errors (a draft's soft findings
+    # become errors once it is approved): apply it, compare, and restore the files exactly if so.
+    before = error_keys(lab, root)
+    touched = [d.path for d, _ in plan] + [state]
+    saved = {path: path.read_bytes() for path in touched}
+    row = apply_approval(root, step, args, words, [(d.path, nv) for d, nv in plan], tokens)
+    created = [f for f in Lab(root).run().errors() if error_key(f, root) not in before]
+    if created:
+        for path, data in saved.items():
+            path.write_bytes(data)
+        return refuse([f"approving would create lab_check [{f.code}] {f.where}: {f.message}" for f in created]
+                      + ["nothing was approved; fix these in the draft files, then approve again"])
+    errs = report_errors(root)
+    print(f"recorded {row}\nlab_check {len(errs)} error(s)")
+    return 1 if errs else 0
+
+
+def error_key(f, root):
+    return (f.code, f.message, f.where.replace(str(root) + "/", "").split(":")[0])
+
+
+def error_keys(lab, root):
+    return {error_key(f, root) for f in lab.errors()}
+
+
+def apply_approval(root, step, args, words, plan, tokens):
+    """Write the approval: statuses and versions, the state row and the next step. Returns the row."""
+    for path, nv in plan:
+        set_front_matter(path, {"status": "approved", "version": nv, "last_updated": today()})
+        d = load_doc(path)
+        tokens.append(f"{d.id}@{nv}#{fingerprint(d)}")
     upd = {}
     if args.decision == "approved" and step != "change":
         nxt = {"1-shape": "2-plan", "2-plan": "3-build", "4-ship": "4-ship"}[step]
@@ -1150,10 +1178,7 @@ def cmd_approve(args):
         upd = {"step_status": "done"}
     if args.next:
         upd["next_action"] = '"' + args.next.replace('"', "'") + '"'
-    row = append_row(state, step, args.decision, tokens, words, upd)
-    errs = report_errors(root)
-    print(f"recorded {row}\nlab_check {len(errs)} error(s)")
-    return 1 if errs else 0
+    return append_row(root / "state.md", step, args.decision, tokens, words, upd)
 
 
 def cmd_start_item(args):

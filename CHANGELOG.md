@@ -38,6 +38,7 @@ A usability rework from [AUDIT.md](AUDIT.md): the same rigour in the files, far 
 ### Fixes from REPORT-2
 - **Category tags.** Every objection carries one category — legal, money, data loss, irreversible, stop rule (the owner's own) or other. The first five are always high; `lab_check` refuses a log row in one of them that is not high. `challenges.md` gains a Category column (older logs without it are still read).
 - **Universal list** in the challenger: 12 numbered lines, each with its category, capped at 12 by a test. New: others' intellectual property (characters, trademarks), labelling rules for AI-made content, accessibility law for digital goods, price-setting rules, where data is stored and synced and who can reach it, personal data of buyers or users. Room made by merging performance + availability, legal and compliance + platform terms, running cost + the owner's workload, operations and support + failure and recovery, and folding data retention and backup into the personal-data and data-location lines.
+- **`approve` refuses an approval that would create `lab_check` errors** (a draft's warnings that become errors once approved, such as an item missing from the item order). It applies the approval, compares, and restores every file exactly when it refuses.
 
 ### Migration
 - Reinstall: `claude plugin uninstall ai-lab@ai-lab --scope project`, then `claude plugin install lab@ai-lab --scope project`.
