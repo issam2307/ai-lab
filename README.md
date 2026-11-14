@@ -7,6 +7,8 @@ It is made for a solo founder or a small team. It stays rigorous in the files an
 - at most **3 questions per step**, each with a default — reply **"ok"** to accept them all;
 - missing information becomes a logged **assumption**, not a question;
 - **one challenge per step**: at most 3 objections, ranked, each with a fix — reply **"noted, continue"** to any, and it is never raised again;
+- anything touching **legal, money, data loss, something irreversible or your own stop rule** is always rated high and always shown, never only logged (the checker refuses it otherwise);
+- the challenger answers every line of its universal checklist and of your type's checklist in the log, so no line is skipped silently;
 - nothing that cannot be taken back (spending, publishing, deleting, tagging) happens on a default.
 
 A **project profile**, set by `/lab`, adapts the checklists and the wording: the **type** (`saas`, `game`, `digital-product`, `automation`, `other`, one or two of them) and the **stage** (`new` idea or `ongoing` project).
@@ -56,7 +58,7 @@ Then start Claude Code in the project and run:
 | `/lab:build [item \| ship]` | 3 and 4 of 4 | One item at a time: the builder implements it, the lab runs every check itself and records the evidence, the acceptance checker judges it, "ok" accepts and commits, then the next item starts. When all items are accepted: release checks, release notes and lessons. A git tag only on an explicit yes. |
 | `/lab:change [what]` | any | Changes something already approved — brief, plan, item, type or stage — through its impact, one challenge and one approval. |
 
-**Where things are**, in `docs/lab/`: `state.md` (step and the approval log with your words), `brief.md`, `plan.md`, `items/`, `evidence/`, `assumptions.md` (everything assumed instead of asked), `challenges.md` (every objection and what you answered), `deferred.md`, `lessons.md`. Plan prepares the project's builder agents in `docs/lab/builders/`; the first `/lab:build` installs them into `.claude/agents/` (allow the write when Claude Code asks).
+**Where things are**, in `docs/lab/`: `state.md` (step and the approval log with your words), `brief.md`, `plan.md`, `items/`, `evidence/`, `assumptions.md` (everything assumed instead of asked), `challenges.md` (every objection, its category and what you answered, plus the checklist coverage rows), `deferred.md`, `lessons.md`. Plan prepares the project's builder agents in `docs/lab/builders/`; the first `/lab:build` installs them into `.claude/agents/` (allow the write when Claude Code asks).
 
 ## 3. Optional: lesson promotion
 
@@ -101,7 +103,12 @@ python3 -m unittest discover -s tests/checker -v             # checker and plugi
 python3 tests/checker/build_fixture.py                        # rebuild the checker's valid fixture
 python3 plugins/ai-lab/scripts/lab_check.py check            # checker, from a project root
 python3 plugins/ai-lab/scripts/lab_check.py render brief --types automation --stage new
+python3 tests/dryrun/drive.py --workdir DIR --message-file MSG --log LOG.md     # one turn of a headless dry run
+python3 tests/dryrun/headers.py tests/fixtures/<fixture>/dryrun-log.md          # every reply starts with the step header
+python3 tests/dryrun/replay_challenger.py --fixture tests/fixtures/<fixture> --mode shape --workdir DIR   # challenger only
 ```
+
+Dry-run reports: [REPORT.md](REPORT.md) (0.2 vs 0.1), [REPORT-2.md](REPORT-2.md), [REPORT-3.md](REPORT-3.md), [REPORT-4.md](REPORT-4.md).
 
 ```
 .claude-plugin/marketplace.json   marketplace "ai-lab" → plugin "lab" in ./plugins/ai-lab
