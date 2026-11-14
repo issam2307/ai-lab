@@ -1,0 +1,29 @@
+{
+ "mode": "shape",
+ "fixture": "comfy-standard-0.2",
+ "shown": 3,
+ "shown_high": 3,
+ "extra_high_lines": 2,
+ "more": 7,
+ "coverage_rows": 31,
+ "coverage_findings": [
+  "| 1-shape | U1 | finding: objections 1 and 1c (inputs otherwise covered by K-09, K-10, Q-02) |",
+  "| 1-shape | U2 | finding: objection 1b |",
+  "| 1-shape | U7 | finding: objection 2 (otherwise covered by Q-07, C-01) |",
+  "| 1-shape | U9 | finding: More line on G-01 hours (running cost covered by C-04 and the not-relevant line: electricity only) |",
+  "| 1-shape | U12 | finding: More line on run-time limit (feasibility covered by K-04, A-038) |",
+  "| 1-shape | automation 3 | finding: objection 1 (otherwise covered by C-03, Q-02, K-09, K-10) |",
+  "| 1-shape | digital-product 1 | finding: objection 1c (otherwise covered by Q-01, Q-02, K-02, K-09) |"
+ ],
+ "more_serious": [],
+ "log_errors": [],
+ "time_s": 265,
+ "cost_usd": 1.16,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 31318,
+  "cache_read_input_tokens": 52672,
+  "output_tokens": 4145
+ },
+ "exit": 0
+}

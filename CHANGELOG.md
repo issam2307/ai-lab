@@ -2,6 +2,54 @@
 
 All notable changes to AI LAB. Versions follow `plugins/ai-lab/.claude-plugin/plugin.json`; installed copies update only when that version changes. Artifact-format changes carry a **Migration** section.
 
+## [0.2.0] — unreleased
+
+A usability rework from [AUDIT.md](AUDIT.md): the same rigour in the files, far fewer questions in the conversation. Quick mode only; deep mode is deferred ([docs/deferred.md](docs/deferred.md)).
+
+### Changed
+- **One interaction rule file** (`rules/interaction.md`), loaded by every skill and agent:
+  - every message starts with `Step <n> of 4 · <step> · Deciding: …`;
+  - at most 3 questions per step, asked together, each with a default; "ok" accepts them all;
+  - missing information becomes an assumption logged in `docs/lab/assumptions.md`;
+  - outside facts (prices, laws, licence and platform terms, API limits) are looked up or logged as unverified, never assumed;
+  - one challenge per step, with at most 3 ranked objections; the rest are logged, never dropped;
+  - "noted, continue" closes a point for good;
+  - the default for anything that cannot be taken back is "no";
+  - plain words, and no IDs in messages.
+  It replaces `question-protocol.md`, including the question budgets, round limits and one-answer-per-finding rule.
+- **13 commands become 5**:
+  - `/lab` replaces start, status and onboard;
+  - `/lab:shape` replaces discover and define;
+  - `/lab:plan` replaces design, plan, check-readiness and generate-team;
+  - `/lab:build` replaces the generated `/<project>-deliver` skill and review-acceptance, and ends with Ship (release-readiness and a short retrospective);
+  - `/lab:change` replaces change-request.
+- **7 agents become 5.** `challenger` merges idea-challenger, gap-auditor and readiness-reviewer, and runs once per step with no second pass. `solution-architect`, `backlog-planner`, `acceptance-reviewer` and `codebase-analyst` stay, rewired to the new files.
+- **Project profile** = type (`saas`, `game`, `digital-product`, `automation`, `other`; one or two) + stage (`new`, `ongoing`), set by `/lab`. It replaces profiles + tiers + greenfield/brownfield. The `processing-pipeline` profile is folded into `automation`. `game` and `other` are new.
+- **Files**: `brief.md` · `plan.md` (solution, decisions, done rules, shared rules, item order with hours, coverage) · `items/` · `evidence/` (checks run and the acceptance verdict, in one record) · `assumptions.md` · `challenges.md` · `changes/` · `release-<v>.md`. Gate summaries, review records, discovery, challenge, NFR, risks, design, UX, threat-model, ADR, quality and backlog files are gone. `rules/step-procedure.md` and `rules/steps.json` replace `gate-procedure.md` and `tiers.json`.
+- The plugin is renamed `ai-lab` → `lab` (the marketplace keeps its name `ai-lab`).
+- **`lab_check.py`** reworked for the new layout:
+  - `approve <step>` replaces `open-gate`, `gate` and `approve-items`: one call per owner reply, which refuses placeholders and check errors and moves the step on. There is no `in-review` status any more.
+  - `start-item` picks or resumes the next item, and refuses one that an open change touches or that depends on an unverified outside fact. `basis`, `jit` and the readiness records are removed.
+  - `accept-item --with-gaps` records an acceptance after the owner noted every blocking finding.
+  - New checks for the logs (objection statuses, noted points need the owner's words) and for item order and coverage in `plan.md`. Clarification markers are now an error.
+- **Dry run** ([REPORT.md](REPORT.md)): the `pipeline-standard` idea rerun from `/lab` to Plan approval in `tests/fixtures/pipeline-standard-0.2`: 6 questions instead of 74, $14.67 instead of $29, 57 instead of 111 model-minutes. 36 of the old run's findings caught, 9 logged, 10 missed (3 of them serious; next fixes in REPORT.md §4). The harness now logs time and tokens per turn and takes `--allow`.
+- Tests: 53 checker and plugin-structure tests (every skill and agent loads the interaction rules; nothing project-specific in the plugin). The fixture is built by `tests/checker/build_fixture.py`. The 0.1 dry-run fixtures moved, unchanged, to `tests/fixtures/archive-0.1/`.
+
+### Fixes from REPORT-2
+- **Category tags.** Every objection carries one category — legal, money, data loss, irreversible, stop rule (the owner's own) or other. The first five are always high; `lab_check` refuses a log row in one of them that is not high. `challenges.md` gains a Category column (older logs without it are still read).
+- **Universal list** in the challenger: 12 numbered lines, each with its category, capped at 12 by a test. New: others' intellectual property (characters, trademarks), labelling rules for AI-made content, accessibility law for digital goods, price-setting rules, where data is stored and synced and who can reach it, personal data of buyers or users. Room made by merging performance + availability, legal and compliance + platform terms, running cost + the owner's workload, operations and support + failure and recovery, and folding data retention and backup into the personal-data and data-location lines.
+- **`approve` refuses an approval that would create `lab_check` errors** (a draft's warnings that become errors once approved, such as an item missing from the item order). It applies the approval, compares, and restores every file exactly when it refuses.
+- **Step header on every message**, nothing before it, also after an approval (`Deciding: nothing — <why>` when there is nothing to decide). `tests/dryrun/headers.py` checks it: `drive.py` flags a broken reply in the log, and the tests run it on the saved dry runs (it finds REPORT-2's two broken Plan replies) and on every sample message in the plugin.
+- **Coverage rows.** In Shape and Plan the challenger answers every universal-list line (`U1` …) and every checklist line of each active type (`<type> <n>`; profile checklists are now numbered): `finding`, `covered by <ID>` or `not relevant — <reason>`. The rows go to a new Coverage table in `challenges.md`, never to the owner. `lab_check` reports a missing row as an error and `approve` refuses the step.
+- **`money` is narrower:** money spent or lost because of an action, a price or a rule. A business bet that may not pay off (demand, sales) is `other`, high only when it makes the step wrong.
+- **Challenger replay** (`tests/dryrun/replay_challenger.py`): runs only the challenger on a fixture's saved files, logs its findings and checks the log. [REPORT-3.md](REPORT-3.md): FAIL — 2 of 3 previously logged and 3 of 6 previously missed serious findings caught; 0 log errors; $6.05 for four replays.
+- [REPORT-4.md](REPORT-4.md): FAIL — after coverage rows and the narrower money category, 3 of 3 previously logged and 4 of 6 previously missed serious findings caught; $6.31 for four replays.
+
+### Migration
+- Reinstall: `claude plugin uninstall ai-lab@ai-lab --scope project`, then `claude plugin install lab@ai-lab --scope project`.
+- A 0.1 lab (`docs/lab/` with `00-intake/` … `07-delivery/`) is not converted automatically. Finish it with 0.1.1, or start a new lab with `/lab` on the next change (stage `ongoing`).
+- Delete the old generated `/<project>-deliver` skill; `/lab:plan` regenerates the builder agents.
+
 ## [0.1.1] — 2026-10-17
 
 Fixes from two more dry-runs: a Standard local multi-stage pipeline (`tests/fixtures/pipeline-standard`) and the Full SaaS plan (`saas-full`). No artifact-format change; no migration.

@@ -3,33 +3,31 @@ id: release-{{version}}
 type: release
 status: draft
 version: 0.1
-depends_on: [backlog]
+depends_on: [plan]
 last_updated: {{YYYY-MM-DD}}
 ---
-<!-- budget: 100 -->
+<!-- budget: 80 -->
 
 # Release {{version}} — {{project name}}
 
 ## Scope
-| Item | Execution | Acceptance record |
+| Item | Accepted | Evidence |
 |---|---|---|
 
-## Readiness checks
+## Checks
 | Check | Result | Evidence |
 |---|---|---|
-| All scoped items accepted | {{…}} | {{…}} |
-| Every in-scope requirement covered by an accepted item | {{…}} | {{…}} |
-| NFR evidence present | {{…}} | {{…}} |
-| Open risks closed or accepted | {{…}} | {{…}} |
-| Rollback / recovery path ready | {{…}} | {{…}} |
-<!-- tier: standard full -->
-| Release audit (gap-auditor) passed | {{…}} | {{…}} |
-<!-- /tier -->
+| Every item in scope accepted | {{…}} | {{…}} |
+| Every requirement delivered, or listed as not now | {{…}} | {{…}} |
+| Every quality requirement proven | {{…}} | {{…}} |
+| Every unverified outside fact checked | {{…}} | {{…}} |
+| Open risks handled | {{…}} | {{…}} |
+| Rollback path ready | {{…}} | {{…}} |
 
-## Delivery notes
-<!-- For the people who receive the release: what is new, what changed, known limitations, how to roll back. -->
+## Release notes
+<!-- For the people who receive it: what is new, what changed, known limitations (including points the owner noted), how to roll back. -->
 {{notes}}
 
-## Deferred
+## Left for later
 <!-- optional -->
-<!-- deferred.md entries that remain open, with a decision for each. -->
+<!-- deferred.md rows that stay open, and noted objections that still apply. -->

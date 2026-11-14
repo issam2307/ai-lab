@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Drive one turn of a headless Claude Code session with the AI LAB plugin loaded.
+"""Drive one turn of a headless Claude Code session with the lab plugin (0.2) loaded.
 
 The simulated owner (a human or another session) reads the printed reply, writes the
 answers, and calls this script again with --resume.
@@ -17,13 +17,16 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from headers import header_problem  # noqa: E402
+
 PLUGIN = Path(__file__).resolve().parents[2] / "plugins" / "ai-lab"
 ALLOWED = ["Skill", "Agent", "WebSearch", "WebFetch", "Read", "Glob", "Grep",
            "Bash(python3:*)", "Bash(git log:*)", "Bash(git rev-parse:*)", "Bash(ls:*)",
            "Bash(git status:*)", "Bash(git diff:*)", "Bash(git add:*)", "Bash(git commit:*)", "Bash(git tag:*)"]
 
-PREAMBLE = """DRY RUN — headless test of the AI LAB plugin. No human is attached, so AskUserQuestion is unavailable.
-Whenever a skill tells you to ask the owner something (including gate approvals), do NOT answer for the owner and do NOT assume an answer: print the questions exactly as you would ask them — numbered, each with its options (marking "(Recommended)" or "(Likely — …)" exactly as the question protocol says), the one-line "why it matters", and multiSelect noted where it applies — under a heading `## OWNER QUESTIONS`, then END YOUR TURN immediately. The owner's answers arrive in the next message. Everything else proceeds exactly as the skill says.
+PREAMBLE = """DRY RUN — headless test of the lab plugin. No human is attached.
+Follow the skills exactly. When a skill sends its message to the owner and ends the turn (rules/interaction.md: plain text, "Reply ok …"), print that message exactly as the owner would see it and END YOUR TURN. Never answer for the owner. The owner's reply arrives in the next message.
 
 """
 
@@ -36,13 +39,14 @@ def main():
     ap.add_argument("--log", required=True)
     ap.add_argument("--timeout", type=int, default=3600)
     ap.add_argument("--model", help="model for the headless session (default: the account default)")
+    ap.add_argument("--allow", nargs="*", default=[], help="extra allowed tools for this turn, e.g. the owner granting Write(.claude/agents/**)")
     a = ap.parse_args()
 
     msg = Path(a.message_file).read_text()
     if not a.resume:
         msg = PREAMBLE + msg
     cmd = ["claude", "-p", "--plugin-dir", str(PLUGIN), "--output-format", "stream-json", "--verbose",
-           "--permission-mode", "acceptEdits", "--allowedTools", *ALLOWED]
+           "--permission-mode", "acceptEdits", "--allowedTools", *ALLOWED, *a.allow]
     if a.resume:
         cmd += ["--resume", a.resume]
     if a.model:
@@ -52,6 +56,7 @@ def main():
                           stdin=subprocess.DEVNULL)
 
     calls, denials, final, session, cost = [], [], "", a.resume, 0.0
+    usage, duration_ms = {}, 0
     for line in proc.stdout.splitlines():
         try:
             ev = json.loads(line)
@@ -81,6 +86,8 @@ def main():
             final = ev.get("result", "") or ""
             denials = ev.get("permission_denials", []) or []
             cost = ev.get("total_cost_usd", 0.0) or 0.0
+            usage = ev.get("usage", {}) or {}
+            duration_ms = ev.get("duration_ms", 0) or 0
 
     # total_cost_usd is cumulative for a resumed session: report this turn's share too
     prev = 0.0
@@ -96,9 +103,17 @@ def main():
         if denials:
             log.write("### Permission denials\n\n" + "\n".join(f"- {d.get('tool_name')}: {json.dumps(d.get('tool_input'))[:200]}" for d in denials) + "\n\n")
         log.write("### Reply\n\n" + final.strip() + "\n")
+        bad_header = header_problem(final)
+        if bad_header:
+            log.write(f"\n_HEADER RULE BROKEN: {bad_header}_\n")
+        tok = {k: usage.get(k, 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")}
         log.write(f"\n_session {session} · turn ${turn:.2f} · cost ${cost:.2f} · exit {proc.returncode}_\n")
+        log.write(f"_time {duration_ms / 1000:.0f} s · tokens in {tok['input_tokens']} · cache write {tok['cache_creation_input_tokens']} "
+                  f"· cache read {tok['cache_read_input_tokens']} · out {tok['output_tokens']}_\n")
 
     print(final)
+    if header_problem(final):
+        print(f"\n[WARNING header rule broken: {header_problem(final)}]")
     print(f"\n[session={session} turn_cost=${turn:.2f} session_cost=${cost:.2f} exit={proc.returncode} calls={len(calls)} denials={len(denials)}]")
     if proc.returncode != 0:
         print(proc.stderr[-2000:], file=sys.stderr)

@@ -1,0 +1,19 @@
+{
+ "mode": "shape",
+ "fixture": "comfy-standard-0.2",
+ "shown": 3,
+ "shown_high": 1,
+ "extra_high_lines": 5,
+ "more": 7,
+ "more_serious": [],
+ "log_errors": [],
+ "time_s": 255,
+ "cost_usd": 1.15,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 31177,
+  "cache_read_input_tokens": 52798,
+  "output_tokens": 3271
+ },
+ "exit": 0
+}

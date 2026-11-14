@@ -2,25 +2,29 @@
 id: {{WI-nnn}}-{{n}}
 type: evidence
 subject: {{WI-nnn}}
-kind: acceptance
-verdict: {{pending}}
+verdict: pending
 date: {{YYYY-MM-DD}}
 ---
 
-# Evidence — {{WI-nnn}} (attempt {{n}})
+# Evidence — {{WI-nnn}}, attempt {{n}}
 
 ## Change
-{{commit range or diff reference; files changed}}
+{{base commit, files changed}}
 
-## Verification runs
-<!-- Each command from the item's Verification section and every AC Verify line: command, exit code, relevant output (trimmed). -->
-| Check | Command | Result | Output excerpt |
+## Checks run
+<!-- Every Verify line and every Verification command, run by /lab:build itself: command, exit code, the output lines that matter (≤ 10). -->
+| Check | Command | Exit | Output excerpt |
 |---|---|---|---|
 
-## Produced artifacts
-<!-- optional -->
-<!-- Assets, run logs, samples, screenshots — paths. -->
+## Acceptance
+<!-- The acceptance checker's verdict, per criterion and done rule. -->
+| Criterion or done rule | Result (met / not met / no evidence / n-a) | Evidence |
+|---|---|---|
 
-## Executor notes
+## Findings
 <!-- optional -->
-<!-- Deviations from the item, with reasons. Out-of-scope findings go to deferred.md, not here. -->
+<!-- Also logged in challenges.md. -->
+
+## Builder notes
+<!-- optional -->
+<!-- Deviations from the item, and decisions taken during the build (assumed or answered). -->

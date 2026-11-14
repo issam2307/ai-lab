@@ -1,0 +1,27 @@
+{
+ "mode": "shape",
+ "fixture": "pipeline-standard-0.2-r2",
+ "shown": 3,
+ "shown_high": 3,
+ "extra_high_lines": 4,
+ "more": 7,
+ "coverage_rows": 31,
+ "coverage_findings": [
+  "| 1-shape | U2 | finding: objection 3 |",
+  "| 1-shape | U3 | finding: objection 1d |",
+  "| 1-shape | U4 | finding: objection 1b |",
+  "| 1-shape | U5 | finding: objections 2 and 1c (VAT covered by Q-16; refunds and consent covered by Q-13, Q-14) |",
+  "| 1-shape | U6 | finding: objection 1c |"
+ ],
+ "more_serious": [],
+ "log_errors": [],
+ "time_s": 358,
+ "cost_usd": 1.48,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 33632,
+  "cache_read_input_tokens": 46989,
+  "output_tokens": 5547
+ },
+ "exit": 0
+}

@@ -14,6 +14,6 @@ Contradictions:
 Nothing was written.
 ```
 
-3. Information gaps that do not block the whole output are written in place as `[NEEDS CLARIFICATION: <question>]` and listed at the end of the component's report.
-4. Never invent: facts about the market, numbers (costs, limits, volumes), legal positions, third-party API behavior, or the owner's preferences. Either cite a source (URL, file#anchor, owner answer `Q-nnn`) or mark it.
+3. Information gaps that do not block the whole output are **assumptions**: make a reasonable one, log it in `docs/lab/assumptions.md` and continue (`interaction.md` §4). Stop with `BLOCKED` only when a wrong guess would invalidate the whole output.
+4. Never invent **outside facts**: prices, fees, laws, licence or platform terms, API limits, market numbers. Cite a source (URL, `file#anchor`, an owner answer), or log the fact as **unverified** with the item or step that must check it first. Owner preferences may be assumed (logged, shown, correctable); outside facts may not.
 5. Out-of-scope findings go to `docs/lab/deferred.md` (one row each), never fixed on the spot.

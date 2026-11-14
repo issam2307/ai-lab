@@ -12,7 +12,7 @@ Date: 2026-10-17 · Plugin `0.1.0` · Claude Code 2.1.30x · method as in [phase
 | `pipeline-standard` | Standard · processing-pipeline + digital-product (local podcast pipeline on one RTX 5090: speech-to-text → local LLM → image generation → PDF/EPUB → Shopify/KDP files; no paid service, nothing downloaded) | start → design | GATE-0…3 approved (GATE-1 go with conditions) | 0 errors | $29 |
 | `brownfield-sales` | Lite · processing-pipeline + automation (existing Python CLI, adds Amazon KDP) | **end to end**: start → onboard → design → plan → generate-team → deliver ×5 → change request → release 0.4.0 → retrospective | every gate approved; 5 items accepted first time; tag `v0.4.0`; project tests 4 → 51 | 0 errors, 0 warnings | $34 |
 
-The brownfield run is the Phase 6 end-to-end walkthrough: `tests/fixtures/brownfield-sales/delivered/` holds the lab, the generated team, the delivered code and `GIT-LOG.txt`; its run log is `dryrun-log.md`.
+The brownfield run is the Phase 6 end-to-end walkthrough: `tests/fixtures/archive-0.1/brownfield-sales/delivered/` holds the lab, the generated team, the delivered code and `GIT-LOG.txt`; its run log is `dryrun-log.md`.
 
 ## What worked
 
@@ -38,7 +38,7 @@ The brownfield run is the Phase 6 end-to-end walkthrough: `tests/fixtures/brownf
 | comfy-standard | 33 | S/M | 3–5 | — | pass 1: 0 PASS · 7 CONCERNS · 20 FAIL |
 | saas-full | 49 | 36 M · 13 S | 4–5 | 53–68 | pass 1: 4 PASS · 28 CONCERNS · 17 FAIL |
 
-Representative item — [`WI-003-kdp-in-summary.md`](../../tests/fixtures/brownfield-sales/delivered/docs/lab/04-plan/items/WI-003-kdp-in-summary.md) (M, `kind: modify`, 4 files, `wide-footprint`, traces R-001–R-004, R-007, NFR-001/002): five ACs, each Given/When/Then with a `Verify:` command — AC-4 checks that the Etsy/Shopify month stays byte-identical to 0.3.0 (the brief's "existing behaviour stays" constraint); a Behavior section; Rollback = `git revert` of the item's commit (WI-004 first), no data to restore. Reopened to 2.0 by CR-001, re-reviewed, delivered and accepted, 72 lines.
+Representative item — [`WI-003-kdp-in-summary.md`](../../tests/fixtures/archive-0.1/brownfield-sales/delivered/docs/lab/04-plan/items/WI-003-kdp-in-summary.md) (M, `kind: modify`, 4 files, `wide-footprint`, traces R-001–R-004, R-007, NFR-001/002): five ACs, each Given/When/Then with a `Verify:` command — AC-4 checks that the Etsy/Shopify month stays byte-identical to 0.3.0 (the brief's "existing behaviour stays" constraint); a Behavior section; Rollback = `git revert` of the item's commit (WI-004 first), no data to restore. Reopened to 2.0 by CR-001, re-reviewed, delivered and accepted, 72 lines.
 
 ## Weaknesses found and fixed
 

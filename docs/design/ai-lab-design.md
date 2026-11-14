@@ -7,6 +7,8 @@ depends_on: [docs/notes/phase-0-findings.md]
 last_updated: 2026-10-16
 ---
 
+> **Historical (0.1.x).** 0.2.0 replaced the phases, tiers and gates described here with four steps (shape, plan, build, ship), one interaction rule file and a project profile (type and stage). See AUDIT.md, the README and the CHANGELOG.
+
 # AI LAB — design
 
 AI LAB is a Claude Code plugin that takes a project from a raw description to delivery through gated phases, producing Markdown artifacts in the target repo and generating the project's own execution team. This document is the contract that Phases 2–6 implement.

@@ -1,0 +1,24 @@
+{
+ "mode": "plan",
+ "fixture": "comfy-standard-0.2",
+ "shown": 3,
+ "shown_high": 3,
+ "extra_high_lines": 1,
+ "more": 12,
+ "coverage_rows": 31,
+ "coverage_findings": [
+  "| 2-plan | U2 | finding: objection 3 |",
+  "| 2-plan | U7 | finding: objection 1b (and objection 2); otherwise covered by D-07, D-08, WI-007 |"
+ ],
+ "more_serious": [],
+ "log_errors": [],
+ "time_s": 389,
+ "cost_usd": 1.74,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 32711,
+  "cache_read_input_tokens": 52704,
+  "output_tokens": 5613
+ },
+ "exit": 0
+}
