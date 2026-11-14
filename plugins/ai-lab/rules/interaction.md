@@ -80,7 +80,7 @@ The default for spending money, publishing, sending anything to other people, de
 
 ## 7. Approval
 
-1. Each step ends with one approval. "ok" to the closing line approves the step's files, accepts the defaults and applies the fixes.
+1. Each step ends with one approval. "ok" to the closing line approves the step's files, accepts the defaults, applies the fixes **and starts the next step**; "ok, stop here" approves without starting it.
 2. Record it with the checker (`LAB approve`), quoting the owner's words exactly. Nothing is approved by inference, by silence, or by an earlier approval.
 
 ## 8. Plain language

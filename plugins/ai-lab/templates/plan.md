@@ -6,7 +6,7 @@ version: 0.1
 depends_on: [brief]
 last_updated: {{YYYY-MM-DD}}
 ---
-<!-- budget: 200 -->
+<!-- budget: 100+10/item -->
 
 # Plan — {{project name}}
 

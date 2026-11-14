@@ -8,6 +8,7 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *) Bash(g
 
 `LAB` = `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py` — type it unquoted, exactly as written.
 Rules: `${CLAUDE_PLUGIN_ROOT}/rules/interaction.md` governs every message. The step ends with `step-procedure.md`. Also `failure-behavior.md`, `artifact-contract.md` (§8).
+Shell: one command per Bash call — never `&&`, `;`, `|`, loops or `sed -i`; list and read files with Glob / Grep / Read, change them with Edit / Write. Compound commands are refused and cost a retry.
 Profile: `docs/lab/state.md` → `types`, `stage`. Read `${CLAUDE_PLUGIN_ROOT}/profiles/<type>.md` for each type, and the stage's section of `profiles/stages.md`. Use the profile's `user_word` in messages.
 
 ## Requires
@@ -55,7 +56,7 @@ If the challenger recommends not building, objection 1 says so, and its fix is t
 ### 6. End the step
 Follow `step-procedure.md` steps 3–8.
 - Files approved: `brief`.
-- Closing line: `Reply "ok" to accept the defaults, apply the fixes and approve the brief.`
+- Closing line: `Reply "ok" to accept the defaults, apply the fixes, approve the brief and start planning. Reply "ok, stop here" to approve without starting.`
 - `--next "/lab:plan — design the solution and split it into items"`.
 
 ## Stop conditions

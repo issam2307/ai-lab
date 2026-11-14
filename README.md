@@ -56,7 +56,7 @@ Then start Claude Code in the project and run:
 | `/lab:build [item \| ship]` | 3 and 4 of 4 | One item at a time: the builder implements it, the lab runs every check itself and records the evidence, the acceptance checker judges it, "ok" accepts and commits, then the next item starts. When all items are accepted: release checks, release notes and lessons. A git tag only on an explicit yes. |
 | `/lab:change [what]` | any | Changes something already approved — brief, plan, item, type or stage — through its impact, one challenge and one approval. |
 
-**Where things are**, in `docs/lab/`: `state.md` (step and the approval log with your words), `brief.md`, `plan.md`, `items/`, `evidence/`, `assumptions.md` (everything assumed instead of asked), `challenges.md` (every objection and what you answered), `deferred.md`, `lessons.md`.
+**Where things are**, in `docs/lab/`: `state.md` (step and the approval log with your words), `brief.md`, `plan.md`, `items/`, `evidence/`, `assumptions.md` (everything assumed instead of asked), `challenges.md` (every objection and what you answered), `deferred.md`, `lessons.md`. Plan prepares the project's builder agents in `docs/lab/builders/`; the first `/lab:build` installs them into `.claude/agents/` (allow the write when Claude Code asks).
 
 ## 3. Optional: lesson promotion
 

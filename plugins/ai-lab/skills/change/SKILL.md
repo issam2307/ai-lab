@@ -9,6 +9,7 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *)
 
 `LAB` = `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py` — type it unquoted, exactly as written.
 Rules: `${CLAUDE_PLUGIN_ROOT}/rules/interaction.md` governs every message. The change ends with `step-procedure.md`. Also `status-rules.md`, `failure-behavior.md`, `artifact-contract.md` (§8).
+Shell: one command per Bash call — never `&&`, `;`, `|`, loops or `sed -i`; list and read files with Glob / Grep / Read, change them with Edit / Write. Compound commands are refused and cost a retry.
 Profile: `docs/lab/state.md` → `types`, `stage`, `step`. Header: `Step <current step> of 4 · Change: <what changes, in 5 words> · Deciding: <what>`.
 
 ## Requires

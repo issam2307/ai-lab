@@ -8,6 +8,7 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *) Bash(g
 
 `LAB` = `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py` — type it unquoted, exactly as written.
 Rules: `${CLAUDE_PLUGIN_ROOT}/rules/interaction.md` governs every message. The step ends with `step-procedure.md`. Also `sizing.md`, `failure-behavior.md`, `artifact-contract.md` (§8).
+Shell: one command per Bash call — never `&&`, `;`, `|`, loops or `sed -i`; list and read files with Glob / Grep / Read, change them with Edit / Write. Compound commands are refused and cost a retry.
 Profile: `docs/lab/state.md` → `types`, `stage`. Read each `${CLAUDE_PLUGIN_ROOT}/profiles/<type>.md` (Plan sections, Builder roles, Done additions, Known pitfalls, `item_word`) and the stage's section of `profiles/stages.md`.
 
 ## Requires
@@ -35,7 +36,7 @@ Only the planner edits items, through a revise pass. The skill fixes only mechan
 
 ### 5. Conventions and builders
 - **Conventions** (`docs/lab/conventions.md`): commands (build, test, run, and the profile's verification tools — from the stack decision for a new project; marked "available after <item title>" when no code exists yet) and only the rules a builder following defaults would get wrong, including one line per project-wide decision. For an ongoing project, extend the survey's draft.
-- **Builder agents**: route each item to a role from its type profile's **Builder roles** (by `type_profile` and `files`); generate only the roles some item uses. For each role: `LAB render generated/agent --types <type> --stage <stage>` (prints it), fill every placeholder with project-specific commands, and write `.claude/agents/<slug>-<role>.md` once with Write. When regenerating, Read the existing file first and keep its `<!-- keep -->` block. If a write under `.claude/` is refused, stop and tell the owner which file to allow — never write it another way.
+- **Builder agents**: route each item to a role from its type profile's **Builder roles** (by `type_profile` and `files`); generate only the roles some item uses. For each role: `LAB render generated/agent --types <type> --stage <stage>` (prints it), fill every placeholder with project-specific commands, and write it once with Write to **`docs/lab/builders/<slug>-<role>.md`** — never to `.claude/` from this step. `/lab:build` installs them into `.claude/agents/` on its first run, where the owner can allow the write. When regenerating, Read the existing file first and keep its `<!-- keep -->` block.
 - **CLAUDE.md**: write or replace only the block between `<!-- lab:begin -->` and `<!-- lab:end -->`: "This project is run with the lab. Where we are: `/lab`. Build items with `/lab:build`; never implement an item outside it. Never edit `docs/lab/` by hand; approved files change only through `/lab:change`. Conventions: `docs/lab/conventions.md`."
 - `LAB team` must report 0 errors, then `LAB check`.
 
@@ -51,10 +52,10 @@ Invoke `lab:challenger` (foreground):
 
 ### 8. End the step
 Follow `step-procedure.md` steps 3–8.
-- Summary lines: the solution in two lines, the number of items and hours against the time available, the first item, and the builders generated (with "restart the session before building" if this run created `.claude/agents/`).
+- Summary lines: the solution in two lines, the number of items and hours against the time available, the first item, and the builders prepared.
 - Fixes go in one architect revise pass (Solution, Decisions) and one planner revise pass (items, order), with the full list each.
 - Files approved: `plan`, `conventions`, and every item (risky ones only if their question was answered yes).
-- Closing line: `Reply "ok" to accept the defaults, apply the fixes and approve the plan and its <n> items.`
+- Closing line: `Reply "ok" to accept the defaults, apply the fixes, approve the plan and its <n> items and start building. Reply "ok, stop here" to approve without starting.`
 - `--next "/lab:build — build <first item title>"`.
 
 ## Stop conditions

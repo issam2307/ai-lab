@@ -312,18 +312,35 @@ class Commands(Base):
 
     def test_team(self):
         self.assertEqual(self.lab("team")[0], 1)
-        agents = self.tmp / ".claude" / "agents"
-        agents.mkdir(parents=True)
-        (agents / "order-mailer-automation-builder.md").write_text(
-            "---\nname: order-mailer-automation-builder\ndescription: builds items\ntools: Read, Edit, Bash\n---\n"
-            "body\n<!-- keep -->\n<!-- /keep -->\n")
+        staged = self.tmp / LAB / "builders"
+        staged.mkdir(parents=True)
+        agent = ("---\nname: order-mailer-automation-builder\ndescription: builds items\ntools: Read, Edit, Bash\n---\n"
+                 "body\n<!-- keep -->\n<!-- /keep -->\n")
+        (staged / "order-mailer-automation-builder.md").write_text(agent)
         (self.tmp / "CLAUDE.md").write_text("<!-- lab:begin -->\nx\n<!-- lab:end -->\n")
         rc, out, _ = self.lab("team")
         self.assertEqual(rc, 0, out)
-        (agents / "order-mailer-designer.md").write_text(
+        self.assertEqual(self.lab("check")[0], 0)  # builders/ is not a lab file
+        rc, out, _ = self.lab("team", "--installed")
+        self.assertIn("not installed", out)
+        inst = self.tmp / ".claude" / "agents"
+        inst.mkdir(parents=True)
+        (inst / "order-mailer-automation-builder.md").write_text(agent)
+        self.assertEqual(self.lab("team", "--installed")[0], 0)
+        (staged / "order-mailer-designer.md").write_text(
             "---\nname: order-mailer-designer\ndescription: x\ntools: Read\n---\n<!-- keep -->\n<!-- /keep -->\n")
         rc, out, _ = self.lab("team")
         self.assertIn("not one of the types' builder_roles", out)
+
+    def test_plan_budget_scales_with_items(self):
+        rc, out, _ = self.lab("render", "plan", "--types", "automation", "--stage", "new")
+        self.assertNotIn("budget", out)
+        p = self.tmp / LAB / "plan.md"
+        lines = p.read_text().splitlines()
+        p.write_text("\n".join(lines + ["filler"] * (125 - len(lines))) + "\n")  # body under 100 + 10 x 2 items
+        self.assertNotIn("budget", self.codes("warning"))
+        p.write_text(p.read_text() + "filler\n" * 10)
+        self.assertIn("budget", self.codes("warning"))
 
     def test_summary_without_lab(self):
         d = Path(tempfile.mkdtemp())

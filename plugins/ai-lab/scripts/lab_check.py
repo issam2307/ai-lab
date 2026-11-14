@@ -272,7 +272,7 @@ def render_text(text: str, types, stage, keep_budget=False) -> str:
             continue
         if not all(stack):
             continue
-        if not keep_budget and re.match(r"^<!--\s*budget:\s*\d+\s*-->$", s):
+        if not keep_budget and re.match(r"^<!--\s*budget:\s*\d+(\+\d+/item)?\s*-->$", s):
             continue
         out.append(line)
     collapsed = []
@@ -307,12 +307,13 @@ def template_spec(type_: str, types, stage):
         return None
     _, body, _ = split_front_matter(render_text(tp.read_text(encoding="utf-8"), types, stage, keep_budget=True))
     lines = body.splitlines()
-    budget = None
+    budget, per_item = None, 0
     for line in lines:
-        m = re.match(r"^\s*<!--\s*budget:\s*(\d+)\s*-->\s*$", line)
+        m = re.match(r"^\s*<!--\s*budget:\s*(\d+)(?:\+(\d+)/item)?\s*-->\s*$", line)
         if m:
-            budget = int(m.group(1))
-    return {"sections": [(s.title, s.optional) for s in build_sections(lines) if s.level == 2], "budget": budget}
+            budget, per_item = int(m.group(1)), int(m.group(2) or 0)
+    return {"sections": [(s.title, s.optional) for s in build_sections(lines) if s.level == 2],
+            "budget": budget, "per_item": per_item}
 
 
 # --------------------------------------------------------------------------- model
@@ -390,6 +391,8 @@ class Lab:
             self.add("error", self.root, "no-lab", "docs/lab not found — run /lab")
             return False
         for path in sorted(self.root.rglob("*.md")):
+            if "builders" in path.relative_to(self.root).parts[:1]:
+                continue
             doc = load_doc(path)
             if doc.fm is None:
                 self.add("error", doc, "front-matter", "missing YAML front-matter")
@@ -509,8 +512,9 @@ class Lab:
                 continue
             if not optional and not content_lines(doc.lines, sec.start + 1, sec.end):
                 self.add(sev, doc, "empty-section", f"section '## {title}' is empty", sec.start)
-        if spec["budget"] and len(doc.lines) > spec["budget"]:
-            self.add("warning", doc, "budget", f"{len(doc.lines)} lines exceeds the {spec['budget']}-line budget")
+        budget = spec["budget"] + spec["per_item"] * len(self.items()) if spec["budget"] else None
+        if budget and len(doc.lines) > budget:
+            self.add("warning", doc, "budget", f"{len(doc.lines)} lines exceeds the {budget}-line budget")
 
     # -- inline IDs
     def index_definitions(self):
@@ -1228,6 +1232,7 @@ def cmd_reopen(args):
 
 
 def cmd_team(args):
+    """Builders are prepared by Plan in docs/lab/builders/ and installed by /lab:build into .claude/agents/."""
     root = Path(args.root)
     project = root.resolve().parent.parent
     fm, _, _ = split_front_matter((root / "state.md").read_text(encoding="utf-8")) if (root / "state.md").exists() else (None, "", 0)
@@ -1236,7 +1241,8 @@ def cmd_team(args):
         return 1
     slug = fm.get("project", "")
     problems, agents = [], {}
-    for a in sorted((project / ".claude" / "agents").glob(f"{slug}-*.md")):
+    roles = {r for t in (fm.get("types") or []) for r in (Lab(root).profiles.get(t, {}).get("builder_roles") or [])}
+    for a in sorted((root / "builders").glob(f"{slug}-*.md")):
         text = a.read_text(encoding="utf-8")
         afm, _, _ = split_front_matter(text)
         rel = os.path.relpath(a)
@@ -1257,18 +1263,22 @@ def cmd_team(args):
             problems.append(f"{rel}: placeholders left")
         if "<!-- keep -->" not in text or "<!-- /keep -->" not in text:
             problems.append(f"{rel}: keep block missing")
+        if str(afm.get("name", "")).removeprefix(f"{slug}-") not in roles:
+            problems.append(f"{afm.get('name')}: role is not one of the types' builder_roles {sorted(roles)}")
+        if args.installed:
+            inst = project / ".claude" / "agents" / a.name
+            if not inst.exists():
+                problems.append(f".claude/agents/{a.name}: not installed — /lab:build installs it")
+            elif inst.read_text(encoding="utf-8") != text:
+                problems.append(f".claude/agents/{a.name}: differs from docs/lab/builders/{a.name} — reinstall it")
     if not agents:
-        problems.append(f".claude/agents/{slug}-*.md: no builder agent generated")
-    roles = {r for t in (fm.get("types") or []) for r in (Lab(root).profiles.get(t, {}).get("builder_roles") or [])}
-    for name in agents:
-        if name.removeprefix(f"{slug}-") not in roles:
-            problems.append(f"{name}: role is not one of the types' builder_roles {sorted(roles)}")
+        problems.append(f"docs/lab/builders/{slug}-*.md: no builder agent prepared")
     cm = project / "CLAUDE.md"
     if not cm.exists() or "<!-- lab:begin -->" not in cm.read_text(encoding="utf-8"):
         problems.append("CLAUDE.md: lab block (<!-- lab:begin --> … <!-- lab:end -->) missing")
     for x in problems:
         print(f"ERROR {x}")
-    print(f"team: {len(agents)} agent(s) [{', '.join(sorted(agents))}], {len(problems)} error(s)")
+    print(f"team: {len(agents)} builder(s) [{', '.join(sorted(agents))}]{' installed' if args.installed and not problems else ''}, {len(problems)} error(s)")
     return 1 if problems else 0
 
 
@@ -1400,7 +1410,8 @@ def main(argv=None):
     ac.add_argument("--with-gaps", action="store_true", help="owner noted every blocking finding of a rejected check")
     rl = p("release-check", "is the release scope accepted, covered, triaged and verified?")
     rl.add_argument("--items", default="")
-    p("team", "validate the generated builder agents")
+    tm = p("team", "validate the builder agents prepared in docs/lab/builders/")
+    tm.add_argument("--installed", action="store_true", help="also check the copies in .claude/agents/ are identical")
     ro = p("reopen", "reopen approved files under a change (MAJOR bump, draft)")
     ro.add_argument("--cr", required=True)
     ro.add_argument("--files", "--artifacts", dest="files", required=True)

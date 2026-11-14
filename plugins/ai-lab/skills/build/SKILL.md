@@ -9,6 +9,7 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *) Bash(g
 
 `LAB` = `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py` — type it unquoted, exactly as written.
 Rules: `${CLAUDE_PLUGIN_ROOT}/rules/interaction.md` governs every message. Ship ends with `step-procedure.md`. Also `status-rules.md`, `sizing.md`, `failure-behavior.md`, `artifact-contract.md` (§8).
+Shell: one command per Bash call — never `&&`, `;`, `|`, loops or `sed -i`; list and read files with Glob / Grep / Read, change them with Edit / Write. Compound commands are refused and cost a retry.
 Profile: `docs/lab/state.md` → `types`, `stage`; each `${CLAUDE_PLUGIN_ROOT}/profiles/<type>.md` (`item_word`, Done additions, verification types).
 
 Header while building: `Step 3 of 4 · Build · Item <k> of <m>: <item title> · Deciding: <what>`. Header while shipping: `Step 4 of 4 · Ship · Deciding: <what>`.
@@ -17,6 +18,11 @@ Header while building: `Step 3 of 4 · Build · Item <k> of <m>: <item title> ·
 `docs/lab/state.md` at `step: 3-build` or `4-ship`; `docs/lab/plan.md` approved; at least one approved item. Otherwise `BLOCKED` → `/lab:plan`.
 
 ## Build — one item at a time
+
+### 0. Install the builders (first run, or after Plan regenerated them)
+For each `docs/lab/builders/<slug>-<role>.md`: if `.claude/agents/<slug>-<role>.md` is missing or differs, Write it there (the owner's permission prompt applies — this is the moment it is meant for). Then `LAB team --installed`.
+- A write is refused → one message, no question: `Copy the builders into place, then run /lab:build again:` followed by the one command `cp docs/lab/builders/*.md .claude/agents/` on its own line. Stop. Never write them another way.
+- This run created `.claude/agents/` → one line asking the owner to restart the session and run `/lab:build`, because Claude Code loads new agent folders at start. Stop.
 
 ### 1. Pick and start
 - `git status --short`. Changes outside `docs/lab/` that do not belong to the item being resumed or reworked → say so in one message (no question): commit or stash them, then run `/lab:build` again. Stop.

@@ -15,6 +15,7 @@ docs/lab/
 ├── conventions.md           type: conventions  — commands and rules for builders (drafted by /lab for an ongoing project; approved in Plan)
 ├── plan.md                  type: plan         — step 2: solution, decisions, done rules, shared rules, item order, coverage
 ├── items/WI-nnn-<slug>.md   type: item
+├── builders/<slug>-<role>.md            — the project's builder agents, prepared by Plan, installed into .claude/agents/ by /lab:build (not lab files: no lab front-matter)
 ├── evidence/WI-nnn-<n>.md   type: evidence     — record: checks run and the acceptance verdict, one per attempt
 ├── changes/CR-nnn-<slug>.md type: change
 └── release-<version>.md     type: release      — step 4 (Ship)
@@ -109,7 +110,7 @@ Body: `## Approvals`, append-only: `| Step | Date | Decision | Files (id@version
 
 - **Read** with Read / Glob / Grep. **Write and edit** with Write / Edit. Never `cat`, `ls`, `find` or `sed` on lab files.
 - **Bash** only for `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py …` (typed unquoted) and read-only `git log` / `git diff` / `git status`. Exceptions, each with the owner's permission prompt: `/lab` runs the project's build and test commands once (ongoing project) and may run `git init`; `/lab:build` runs the verification commands an approved item names, `git add` / `git commit` after an accepted item, and `git tag -a` only on an explicit yes; builder agents run their item's commands.
-- **One command per Bash call.** No `;`, `&&`, `|`, `cd …`, heredocs or shell variables. Run from the project root.
+- **One command per Bash call.** No `;`, `&&`, `|`, `cd …`, loops, heredocs, shell variables or `sed -i`. Run from the project root. Several things to look at → several calls, or Glob / Grep / Read.
 - **Read scope.** Only the project and the plugin's files. Never session transcripts, tool-result caches or logs under `~/.claude/`, nor any test-harness log.
 - **Only lab agents.** Skills invoke only `lab:<name>` agents and the project's generated `<slug>-<role>` agents. Never `fork`, `general-purpose` or a global agent.
 - **Agents run in the foreground**, and the skill waits for each report.

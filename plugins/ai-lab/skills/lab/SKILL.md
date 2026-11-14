@@ -9,6 +9,7 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *) Bash(g
 
 `LAB` = `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py` — type it unquoted, exactly as written.
 Rules: `${CLAUDE_PLUGIN_ROOT}/rules/interaction.md` governs every message (where we are, ≤ 3 questions with defaults, ≤ 3 objections, "ok", "noted, continue", plain words). Also `failure-behavior.md`, `artifact-contract.md` (§8), `rules/steps.json`.
+Shell: one command per Bash call — never `&&`, `;`, `|`, loops or `sed -i`; list and read files with Glob / Grep / Read, change them with Edit / Write. Compound commands are refused and cost a retry.
 
 ## A. No lab yet (`docs/lab/state.md` missing) — set up, part of step 1
 
