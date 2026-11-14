@@ -416,6 +416,16 @@ class PluginStructure(unittest.TestCase):
         for s in steps["stages"]:
             self.assertIn(f"## {s} ", stages)
 
+    def test_challenger_universal_list_is_capped_at_12(self):
+        text = (PLUGIN / "agents" / "challenger.md").read_text()
+        m = re.search(r"<!-- universal-list:.*?-->(.*?)<!-- /universal-list -->", text, re.S)
+        self.assertIsNotNone(m, "challenger.md has no marked universal list")
+        lines = re.findall(r"(?m)^\s*\d+\.\s+\S", m.group(1))
+        self.assertGreater(len(lines), 0)
+        self.assertLessEqual(len(lines), 12, "the universal list holds at most 12 lines: replace one instead")
+        for line in re.findall(r"(?m)^\s*\d+\.\s+(.*)$", m.group(1)):
+            self.assertRegex(line, r"— (legal|money|data loss|irreversible|stop rule|other)$", line)
+
     def test_no_question_widget(self):
         for p in self.SKILLS:
             text = p.read_text()

@@ -39,7 +39,23 @@ Read `challenges.md`. A point marked `noted` or `fixed` is never raised again, i
    - feasibility of the hardest requirement.
 4. **Alternatives** (stage `new`): always weigh "don't build" and "use an existing tool", plus one narrower version that tests the riskiest assumption cheaply.
 5. **Competitors** (stage `new`, types `saas`, `game`, `digital-product`): 3–5 real competitors or substitutes, with offer, price and source URL, found with WebSearch / WebFetch. Never name one you did not find.
-6. **Gaps**: every line of each active type's Checklist, plus this universal list, is covered by a requirement, a quality requirement, a constraint, a risk, or a "not relevant — reason" line: performance · availability · security and secrets · personal data · legal and compliance · platform terms · running cost · operations and support · failure and recovery · data retention and backup · outside dependencies · the owner's workload.
+6. **Gaps**: every line of each active type's Checklist, plus every line of the universal list below, is covered by a requirement, a quality requirement, a constraint, a risk, or a "not relevant — reason" line. A line with no such answer is a finding, in the category its line names.
+
+   <!-- universal-list: at most 12 lines. A new line replaces an existing one. -->
+   **Universal list**
+   1. Others' intellectual property, including characters and trademarks — legal
+   2. Labelling rules for AI-made content — legal
+   3. Accessibility law for digital goods — legal
+   4. Price-setting rules — legal
+   5. Other legal duties: contracts, tax, consumer rights, platform terms — legal
+   6. Personal data of buyers or users: what is kept, why, for how long — legal
+   7. Where data is stored and synced, and who can reach it, backups included — data loss
+   8. Security and secrets — data loss
+   9. Running cost, and the owner's time to run it — money
+   10. Outside dependencies that can cut the project off — other
+   11. Failure, recovery and support: what breaks, who notices, how it is restored — other
+   12. Performance and availability — other
+   <!-- /universal-list -->
 7. **Contradictions and vagueness**: scope against "not now", requirements against constraints, goals against measures. Flag any requirement or measure that uses an unquantified word (fast, easy, robust, scalable) without a number, or has no way of being checked.
 8. **Stop if** (stage `new`): 2–3 signs, measurable, observable by the owner, and dated. **Must not change** (stage `ongoing`): every current behaviour the change touches is listed, with evidence.
 9. **Verdict**: `build`, `narrow it first` (name the narrower version), or `don't build` (the one decisive reason).
