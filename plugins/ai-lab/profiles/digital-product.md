@@ -22,15 +22,15 @@ Sources of assumptions, answered from the description, the repository or a looku
 - Licence for buyers (personal or commercial use)? Which third-party assets go into it?
 
 ## Checklist
-Every line is covered in the brief (a quality requirement, a constraint, a risk) or marked "not relevant — <reason>".
-- Rights to every embedded asset (fonts, images, icons, AI-generated content) for resale on each channel.
-- Each channel's content and listing rules, including disclosure of AI-generated content where required (cite the channel's policy page).
-- Buyer licence text; refund policy consistent with each channel.
-- Consumer law for digital goods where the buyers live.
-- Sales tax or VAT: who collects it, the platform or the seller.
-- Print products: identifiers, metadata, trim size, bleed and cover dimensions from the printer's own calculator.
-- File delivery: size limits, link expiry, access after purchase, per-channel file requirements.
-- Fees and royalties per channel, so the price covers them.
+Every line is covered in the brief (a quality requirement, a constraint, a risk) or marked "not relevant — <reason>". The challenger answers each line by its number, as `<type> <n>` (`rules/interaction.md` §5.5).
+1. Rights to every embedded asset (fonts, images, icons, AI-generated content) for resale on each channel.
+2. Each channel's content and listing rules, including disclosure of AI-generated content where required (cite the channel's policy page).
+3. Buyer licence text; refund policy consistent with each channel.
+4. Consumer law for digital goods where the buyers live.
+5. Sales tax or VAT: who collects it, the platform or the seller.
+6. Print products: identifiers, metadata, trim size, bleed and cover dimensions from the printer's own calculator.
+7. File delivery: size limits, link expiry, access after purchase, per-channel file requirements.
+8. Fees and royalties per channel, so the price covers them.
 
 ## Plan sections
 How each asset is produced · Formats, sizes and variants per channel · Licences and attribution · Packaging and delivery per channel · Listing content (title, description, keywords, preview images).

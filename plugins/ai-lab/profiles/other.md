@@ -22,15 +22,15 @@ Sources of assumptions, answered from the description, the repository or a looku
 - Is it paid, free, or internal? Who maintains it after release?
 
 ## Checklist
-Every line is covered in the brief (a quality requirement, a constraint, a risk) or marked "not relevant — <reason>".
-- Licences of dependencies, and the project's own licence.
-- Personal data handled, if any: what, why, how long.
-- Where it runs: supported platforms and versions.
-- Security: secrets, input from untrusted sources, permissions it needs.
-- Distribution rules of the chosen store or registry.
-- Performance targets for the main action.
-- Running and maintenance cost, including the owner's time.
-- Failure behaviour: what the user sees and how they recover.
+Every line is covered in the brief (a quality requirement, a constraint, a risk) or marked "not relevant — <reason>". The challenger answers each line by its number, as `<type> <n>` (`rules/interaction.md` §5.5).
+1. Licences of dependencies, and the project's own licence.
+2. Personal data handled, if any: what, why, how long.
+3. Where it runs: supported platforms and versions.
+4. Security: secrets, input from untrusted sources, permissions it needs.
+5. Distribution rules of the chosen store or registry.
+6. Performance targets for the main action.
+7. Running and maintenance cost, including the owner's time.
+8. Failure behaviour: what the user sees and how they recover.
 
 ## Plan sections
 Components and how they connect · Data and storage · External services and their limits · Distribution and updates · How each kind of behaviour is tested.

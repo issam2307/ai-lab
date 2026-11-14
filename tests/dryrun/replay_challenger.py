@@ -28,6 +28,7 @@ FILES = {
 }
 STEP = {"shape": "1-shape", "plan": "2-plan"}
 OBJ_RE = re.compile(r"^\s*(\d+[a-z]?)\.\s+\[(high|medium|low)\s*·\s*([^\]]+)\]\s*(.+)$", re.I)
+COV_RE = re.compile(r"^\s*-\s+(U\d+|[a-z][a-z-]* \d+)\s+[—–-]\s+(.+)$")
 MORE_RE = re.compile(r"^\s*-\s+\[(high|medium|low)\s*·\s*([^\]]+)\]\s*(.+)$", re.I)
 
 
@@ -98,8 +99,12 @@ def main():
 
 def summarize(a, fx, wd, report, run, exit_code):
     ch = wd / "docs/lab/challenges.md"
-    text = ch.read_text()
-    ch.write_text(text[:text.index("|---|")] + "|---|---|---|---|---|---|---|---|\n")
+    state = (wd / "docs/lab/state.md").read_text()
+    types = re.search(r"^types: \[(.*)\]", state, re.M).group(1).replace(" ", "")
+    stage = re.search(r"^stage: (\S+)", state, re.M).group(1)
+    name = re.search(r"^# Challenges — (.*)$", ch.read_text(), re.M).group(1)
+    blank = subprocess.run(LAB + ["render", "challenges", "--types", types, "--stage", stage],
+                           cwd=wd, capture_output=True, text=True).stdout.replace("{{project name}}", name)
 
     shown, extra, more = [], [], []
     for line in section(report, "Objections").splitlines():
@@ -114,18 +119,26 @@ def summarize(a, fx, wd, report, run, exit_code):
         for sev, cat, text in group:
             n += 1
             rows.append(f"| O-{n:03d} | {STEP[a.mode]} | {sev} | {cat} | {text.replace('|', '/')} | {shown_flag} | {status} | |")
-    ch.write_text(ch.read_text().rstrip("\n") + "\n" + "\n".join(rows) + "\n")
+    cov = []
+    for line in section(report, "Coverage").splitlines():
+        if m := COV_RE.match(line):
+            cov.append(f"| {STEP[a.mode]} | {m.group(1)} | {m.group(2).strip().replace('|', '/')} |")
+    obj_part, cov_part = blank.split("\n## Coverage", 1)
+    ch.write_text(obj_part.rstrip("\n") + "\n" + "\n".join(rows) + "\n\n## Coverage"
+                  + cov_part.rstrip("\n") + "\n" + "\n".join(cov) + "\n")
     chk = subprocess.run(LAB + ["check", "--json"], cwd=wd, capture_output=True, text=True)
     try:
         log_errors = [f for f in json.loads(chk.stdout)["findings"]
-                      if f["severity"] == "error" and f["where"].startswith("docs/lab/challenges.md")]
+                      if f["severity"] == "error" and f["where"].startswith("docs/lab/challenges.md")
+                      and (f["code"] != "coverage" or STEP[a.mode] in f["message"])]  # only the replayed step
     except (json.JSONDecodeError, KeyError):
         log_errors = [{"code": "check-failed", "message": chk.stderr[-300:]}]
 
     print(json.dumps({
         "mode": a.mode, "fixture": fx.name,
         "shown": len(shown), "shown_high": sum(s == "high" for s, _, _ in shown),
-        "extra_high_lines": len(extra), "more": len(more),
+        "extra_high_lines": len(extra), "more": len(more), "coverage_rows": len(cov),
+        "coverage_findings": [c for c in cov if "| finding" in c],
         "more_serious": [f"[{s} · {c}] {t[:80]}" for s, c, t in more if c not in ("other",)],
         "log_errors": [f"[{e['code']}] {e.get('message', '')}" for e in log_errors],
         "time_s": run.get("time_s"), "cost_usd": run.get("cost_usd"), "tokens": run.get("tokens"),

@@ -8,3 +8,10 @@ type: log
 
 | ID | Step | Severity | Category | Objection (problem · what it puts at risk · fix) | Shown | Status (open / fixed / noted / logged) | Owner's words |
 |---|---|---|---|---|---|---|---|
+
+## Coverage
+
+<!-- Log only, never shown to the owner (interaction.md §5.5). For each challenged step, one row per universal-list line (U1 … U12, agents/challenger.md) and per checklist line of each active type (`<type> <n>`, profiles/<type>.md). Result: "finding — O-nnn", "covered by <ID>" or "not relevant — <reason>". lab_check refuses a step with a missing row. -->
+
+| Step | Line | Result |
+|---|---|---|

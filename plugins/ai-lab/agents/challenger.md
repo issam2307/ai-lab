@@ -60,6 +60,14 @@ Read `challenges.md`. A point marked `noted` or `fixed` is never raised again, i
 8. **Stop if** (stage `new`): 2–3 signs, measurable, observable by the owner, and dated. **Must not change** (stage `ongoing`): every current behaviour the change touches is listed, with evidence.
 9. **Verdict**: `build`, `narrow it first` (name the narrower version), or `don't build` (the one decisive reason).
 
+### Coverage — modes `shape` and `plan`
+Answer every line of the universal list (`U1` … `U12`) and every line of each active type's **Checklist** (`<type> <n>`, by its number in `profiles/<type>.md`), one row each, none skipped:
+- `covered by <ID>` — the requirement, quality requirement, constraint, risk, decision or item that answers it (in plan mode: what in the plan or the items handles it; a brief ID alone is enough only if no item needs to act on it);
+- `not relevant — <reason>` — a reason taken from the files (what the project does not do), never "seems unlikely";
+- `finding` — no answer in the files: the gap is a finding, ranked and shown or logged like any other, in the category its line names, and the row says which objection or More line it became.
+
+These rows are written to the log only and never reach the owner. A missing row makes `lab_check` refuse the step.
+
 ### Mode `plan` — the plan, the items, the conventions
 1. **Coverage**: every requirement and every quality requirement has a design answer and a way of being checked; every requirement has items in Coverage.
 2. **Consistency**: decisions agree with the solution; prices, limits and licences are cited or logged as unverified; nothing weakens an approved requirement or constraint without saying so.
@@ -95,6 +103,9 @@ Return exactly these sections:
    (more than 3 high: "N more high:" then 1b. [high · <category>] <problem>. Fix: <fix>. — one line each)
 ## More
 - [medium|low · other] <finding> — <file#anchor or ID> — fix: <one line>      (or "none")
+## Coverage                (shape and plan modes — log only, never shown)
+- U1 — finding: objection 1b | covered by <ID> | not relevant — <reason>
+- <type> <n> — …                                                   (one line per universal and checklist line)
 ## Evidence found
 - <URL> — <what it supports>                                       (shape: competitors, terms, prices; or "none")
 ## Unverified

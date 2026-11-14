@@ -27,18 +27,18 @@ Sources of assumptions, answered from the description, the repository or a looku
 - What happens when a run fails halfway?
 
 ## Checklist
-Every line is covered in the brief (a quality requirement, a constraint, a risk) or marked "not relevant — <reason>".
-- Terms of each platform touched: API limits, automation rules, AI-content rules and disclosure (cite each official policy page). Some platforms have no API, only manual upload.
-- Licences of every model, dataset, library, plugin and service for the intended use; who owns the outputs.
-- Rights to the inputs: personal data, likeness, copyrighted or scraped material.
-- Re-running is safe: no duplicate orders, listings, messages or half-written outputs.
-- Repeatable runs: pinned versions, recorded settings, configs under version control.
-- Quality of outputs: a measure, a threshold, and a reference set kept apart from tuning.
-- Failures are visible: alert, run report, an off switch.
-- Rate limits and quotas; retries that back off.
-- Secrets and access tokens: storage and refresh.
-- Running cost per output and per month, including retries; a spending cap where billing is by usage.
-- Storage and retention of inputs, intermediate files and outputs; which run produced which output.
+Every line is covered in the brief (a quality requirement, a constraint, a risk) or marked "not relevant — <reason>". The challenger answers each line by its number, as `<type> <n>` (`rules/interaction.md` §5.5).
+1. Terms of each platform touched: API limits, automation rules, AI-content rules and disclosure (cite each official policy page). Some platforms have no API, only manual upload.
+2. Licences of every model, dataset, library, plugin and service for the intended use; who owns the outputs.
+3. Rights to the inputs: personal data, likeness, copyrighted or scraped material.
+4. Re-running is safe: no duplicate orders, listings, messages or half-written outputs.
+5. Repeatable runs: pinned versions, recorded settings, configs under version control.
+6. Quality of outputs: a measure, a threshold, and a reference set kept apart from tuning.
+7. Failures are visible: alert, run report, an off switch.
+8. Rate limits and quotas; retries that back off.
+9. Secrets and access tokens: storage and refresh.
+10. Running cost per output and per month, including retries; a spending cap where billing is by usage.
+11. Storage and retention of inputs, intermediate files and outputs; which run produced which output.
 
 ## Plan sections
 Process or pipeline flow (one row per step: trigger, input, output) · Accounts, models and services with their limits and licences · Safe re-runs and retries · Points approved by a person · Quality measure and reference set · Monitoring and off switch · Data stored and for how long.

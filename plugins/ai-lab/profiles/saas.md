@@ -23,16 +23,16 @@ Sources of assumptions, answered from the description, the repository or a looku
 - What is the smallest version a first paying customer would accept?
 
 ## Checklist
-Every line is covered in the brief (a quality requirement, a constraint, a risk) or marked "not relevant — <reason>".
-- Separation between customer accounts: data, files, caches, background jobs, logs.
-- Sign-in, roles and permissions; password and secret storage.
-- Personal data: what is stored, why, how long, export and deletion, sub-processors, where it is hosted.
-- Uptime target, backups and a tested restore.
-- Response time for the 3 most common user actions.
-- Abuse protection and rate limits; an audit trail for admin actions.
-- Running cost per customer at expected and 10× load; third-party pricing tiers.
-- Accessibility of public screens.
-- Payments: hosted checkout preferred, refunds, sales tax or VAT.
+Every line is covered in the brief (a quality requirement, a constraint, a risk) or marked "not relevant — <reason>". The challenger answers each line by its number, as `<type> <n>` (`rules/interaction.md` §5.5).
+1. Separation between customer accounts: data, files, caches, background jobs, logs.
+2. Sign-in, roles and permissions; password and secret storage.
+3. Personal data: what is stored, why, how long, export and deletion, sub-processors, where it is hosted.
+4. Uptime target, backups and a tested restore.
+5. Response time for the 3 most common user actions.
+6. Abuse protection and rate limits; an audit trail for admin actions.
+7. Running cost per customer at expected and 10× load; third-party pricing tiers.
+8. Accessibility of public screens.
+9. Payments: hosted checkout preferred, refunds, sales tax or VAT.
 
 ## Plan sections
 How accounts are separated · API surface · Data model and migrations · Sign-in and permissions · Background jobs · Monitoring · Environments and deployment.

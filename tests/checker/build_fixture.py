@@ -257,6 +257,19 @@ date: {d}
 """
 
 
+def coverage(step):
+    """One coverage row per universal-list line and per automation checklist line."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import lab_check
+    rows = []
+    for k in lab_check.coverage_keys(["automation"]):
+        res = {"U9": "covered by C-01", "automation 4": "covered by R-002",
+               "U8": "finding — O-001"}.get(k, "not relevant — a small order mailer with no such concern")
+        rows.append(f"| {step} | {k} | {res} |")
+    p = LAB / "challenges.md"
+    p.write_text(p.read_text(encoding="utf-8").rstrip("\n") + "\n" + "\n".join(rows) + "\n", encoding="utf-8")
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -276,12 +289,14 @@ def main():
     p.write_text(s.rstrip("\n") + "\n| A-003 | 1-shape | The mail service's free tier allows 100 messages a day "
                  "| Its pricing page (timed out) | WI-002 | high | unverified |\n", encoding="utf-8")
     p = LAB / "challenges.md"
-    p.write_text(p.read_text(encoding="utf-8").rstrip("\n") + "\n"
+    p.write_text(p.read_text(encoding="utf-8").replace("\n\n## Coverage", "\n"
                  "| O-001 | 1-shape | high | other | A confirmation for an unpaid order reaches the customer. Puts trust at risk. "
                  "Fix: send only after the order is marked paid. | yes | fixed | |\n"
                  "| O-002 | 1-shape | medium | other | No plan for a mail outage. Puts confirmations at risk. "
                  "Fix: retry for one hour, then alert. | yes | noted | \"noted, continue\" |\n"
-                 "| O-003 | 1-shape | low | other | The email wording is not decided. | no | logged | |\n", encoding="utf-8")
+                 "| O-003 | 1-shape | low | other | The email wording is not decided. | no | logged | |\n\n## Coverage", 1),
+                 encoding="utf-8")
+    coverage("1-shape")
     write("brief.md", BRIEF.format(d=DATE))
     lab("approve", "shape", "--files", "brief", "--words", "ok", "--next", "/lab:plan — design and split the work")
 
@@ -301,6 +316,7 @@ def main():
         given="two unsent paid orders", then="two emails are sent in dry-run mode and both order numbers are recorded",
         slug="send", file="mailer/send.py",
         rollback="\n## Rollback\nStop the schedule; delete nothing. Re-running is safe because sent orders are recorded.\n"))
+    coverage("2-plan")
     lab("approve", "plan", "--files", "plan,conventions,WI-001,WI-002", "--words", "ok",
         "--next", "/lab:build — build Read paid orders")
 

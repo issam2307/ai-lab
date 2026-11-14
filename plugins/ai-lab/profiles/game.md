@@ -23,16 +23,16 @@ Sources of assumptions, answered from the description, the repository or a looku
 - What is the cheapest playable test of the core loop?
 
 ## Checklist
-Every line is covered in the brief (a quality requirement, a constraint, a risk) or marked "not relevant — <reason>".
-- Store rules per platform: age rating, content rules, in-app purchase rules, review times.
-- Rules on paid random rewards where they apply, and rules for players who are children (data, ads, purchases).
-- Frame rate and load-time targets on the weakest supported device; memory and download size.
-- Saves: where they live, corruption and loss, sync across devices.
-- Licences of the engine, plugins, fonts, music, art and any AI-generated asset, for commercial release.
-- Multiplayer: cheating, latency, server cost per player, what happens offline.
-- Player data and analytics: what is collected, consent, retention.
-- Running cost: servers, store fees, revenue share, ad network terms.
-- Accessibility: remappable controls, subtitles, colour-blind options, difficulty.
+Every line is covered in the brief (a quality requirement, a constraint, a risk) or marked "not relevant — <reason>". The challenger answers each line by its number, as `<type> <n>` (`rules/interaction.md` §5.5).
+1. Store rules per platform: age rating, content rules, in-app purchase rules, review times.
+2. Rules on paid random rewards where they apply, and rules for players who are children (data, ads, purchases).
+3. Frame rate and load-time targets on the weakest supported device; memory and download size.
+4. Saves: where they live, corruption and loss, sync across devices.
+5. Licences of the engine, plugins, fonts, music, art and any AI-generated asset, for commercial release.
+6. Multiplayer: cheating, latency, server cost per player, what happens offline.
+7. Player data and analytics: what is collected, consent, retention.
+8. Running cost: servers, store fees, revenue share, ad network terms.
+9. Accessibility: remappable controls, subtitles, colour-blind options, difficulty.
 
 ## Plan sections
 Core loop and systems · Content list (levels, assets) and how it is produced · Engine, plugins and licences · Save and progression data · Monetisation flow · Performance budget per platform · Build and store submission.

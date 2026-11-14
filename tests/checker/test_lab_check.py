@@ -213,6 +213,28 @@ class Mutations(Base):
         self.edit(f"{LAB}/challenges.md", "| O-003 | 1-shape | low | other |", "| O-003 | 1-shape | low | style |")
         self.assertError("category")
 
+    def test_coverage_row_missing(self):
+        self.edit(f"{LAB}/challenges.md", "| 1-shape | U7 |", "| 1-shape | X7 |")
+        rc, out, _ = run(self.tmp, "check")
+        self.assertIn("[coverage] 1-shape: no coverage row for U7", out)
+
+    def test_coverage_profile_line_missing(self):
+        self.edit(f"{LAB}/challenges.md", "| 2-plan | automation 6 |", "| 2-plan | nothing |")
+        rc, out, _ = run(self.tmp, "check")
+        self.assertIn("2-plan: no coverage row for automation 6", out)
+
+    def test_coverage_result_must_be_one_of_three(self):
+        self.edit(f"{LAB}/challenges.md", "| 1-shape | U9 | covered by C-01 |", "| 1-shape | U9 | fine |")
+        self.assertError("coverage")
+
+    def test_approve_refuses_without_coverage(self):
+        self.edit(f"{LAB}/state.md", "step: 3-build", "step: 2-plan")
+        self.edit(f"{LAB}/plan.md", "status: approved", "status: draft")
+        self.edit(f"{LAB}/challenges.md", "| 2-plan | U1 |", "| 2-plan | gone |")
+        rc, _, err = self.lab("approve", "plan", "--files", "plan", "--words", "ok")
+        self.assertEqual(rc, 1)
+        self.assertIn("challenges.md coverage: 2-plan: no coverage row for U1", err)
+
     def test_missing_log(self):
         (self.tmp / LAB / "challenges.md").unlink()
         self.assertError("log")

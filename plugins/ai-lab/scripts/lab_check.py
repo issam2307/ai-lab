@@ -53,6 +53,30 @@ CHALLENGE_STATUSES = ("open", "fixed", "noted", "logged")
 # Finding categories (interaction.md §5.2). Every category but "other" is always high.
 CATEGORIES = ("legal", "money", "data loss", "irreversible", "stop rule", "other")
 SERIOUS = CATEGORIES[:-1]
+# Coverage rows (interaction.md §5.5): one per universal-list line (U<n>, agents/challenger.md)
+# and per checklist line of each active type (<type> <n>, profiles/<type>.md), for each challenged step.
+COVERAGE_STEPS = ("1-shape", "2-plan")
+COVERAGE_KEY_RE = re.compile(r"^(U\d+|[a-z][a-z-]* \d+)\b")
+COVERAGE_RESULT_RE = re.compile(r"^(finding\b|covered by \S|not relevant\s*[-—–]\s*\S)", re.I)
+
+
+def numbered_lines(text, start, end):
+    """Numbers of the '<n>. …' lines between two markers of a file."""
+    a = text.find(start)
+    if a < 0:
+        return []
+    b = text.find(end, a + len(start))
+    return [int(n) for n in re.findall(r"(?m)^\s*(\d+)\.\s+\S", text[a:b if b > 0 else None])]
+
+
+def coverage_keys(types):
+    keys = [f"U{n}" for n in numbered_lines((PLUGIN_ROOT / "agents" / "challenger.md").read_text(encoding="utf-8"),
+                                            "<!-- universal-list:", "<!-- /universal-list -->")]
+    for t in types:
+        p = PROFILES_DIR / f"{t}.md"
+        if p.exists():
+            keys += [f"{t} {n}" for n in numbered_lines(p.read_text(encoding="utf-8"), "## Checklist", "\n## ")]
+    return keys
 ASSUMPTION_STATUSES = ("open", "answered", "confirmed", "wrong", "unverified", "verified")
 APPROVE_STEPS = {"shape": "1-shape", "1-shape": "1-shape", "plan": "2-plan", "2-plan": "2-plan",
                  "ship": "4-ship", "4-ship": "4-ship", "change": "change"}
@@ -779,12 +803,46 @@ class Lab:
                 self.add("error", d, "category", f"a '{cat}' objection is always high, not '{sev}'", i)
             if sev == "high" and (st == "logged" or row.get("shown", "").lower() == "no"):
                 self.add("error", d, "hidden-high", "a high objection is always shown to the owner, never only logged", i)
+        self.check_coverage()
         for d, i, cells in self.log_rows("assumptions.md"):
             if len(cells) >= 6 and cells[0] and not cells[0].startswith("{{"):
                 if cells[-1].lower() not in ASSUMPTION_STATUSES:
                     self.add("warning", d, "log", f"assumption status '{cells[-1]}' must be one of {ASSUMPTION_STATUSES}", i)
                 if len(cells) >= 7 and cells[-2].lower() not in ("high", "medium", "low"):
                     self.add("warning", d, "log", f"harm if wrong '{cells[-2]}' must be high, medium or low", i)
+
+    def coverage_problems(self, step):
+        """Missing or malformed coverage rows of one step (interaction.md §5.5)."""
+        rows = {}
+        for _, i, row in self.log_dicts("challenges.md"):
+            if "line" in row and "result" in row and row.get("step") == step:
+                m = COVERAGE_KEY_RE.match(row["line"].strip())
+                if m:
+                    rows[m.group(1)] = (row["result"].strip(), i)
+        out = []
+        missing = [k for k in coverage_keys(self.types) if k not in rows]
+        if missing:
+            out.append((None, f"{step}: no coverage row for {', '.join(missing)}"))
+        for k, (res, i) in rows.items():
+            if not COVERAGE_RESULT_RE.match(res):
+                out.append((i, f"{step} {k}: result must be 'finding', 'covered by <ID>' or 'not relevant — <reason>', not '{res}'"))
+        return out
+
+    def coverage_needed(self, step):
+        """A step needs coverage once its challenge ran (it has objections) or it is complete."""
+        if any(r.get("step") == step and r.get("id") for _, _, r in self.log_dicts("challenges.md")):
+            return True
+        cur = self.sfm.get("step")
+        return cur in STEP_IDS and STEP_IDS.index(cur) > STEP_IDS.index(step)
+
+    def check_coverage(self):
+        d = self.doc_at("challenges.md")
+        if not d:
+            return
+        for step in COVERAGE_STEPS:
+            if self.coverage_needed(step):
+                for i, msg in self.coverage_problems(step):
+                    self.add("error", d, "coverage", msg, i)
 
     def unverified(self):
         """(id, fact, check-before) rows of assumptions.md still unverified."""
@@ -1137,6 +1195,8 @@ def cmd_approve(args):
             plan.append((doc, "1.0" if major < 1 else f"{major}.0"))
         else:
             tokens.append(f"{fid}@{ver}")
+    if args.decision == "approved" and step in COVERAGE_STEPS:
+        problems += [f"challenges.md coverage: {msg}" for _, msg in lab.coverage_problems(step)]
     if problems:
         return refuse(problems)
     # Refuse when the approval itself would create lab_check errors (a draft's soft findings
