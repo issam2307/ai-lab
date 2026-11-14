@@ -1,0 +1,19 @@
+{
+ "mode": "plan",
+ "fixture": "pipeline-standard-0.2-r2",
+ "shown": 3,
+ "shown_high": 3,
+ "extra_high_lines": 4,
+ "more": 14,
+ "more_serious": [],
+ "log_errors": [],
+ "time_s": 369,
+ "cost_usd": 1.72,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 32162,
+  "cache_read_input_tokens": 52842,
+  "output_tokens": 4244
+ },
+ "exit": 0
+}
