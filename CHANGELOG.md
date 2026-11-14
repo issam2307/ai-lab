@@ -2,7 +2,7 @@
 
 All notable changes to AI LAB. Versions follow `plugins/ai-lab/.claude-plugin/plugin.json`; installed copies update only when that version changes. Artifact-format changes carry a **Migration** section.
 
-## [0.2.0] — unreleased
+## [0.2.0] — 2026-11-15
 
 A usability rework from [AUDIT.md](AUDIT.md): the same rigour in the files, far fewer questions in the conversation. Quick mode only; deep mode is deferred ([docs/deferred.md](docs/deferred.md)).
 
