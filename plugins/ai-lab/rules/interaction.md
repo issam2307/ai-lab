@@ -70,7 +70,7 @@ Reply "ok" to accept the defaults, apply the fixes and approve this step.
 1. **One challenge per step**: the `challenger` agent runs once (the build step: the acceptance check, once per item).
 2. **Category and severity.** Every finding carries exactly one **category**:
    - `legal` — rights, licences, platform terms, laws and legal duties;
-   - `money` — money spent, lost or not earned;
+   - `money` — money spent or lost because of an action, a price or a rule: a purchase, a fee or royalty, a refund, a tax, a usage bill, a price below cost. **Not** a business bet that may not pay off (demand, sales, whether the time is worth it): that is `other`, shown only when it makes the step wrong;
    - `data loss` — data lost, leaked or reachable by people who should not reach it;
    - `irreversible` — anything that cannot be undone once done;
    - `stop rule` — the owner's own stop rule: missing, not measurable, not tested by anything, or the work would carry on past it;
