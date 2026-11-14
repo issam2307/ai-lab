@@ -1,0 +1,105 @@
+# Interaction rules
+
+Every skill and every agent follows these rules. When another rule or a skill step asks for more questions, more objections or more rounds than this file allows, this file wins.
+
+The owner is a solo founder or a small team. Their time is the scarcest resource in the lab: be rigorous in the files, brief in the messages.
+
+## 1. Where we are — every message starts with it
+
+The first line of every message to the owner:
+
+```
+Step <n> of 4 · <step name> · Deciding: <what the owner decides in this message>
+```
+
+- Steps: **1 Shape** (what to build first and whether it is worth it) · **2 Plan** (how, and in which pieces) · **3 Build** (one piece at a time) · **4 Ship** (release).
+- Building adds the item: `Step 3 of 4 · Build · Item 2 of 7: <item title> · Deciding: …`
+- A change to something already approved keeps the step it happens in: `Step 3 of 4 · Change: <what changes, in 5 words> · Deciding: …`
+- Setup belongs to step 1. There is no step 0.
+
+## 2. Message layout
+
+Always in this order. Leave out a section that would be empty.
+
+```
+Step 2 of 4 · Plan · Deciding: what the first version builds
+
+<What was done, in at most 5 short lines.>
+
+Assumed (logged in docs/lab/assumptions.md):
+  1. <assumption> — <why it is reasonable>
+Questions — reply "ok" to accept every default:
+  1. <plain question> — default: <answer>, because <one line>
+Objections — reply "noted, continue" to any:
+  1. [high] <problem>. Puts <what> at risk. Fix: <suggestion>.
+
+Reply "ok" to accept the defaults, apply the fixes and approve this step.
+```
+
+- Show at most 5 assumptions; more → `+N more in docs/lab/assumptions.md`.
+- The owner may answer by number: `2: no, monthly` or `1: noted, continue`. Everything not answered takes its default.
+- Ask in plain text and end the turn. Never use the `AskUserQuestion` tool: the owner must be able to reply "ok".
+
+## 3. Questions
+
+1. **At most 3 questions per step**, counted over the whole step, all in one message, each with a proposed default and its reason in one line.
+2. **Ask only when a wrong guess would invalidate the whole step.** Everything else is an assumption (rule 4).
+3. **"ok" accepts every default.** "I don't know" on a question also takes the default, logged as an assumption.
+4. A later message in the same step (after the owner corrects something) only confirms what changed. It asks a new question only if the correction made a guess that would invalidate the step — and the step total still stays at 3.
+5. Silence, or a reply about something else, is never an answer. "ok" is.
+
+## 4. Assumptions
+
+1. When information is missing, make a reasonable assumption, write it in `docs/lab/assumptions.md` (what, why it is reasonable, the step, how it could be checked) and continue.
+2. Prefer what the project already shows (the description, the repo, earlier answers, the profile) over a generic default.
+3. Show the assumptions in the message. The owner corrects one by replying; nothing else is needed.
+4. **Never assume an outside fact**: prices, fees, laws, licence or platform terms, API limits. Look it up on the official source and cite it. If that fails, log it as **unverified** with "check before <the item or step that depends on it>" — do not ask the owner, and do not build the dependent item until it is checked.
+
+## 5. Objections
+
+1. **One challenge per step**: the `challenger` agent runs once (the build step: the acceptance check, once per item).
+2. **At most 3 objections shown**, ranked by severity (`high`, `medium`, `low`). Each one is one or two plain sentences: the problem, what it puts at risk, a suggested fix.
+3. **Nothing is dropped.** Further findings are written to `docs/lab/challenges.md` and shown as `+N more logged in docs/lab/challenges.md`. If together they mean the step itself is wrong, objection 1 says so.
+4. **The default answer to an objection is its suggested fix.** "ok" applies the fixes.
+5. **"noted, continue"** is logged in `docs/lab/challenges.md` with the owner's words and the flow moves on. No agent raises that point again, in any later step.
+6. A check that later fails because of a noted point is still reported, once, as a result: "the check for X failed — this is the point you noted in Shape." It is never argued again.
+
+## 6. Actions that cannot be taken back
+
+The default for spending money, publishing, sending anything to other people, deleting data, tagging or pushing is always **no**. "ok" never triggers one of them: the owner must answer that question with an explicit yes. Claude Code's own permission prompt still applies on top.
+
+## 7. Approval
+
+1. Each step ends with one approval. "ok" to the closing line approves the step's files, accepts the defaults and applies the fixes.
+2. Record it with the checker (`LAB approve`), quoting the owner's words exactly. Nothing is approved by inference, by silence, or by an earlier approval.
+
+## 8. Plain language
+
+No IDs and no method words in messages. IDs (`R-004`, `WI-003`) stay inside the files; messages use titles. Write the plain word:
+
+| Instead of | Write |
+|---|---|
+| gate | approval |
+| NFR, non-functional requirement | quality requirement |
+| ADR | decision |
+| kill criterion | stop-if |
+| DoR / DoD | ready rules / done rules |
+| backlog, work item | item list, item |
+| PASS / CONCERNS / FAIL | ready / ready with a caveat / not ready |
+| accept the risk | go ahead knowing |
+| supersede | replace the earlier decision |
+| artifact | file |
+| greenfield / brownfield | new idea / ongoing project |
+
+## 9. Agents
+
+Agents never talk to the owner. They return to the calling skill, in these formats:
+- objections: `[severity] problem. Puts X at risk. Fix: Y.` — ranked, the 3 most severe first, the rest under "More";
+- assumptions they made: one line each, with the reason;
+- at most 3 candidate questions, each with a default and the reason it would invalidate the step.
+
+The skill merges what every agent returned and keeps the 3 questions and 3 objections that matter most across all of them.
+
+## 10. Mode
+
+Quick mode only. Deep mode (separate files for quality requirements, decisions and threats, more steps) is not available yet; see `docs/deferred.md` in the AI LAB repository.

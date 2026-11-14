@@ -9,7 +9,8 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *) Bash(g
 # AI LAB — release-readiness (Phase 7: delivery)
 
 `LAB` = `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py` — type it unquoted, exactly as written.
-Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — `question-protocol.md`, `failure-behavior.md`, `gate-procedure.md`, `artifact-contract.md` (§8).
+Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — `interaction.md`, `failure-behavior.md`, `gate-procedure.md`, `artifact-contract.md` (§8).
+**`interaction.md` wins** over any step below that asks more questions, raises more objections or runs more rounds than it allows.
 
 ## Requires
 | Input | Condition |

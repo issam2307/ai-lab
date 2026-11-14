@@ -7,7 +7,8 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *) Bash(g
 # AI LAB — onboard (Phase 0, brownfield)
 
 `LAB` = `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py` — type it unquoted, exactly as written.
-Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — `question-protocol.md`, `failure-behavior.md`, `gate-procedure.md`, `artifact-contract.md` (§8).
+Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — `interaction.md`, `failure-behavior.md`, `gate-procedure.md`, `artifact-contract.md` (§8).
+**`interaction.md` wins** over any step below that asks more questions, raises more objections or runs more rounds than it allows.
 
 ## Requires
 | Input | Condition |
@@ -33,7 +34,7 @@ Invoke **`ai-lab:codebase-analyst`** (`subagent_type: "ai-lab:codebase-analyst"`
 Run the analyst's install/build and test commands once (the owner approves each command when prompted; never run deploy, publish, migration or data-changing commands). Record per command: verified yes/no and the one-line outcome (e.g. "41 passed, 2 skipped", "fails: missing env var X"). A failing test suite is a fact to record, not to fix.
 
 ### 5. Confirm intent and facts
-Ask, under `question-protocol.md` (one round, ≤ 5 questions): the inferred product intent (state it, let the owner confirm or correct), the analyst's questions for the owner, and any behaviour in the target areas whose correctness is unclear ("is this current behaviour intended?"). Record answers as `Q-nnn` rows.
+Ask, under `interaction.md` (one round, ≤ 5 questions): the inferred product intent (state it, let the owner confirm or correct), the analyst's questions for the owner, and any behaviour in the target areas whose correctness is unclear ("is this current behaviour intended?"). Record answers as `Q-nnn` rows.
 
 ### 6. Write the baseline
 - `LAB render onboarding … --out docs/lab/00-intake/onboarding.md` — every section from the survey, the verified commands, and the owner's answers. Links to existing docs, never copies.

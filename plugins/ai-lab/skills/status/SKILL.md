@@ -6,6 +6,9 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *)
 
 # AI LAB — status
 
+Rules: `${CLAUDE_PLUGIN_ROOT}/rules/interaction.md` (message header, plain language).
+**`interaction.md` wins** over any step below that asks more questions, raises more objections or runs more rounds than it allows.
+
 Read-only. Never write or edit a file, never change a status, never update `next_action` — even when it is stale.
 
 ## Current state (injected when the skill loaded)

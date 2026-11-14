@@ -15,7 +15,7 @@ last_updated: {{YYYY-MM-DD}}
 {{problem}}
 
 ## Interview log
-<!-- One row per question asked. Rounds follow rules/question-protocol.md. -->
+<!-- One row per question asked. Rounds follow rules/interaction.md. -->
 | Q | Round | Question | Answer | Date |
 |---|---|---|---|---|
 

@@ -7,7 +7,8 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *)
 # AI LAB — define (Phase 2: definition)
 
 `LAB` = `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py` — type it unquoted, exactly as written.
-Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — follow `question-protocol.md`, `failure-behavior.md`, `gate-procedure.md`, `artifact-contract.md` (§8: read with Read/Glob/Grep, edit with Write/Edit, Bash only for `LAB` and `git log`).
+Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — follow `interaction.md`, `failure-behavior.md`, `gate-procedure.md`, `artifact-contract.md` (§8: read with Read/Glob/Grep, edit with Write/Edit, Bash only for `LAB` and `git log`).
+**`interaction.md` wins** over any step below that asks more questions, raises more objections or runs more rounds than it allows.
 
 ## Requires
 | Input | Condition |
@@ -39,7 +40,7 @@ Derive from intake, discovery, challenge, and the GATE-1 conditions:
 Use `LAB next-id <PREFIX> [<PREFIX> …]` (several prefixes in one call) for every new ID. Where information is missing, write `[NEEDS CLARIFICATION: …]` — never a guess.
 
 ### 3. Owner rounds on the brief
-Under `question-protocol.md`, ask only what changes the brief, highest impact first: numeric targets for metrics, the must/should/could cut, scope edges and non-goals, constraint values. Prefer proposing a value with its reasoning and asking the owner to confirm or pick another. Update the brief after every round.
+Under `interaction.md`, ask only what changes the brief, highest impact first: numeric targets for metrics, the must/should/could cut, scope edges and non-goals, constraint values. Prefer proposing a value with its reasoning and asking the owner to confirm or pick another. Update the brief after every round.
 
 ### 4. NFRs (Standard / Full)
 Walk every line of every active profile checklist, plus the universal list (performance, availability, security, privacy, compliance, platform terms, cost, operations, failure modes, data, third-party, accessibility). Each line becomes an `NFR-nnn` row (measurable, with a verification method, citing a G or C), a `RISK-nnn`, or a **Not applicable** line with a reason.

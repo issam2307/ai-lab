@@ -8,7 +8,8 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *) Bash(g
 # AI LAB — start (Phase 0: intake)
 
 `LAB` = `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py` — always type this command unquoted, exactly as written, so its pre-approved permission matches.
-Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — follow `question-protocol.md`, `failure-behavior.md`, `gate-procedure.md`, `artifact-contract.md` (§8: read with Read/Glob/Grep, edit with Write/Edit, Bash only for `LAB` and `git log`).
+Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — follow `interaction.md`, `failure-behavior.md`, `gate-procedure.md`, `artifact-contract.md` (§8: read with Read/Glob/Grep, edit with Write/Edit, Bash only for `LAB` and `git log`).
+**`interaction.md` wins** over any step below that asks more questions, raises more objections or runs more rounds than it allows.
 
 ## Requires
 | Input | Condition |

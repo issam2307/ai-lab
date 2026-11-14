@@ -7,7 +7,8 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *)
 # AI LAB — discover (Phase 1: discovery and challenge)
 
 `LAB` = `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py` — type it unquoted, exactly as written.
-Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — follow `question-protocol.md`, `failure-behavior.md`, `gate-procedure.md`, `artifact-contract.md` (§8: read with Read/Glob/Grep, edit with Write/Edit, Bash only for `LAB` and `git log`).
+Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — follow `interaction.md`, `failure-behavior.md`, `gate-procedure.md`, `artifact-contract.md` (§8: read with Read/Glob/Grep, edit with Write/Edit, Bash only for `LAB` and `git log`).
+**`interaction.md` wins** over any step below that asks more questions, raises more objections or runs more rounds than it allows.
 
 ## Requires
 | Input | Condition |
@@ -29,7 +30,7 @@ Start with `LAB summary` — it shows the state, the last gates and integrity pr
 ### 2. Interview (rounds)
 Build the candidate questions from: the profile discovery prompts, and these universal topics — who has the problem and how badly; what they use today; who pays and how much it is worth; what success looks like in numbers; budget, deadline and platforms already chosen; the owner's available time to run this; what would make the owner stop.
 
-Drop every candidate already answered by the intake, earlier rounds, or the repo. Rank the rest by impact × uncertainty. Ask a round of at most 5 (two `AskUserQuestion` calls if needed), each with a recommended option and a one-line "why it matters", as `question-protocol.md` requires.
+Drop every candidate already answered by the intake, earlier rounds, or the repo. Rank the rest by impact × uncertainty. Ask a round of at most 5 (two `AskUserQuestion` calls if needed), each with a recommended option and a one-line "why it matters", as `interaction.md` requires.
 
 After each round, update `discovery.md` immediately (so an interrupted session can resume):
 - one **Interview log** row per question: `| Q-nnn | <round> | <question> | <answer> | <date> |` (get IDs with `LAB next-id Q`);
@@ -51,7 +52,7 @@ Write its report:
 ### 4. Owner responses
 Present the findings that matter (top assumptions, fatal-flaw candidates, and the verdict) with your recommended response to each — *accept the risk* · *test it first (becomes a kill criterion or an early work item)* · *change the idea* · *disagree (give the reason)*. Collect the responses with `AskUserQuestion`: first one multiSelect per group of ≤ 4 findings, "Which of these do you answer as recommended?" (each option the finding and its recommended response); then ask each finding left unselected, and every *accept the risk*, individually. Then ask the challenger's "Questions for the owner" that are still open, under the question protocol.
 
-Every finding the owner must respond to gets an explicit answer — never record a response, a risk acceptance or a kill criterion by inference (`question-protocol.md` rule 9). Record each response in the **Owner response** column (Standard/Full) or next to the finding (Lite). If the owner changes the idea, update the Problem and the affected assumptions, and invoke the challenger once more on the changed idea.
+Every finding the owner must respond to gets an explicit answer — never record a response, a risk acceptance or a kill criterion by inference (`interaction.md` rule 9). Record each response in the **Owner response** column (Standard/Full) or next to the finding (Lite). If the owner changes the idea, update the Problem and the affected assumptions, and invoke the challenger once more on the changed idea.
 
 Confirm the kill criteria in one multiSelect question (keep / drop each); every kept criterion must be measurable and time-boxed.
 

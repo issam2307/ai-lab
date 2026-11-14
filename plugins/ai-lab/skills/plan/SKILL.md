@@ -7,7 +7,8 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *)
 # AI LAB — plan (Phase 4: planning)
 
 `LAB` = `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py` — type it unquoted, exactly as written.
-Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — follow `sizing.md`, `question-protocol.md`, `failure-behavior.md`, `gate-procedure.md`, `artifact-contract.md` (§8: read with Read/Glob/Grep, edit with Write/Edit, Bash only for `LAB` and `git log`).
+Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — follow `sizing.md`, `interaction.md`, `failure-behavior.md`, `gate-procedure.md`, `artifact-contract.md` (§8: read with Read/Glob/Grep, edit with Write/Edit, Bash only for `LAB` and `git log`).
+**`interaction.md` wins** over any step below that asks more questions, raises more objections or runs more rounds than it allows.
 
 ## Requires
 | Input | Condition |
@@ -50,7 +51,7 @@ If it returns `BLOCKED`, fix what is yours or stop and report.
 `LAB check`. Item errors (sizing S2–S8, links, traces, order, coverage) go back to the planner in **one** `revise` pass listing every error; fix trivial ones (a typo in a link) yourself.
 
 ### 5. Owner review of the backlog
-Show the owner, in ≤ 15 lines: items by wave (ID, title, size, flags), milestones (Full), coverage gaps. Then ask, under `question-protocol.md` (decision questions, recommended option first):
+Show the owner, in ≤ 15 lines: items by wave (ID, title, size, flags), milestones (Full), coverage gaps. Then ask, under `interaction.md` (decision questions, recommended option first):
 - the planner's **Decisions for the owner**;
 - every **coverage gap**: deliver (another item) · defer (`deferred — Q-nnn` in Coverage, plus a `Supersedes:` line in the backlog if the brief had it in scope) · drop through `/ai-lab:change-request`. Deferring an in-scope requirement is the owner's call, never yours.
 - Full tier: the milestone cut, if the planner proposed alternatives.

@@ -7,7 +7,8 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *)
 # AI LAB — design (Phase 3: design)
 
 `LAB` = `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py` — type it unquoted, exactly as written.
-Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — follow `question-protocol.md`, `failure-behavior.md`, `gate-procedure.md`, `artifact-contract.md` (§8: read with Read/Glob/Grep, edit with Write/Edit, Bash only for `LAB` and `git log`).
+Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — follow `interaction.md`, `failure-behavior.md`, `gate-procedure.md`, `artifact-contract.md` (§8: read with Read/Glob/Grep, edit with Write/Edit, Bash only for `LAB` and `git log`).
+**`interaction.md` wins** over any step below that asks more questions, raises more objections or runs more rounds than it allows.
 
 ## Requires
 | Input | Condition |
@@ -27,7 +28,7 @@ Start with `LAB summary`. Read the artifacts you need with Read — never list o
 Render the missing files for this tier: `LAB render design --tier <tier> --profiles <list> --out docs/lab/03-design/design.md`, likewise `ux` and `threat-model` when required. If drafts exist, read them and resume at the first incomplete step; tell the owner where you resume.
 
 ### 2. Design inputs the artifacts do not answer
-Before the architect runs, check whether the brief, NFRs, constraints and discovery answers already fix the things a design hinges on: hosting/runtime, languages and frameworks the owner can maintain, data store, paid services allowed, who operates it. **State what you infer** (with its source) and ask only what is genuinely open and would change the design — at most one round of ≤ 5 questions, decision questions with a recommended option (`question-protocol.md`). Record answers as `Q-nnn` rows in the **Open design questions** section of `design.md`, with the date.
+Before the architect runs, check whether the brief, NFRs, constraints and discovery answers already fix the things a design hinges on: hosting/runtime, languages and frameworks the owner can maintain, data store, paid services allowed, who operates it. **State what you infer** (with its source) and ask only what is genuinely open and would change the design — at most one round of ≤ 5 questions, decision questions with a recommended option (`interaction.md`). Record answers as `Q-nnn` rows in the **Open design questions** section of `design.md`, with the date.
 
 ### 3. Draft (architect, pass 1)
 Invoke **`ai-lab:solution-architect`** (Agent tool, `subagent_type: "ai-lab:solution-architect"`) with:

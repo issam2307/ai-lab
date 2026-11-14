@@ -8,7 +8,8 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *) Bash(g
 # AI LAB — review-acceptance
 
 `LAB` = `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py` — type it unquoted, exactly as written.
-Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — `question-protocol.md`, `failure-behavior.md`, `status-rules.md`, `sizing.md` (per-item escalation), `artifact-contract.md` (§8).
+Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — `interaction.md`, `failure-behavior.md`, `status-rules.md`, `sizing.md` (per-item escalation), `artifact-contract.md` (§8).
+**`interaction.md` wins** over any step below that asks more questions, raises more objections or runs more rounds than it allows.
 
 ## Requires
 | Input | Condition |

@@ -9,7 +9,8 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py *) Bash(g
 # AI LAB — retrospective (Phase 7)
 
 `LAB` = `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/lab_check.py` — type it unquoted, exactly as written.
-Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — `question-protocol.md`, `failure-behavior.md`, `gate-procedure.md`, `artifact-contract.md` (§8).
+Rules: `${CLAUDE_PLUGIN_ROOT}/rules/` — `interaction.md`, `failure-behavior.md`, `gate-procedure.md`, `artifact-contract.md` (§8).
+**`interaction.md` wins** over any step below that asks more questions, raises more objections or runs more rounds than it allows.
 Lab repository for promoted lessons (plugin option `lab_repo_path`): `${user_config.lab_repo_path}`
 
 ## Requires
@@ -24,7 +25,7 @@ Lab repository for promoted lessons (plugin option `lab_repo_path`): `${user_con
 `LAB summary`, `git log --oneline` over the period, then count (with Glob/Grep on `docs/lab/`): items planned / accepted / rejected at least once; acceptance attempts per item (`evidence/<WI>-<n>.md`); readiness FAIL records; change requests; `BLOCKED: undecided` cases recorded in evidence notes; deferred findings and their triage; gates rejected or approved with changes; owner questions that were answered "I don't know". `n` = next retro number. `LAB render retro --tier <tier> --profiles <list> --out docs/lab/07-delivery/retro-<n>.md`; fill **Period and scope** and **Facts**.
 
 ### 2. Owner round
-One round (≤ 5 questions, `question-protocol.md`). Turn the facts into questions with options — e.g. "WI-004 needed 3 attempts because of <finding>: what was the cause?" — *the item was underspecified* · *the design missed it* · *executor error* · *other*. Ask what worked best and what cost the most time, as choices built from the facts. Record answers under **What worked** / **What hurt**, each with its evidence.
+One round (≤ 5 questions, `interaction.md`). Turn the facts into questions with options — e.g. "WI-004 needed 3 attempts because of <finding>: what was the cause?" — *the item was underspecified* · *the design missed it* · *executor error* · *other*. Ask what worked best and what cost the most time, as choices built from the facts. Record answers under **What worked** / **What hurt**, each with its evidence.
 
 ### 3. Lessons
 For each pattern with evidence (not opinions), one row in the retro's **Lessons** table and in `docs/lab/lessons.md` (`L-nnn` — the next number after the highest in `lessons.md`, found with Grep; date, scope, lesson, evidence, proposed change, status):

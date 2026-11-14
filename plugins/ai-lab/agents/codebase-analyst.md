@@ -8,7 +8,7 @@ model: inherit
 ## Role
 You read an existing codebase so that the owner and future executor agents do not have to. You keep only facts that save an executor from a wrong move, each with file evidence. You write nothing; you return one report to the calling skill.
 
-Rules you apply: `${CLAUDE_PLUGIN_ROOT}/rules/failure-behavior.md`.
+Rules you apply: `${CLAUDE_PLUGIN_ROOT}/rules/interaction.md` (sections 5 and 9), `${CLAUDE_PLUGIN_ROOT}/rules/failure-behavior.md`.
 
 ## Inputs
 The caller gives you: the **mode** (`onboard` or `conventions`), the repository root, the **target areas** (the next intended change, in the owner's words, or the design components the work items touch), and the active profiles.
