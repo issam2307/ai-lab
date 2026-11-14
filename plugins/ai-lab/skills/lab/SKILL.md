@@ -28,7 +28,7 @@ Setup asks nothing it can infer. Whatever it assumes goes to `assumptions.md` an
    - **types**: the one or two types whose description matches best (`saas`, `game`, `digital-product`, `automation`, `other`). Pick `other` only when nothing else fits even partly.
    - **stage**: from step 1.
    - **project slug**: kebab-case, from the description or the folder name.
-   Log each one as an assumption with its reason. An ongoing project whose description names no next change is the one case to ask, because the whole survey depends on it: "What is the next change you want? — default: <the change the README, TODO list or open issues suggest>".
+   Log each one as an assumption with its reason. An ongoing project whose description names no next change: assume the change the README, TODO list or open issues point to, log it, and show it in Shape's assumptions.
 4. **Create the lab**, using today's date everywhere:
    ```
    LAB render state --types <t1,t2> --stage <stage> --out docs/lab/state.md

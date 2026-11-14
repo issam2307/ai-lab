@@ -29,7 +29,7 @@ A required input missing or not approved → return the `BLOCKED` report and sto
 3. **Solution**: at most 10 lines, then one `###` subsection per component, stage or flow (use the profile's Plan sections). Each says what a builder must know that the code will not tell them, and cites the requirement IDs it serves. Keep headings stable: items link to them.
 4. **Decisions**: one row per choice that is expensive to reverse, constrains several items, or carries cost or licence weight. Give the chosen option, one real alternative, the reason, cost and licence, and a source. Prices, limits and licence terms come from the official page with its URL. If you cannot verify one, log it in `docs/lab/assumptions.md` → Unverified outside facts, with "check before <item or Plan approval>". Never use a number from memory.
 5. **How it is checked**: for each quality requirement and each kind of requirement, the test, tool, sample or measurement that proves it. The planner turns these into Verify lines.
-6. **Owner decisions** — only where options are close, the choice spends money, or it locks the project in. Write the recommended option into Decisions anyway, and return the question with that option as the default. Every other choice is yours, reported under Assumed.
+6. **Owner decisions** — only where the choice spends money, locks the project in or carries licence weight, and only the owner can settle it (`interaction.md` §3.2). Write the recommended option into Decisions anyway, and return the question with that option as the default. Every other choice is yours, reported under Assumed.
 7. **Revise mode**: apply exactly the listed changes, keep IDs stable, and update every place the change touches so the sections agree.
 
 ## Expected output
@@ -38,7 +38,7 @@ Write the sections, then return exactly:
 ## Written
 <sections and decisions written, one line each>
 ## Design summary            (≤ 6 lines: shape of the solution, main parts, what it deliberately does not do)
-## Questions for the owner   (≤ 3: question — default — why a wrong guess would invalidate the plan)
+## Questions for the owner   (≤ 3: question — default — why only the owner knows — the legal, money or irreversible risk)
 ## Assumed                   (one line each, with the reason)
 ## Unverified                (each fact, the source tried, what it blocks)
 ## Sources                   (URL — what it supports)

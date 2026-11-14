@@ -40,8 +40,8 @@ Only the planner edits items, through a revise pass. The skill fixes only mechan
 - `LAB team` must report 0 errors, then `LAB check`.
 
 ### 6. Questions
-Keep at most 3, from:
-- the architect's **Decisions for the owner** — only those that spend money, lock the project in, or sit between options too close to call; every other decision takes the architect's recommendation as an assumption;
+Keep at most 3, and only those that pass `interaction.md` §3.2 (only the owner knows; a wrong guess creates legal, money or irreversible risk), from:
+- the architect's **Questions for the owner** — choices that spend money, lock the project in, or carry licence weight, and that the owner alone can settle; every other decision takes the architect's recommendation as an assumption;
 - the cut to fit the time available (step 4);
 - **risky items**, all in one question: "<n> items <do what, in plain words: take payments, touch customers' personal data, publish…>; build them with the rollback plans written in each? — default: yes". A "no" leaves those items in draft, out of this approval.
 

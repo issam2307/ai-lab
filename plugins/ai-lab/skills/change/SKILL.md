@@ -34,7 +34,7 @@ Invoke `lab:challenger` (foreground):
 > Mode: change. Files: docs/lab/changes/CR-nnn-<slug>.md and the files it touches, docs/lab/assumptions.md, docs/lab/challenges.md. Types: <list>. Stage: <stage>. Return your report in your fixed output format.
 
 ### 5. Message
-Follow `step-procedure.md` steps 3–5. Summary: what changes, which files and items, the cost in hours, what happens to work in progress. Questions, at most 3: only those whose wrong guess would make the change wrong. Closing: `Reply "ok" to accept the defaults, apply the fixes and make this change.` Add `Reply "drop" to cancel it.`
+Follow `step-procedure.md` steps 3–5. Summary: what changes, which files and items, the cost in hours, what happens to work in progress. Questions, at most 3, only those that pass `interaction.md` §3.2. Closing: `Reply "ok" to accept the defaults, apply the fixes and make this change.` Add `Reply "drop" to cancel it.`
 
 ### 6. Apply
 - "drop" → `LAB set docs/lab/changes/CR-nnn-<slug>.md status=superseded`; nothing else changes.

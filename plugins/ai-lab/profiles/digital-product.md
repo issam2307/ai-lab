@@ -14,7 +14,7 @@ verification_types: [qa-checklist, format-validation, manual-check]
 Products made as files and sold or given away: printables, templates and presets, e-books and print-on-demand books, designs for printed goods, courses and content packs. Sold through marketplaces, an own store, or licensing deals.
 
 ## Shape prompts
-Sources of assumptions. Ask one only when a wrong guess would invalidate the brief.
+Sources of assumptions, answered from the description, the repository or a lookup. Never asked as a list: only the questions of `rules/interaction.md` §3 reach the owner.
 - Who buys it, through which channels, at what price? Which channel matters most?
 - What does the buyer do with it in the first 10 minutes, and which tool or device do they need?
 - Formats, sizes and variants per product and per channel? How many products in the first version?

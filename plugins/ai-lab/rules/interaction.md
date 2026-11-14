@@ -43,10 +43,18 @@ Reply "ok" to accept the defaults, apply the fixes and approve this step.
 ## 3. Questions
 
 1. **At most 3 questions per step**, counted over the whole step, all in one message, each with a proposed default and its reason in one line.
-2. **Ask only when a wrong guess would invalidate the whole step.** Everything else is an assumption (rule 4).
-3. **"ok" accepts every default.** "I don't know" on a question also takes the default, logged as an assumption.
-4. A later message in the same step (after the owner corrects something) only confirms what changed. It asks a new question only if the correction made a guess that would invalidate the step — and the step total still stays at 3.
-5. Silence, or a reply about something else, is never an answer. "ok" is.
+2. **Ask only when both hold:**
+   - **the owner alone knows the answer** — it is not in the description, the repository or an earlier answer, and it cannot be looked up; and
+   - **a wrong guess creates legal, money or irreversible risk** — a licence or rights problem, a legal duty, money spent or lost, data lost, or something that cannot be undone.
+   Never ask what can be inferred or looked up: infer it, or look it up (rule 4.4). Everything else is an assumption (rule 4).
+3. **Shape always asks two questions first**, and they count toward the 3:
+   - **(a) Existing material:** what existing material goes into the product — content, data, code, images or other assets, accounts — and who owns each piece, including anything made by someone else.
+   - **(b) Stop rule:** what would make the owner stop (for an ongoing project: drop or roll back this change).
+   When the description already answers one, that answer is its default. The owner's answer to (b) is written as a stop-if sign in their own words.
+4. **The one exception:** when there is no description at all, setup asks for it in one free-text question. It counts toward Shape's 3.
+5. **"ok" accepts every default.** "I don't know" also takes the default, logged as an assumption.
+6. A later message in the same step (after the owner corrects something) only confirms what changed. It asks a new question only if the correction raises one that passes rule 2 — and the step total still stays at 3.
+7. Silence, or a reply about something else, is never an answer. "ok" is.
 
 ## 4. Assumptions
 
@@ -96,7 +104,7 @@ No IDs and no method words in messages. IDs (`R-004`, `WI-003`) stay inside the 
 Agents never talk to the owner. They return to the calling skill, in these formats:
 - objections: `[severity] problem. Puts X at risk. Fix: Y.` — ranked, the 3 most severe first, the rest under "More";
 - assumptions they made: one line each, with the reason;
-- at most 3 candidate questions, each with a default and the reason it would invalidate the step.
+- at most 3 candidate questions, each with a default, that pass §3.2: why only the owner knows, and the legal, money or irreversible risk of a wrong guess.
 
 The skill merges what every agent returned and keeps the 3 questions and 3 objections that matter most across all of them.
 

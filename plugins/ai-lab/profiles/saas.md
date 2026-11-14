@@ -14,7 +14,7 @@ verification_types: [unit-test, integration-test, end-to-end-test, manual-check]
 Web applications, subscription products, internal tools with accounts, public or private APIs.
 
 ## Shape prompts
-Sources of assumptions. Ask one only when a wrong guess would invalidate the brief.
+Sources of assumptions, answered from the description, the repository or a lookup. Never asked as a list: only the questions of `rules/interaction.md` §3 reach the owner.
 - Who pays, who uses, who administers? Is that one account or several?
 - What tool, spreadsheet or habit does it replace, and what does switching cost the customer?
 - How do people sign in (own accounts, single sign-on, social)? Which roles exist?

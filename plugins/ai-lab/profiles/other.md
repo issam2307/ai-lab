@@ -14,7 +14,7 @@ verification_types: [unit-test, integration-test, manual-check]
 Anything that is not a SaaS, a game, a digital product or an automation: a command-line tool, a library, a browser extension, a desktop or mobile app without accounts, a website, an internal script. If the project mixes types, pick this one only when no other type fits even partly.
 
 ## Shape prompts
-Sources of assumptions. Ask one only when a wrong guess would invalidate the brief.
+Sources of assumptions, answered from the description, the repository or a lookup. Never asked as a list: only the questions of `rules/interaction.md` §3 reach the owner.
 - Who uses it, for what, and what do they use today?
 - Where does it run (device, operating system, browser, server)?
 - How is it distributed: a store, a package registry, a download, internal only?

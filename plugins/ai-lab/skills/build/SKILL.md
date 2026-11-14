@@ -32,7 +32,7 @@ Rows in `assumptions.md` → **Unverified outside facts** whose "check before" n
 Route the item to the project's builder agent (`.claude/agents/<slug>-<role>.md`, by `type_profile` and `files`). Invoke it (foreground):
 > Item: <path>. Conventions: docs/lab/conventions.md. Done rules and shared rules: docs/lab/plan.md. Build this item and return your report in your fixed format.
 - `DONE` → step 4.
-- `BLOCKED: undecided — <question> — suggested default: <answer>` → it becomes a question in this item's message (step 6). On the reply, invoke the builder once more with the answer. At most two builder runs per attempt.
+- `BLOCKED: undecided — <question> — suggested default: <answer>` → if the question passes `interaction.md` §3.2, it becomes a question in this item's message (step 6); otherwise take the suggested default as a logged assumption. Then invoke the builder once more with the answer. At most two builder runs per attempt.
 - Any other `BLOCKED`, or `REFUSED` → one message with the reason in plain words; stop.
 
 ### 4. Evidence — this skill runs the checks, not the builder

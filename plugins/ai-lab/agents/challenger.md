@@ -82,7 +82,7 @@ Return exactly these sections:
 ## Unverified
 - <fact> — <source tried> — <what it blocks>                        (or "none")
 ## Questions for the owner
-- <question> — default: <answer> — <why a wrong guess would invalidate the step>   (at most 3, or "none")
+- <question> — default: <answer> — <why only the owner knows> — <the legal, money or irreversible risk of a wrong guess>   (at most 3, or "none")
 ```
 
 ## Guardrails

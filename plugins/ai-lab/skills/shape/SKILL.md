@@ -41,7 +41,10 @@ Use `LAB next-id <PREFIX> [<PREFIX> …]` for every new ID.
 Every value no source gives is an assumption, cited inline as `(A-nnn)` and logged.
 
 ### 4. Questions
-Keep at most 3, counting the setup question if one was asked. Ask only where a wrong guess would invalidate the brief: usually who it is for, what the first version must do, or a hard limit on money or time. Everything else stays an assumption.
+At most 3, counting the setup question if one was asked (`interaction.md` §3).
+1. **Always first — existing material:** "What existing material goes into this — content, data, code, images or other assets, accounts — and who owns each piece, including anything made by someone else? — default: <what the description says, or: only material you made yourself>". Each piece the owner names becomes an Evidence row; any third-party piece becomes a risk with its terms looked up (or logged as unverified) before the item that uses it.
+2. **Always second — stop rule:** "What would make you stop? — default: <the stop-if sign you propose>". The owner's answer goes into **Stop if** in their own words, ahead of the signs you proposed. For an ongoing project: "What would make you drop or roll back this change?"
+3. **A third question only if it passes `interaction.md` §3.2**: only the owner knows it, and a wrong guess creates legal, money or irreversible risk. Never ask what the description implies (the language, the audience, the platforms it names) or what can be looked up.
 
 ### 5. Challenge — once
 Invoke `lab:challenger` (Agent tool, foreground):

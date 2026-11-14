@@ -18,7 +18,7 @@ Anything that runs work without a person doing each step:
 What they share: they act on their own, failures are silent unless designed otherwise, cost and time grow with volume, and inputs and outputs carry rights.
 
 ## Shape prompts
-Sources of assumptions. Ask one only when a wrong guess would invalidate the brief.
+Sources of assumptions, answered from the description, the repository or a lookup. Never asked as a list: only the questions of `rules/interaction.md` §3 reach the owner.
 - Which steps run today, by whom, how often, and how long each takes?
 - What goes in and what comes out (type, format, volume per day or month)? Who judges whether an output is good, and how?
 - Which steps must stay approved by a person (publishing, prices, refunds, messages to customers)?

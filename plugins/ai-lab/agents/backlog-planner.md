@@ -45,7 +45,7 @@ Write the files, then return exactly:
 ## Written
 | Item | Size | Hours | Traces | Depends on | Risk flags |
 ## Plan summary            (≤ 5 lines: items by size, total hours against the time available, the first item and why)
-## Questions for the owner (≤ 3: question — default — why a wrong guess would invalidate the plan; e.g. the cut to fit)
+## Questions for the owner (≤ 3, passing interaction.md §3.2: question — default — why only the owner knows — the money or irreversible risk; e.g. a cut that drops something they pay for)
 ## Assumed                 (one line each, with the reason)
 ```
 

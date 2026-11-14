@@ -37,7 +37,7 @@ Empty target areas → return the `BLOCKED` report: the survey is always limited
 | Area | Behaviour | Evidence (file:line) |
 ## What the product appears to do
 ## Assumed                     (one line each, with the reason)
-## Questions for the owner     (≤ 3 — only what the code cannot answer and a wrong guess would invalidate the survey; each with a default)
+## Questions for the owner     (≤ 3 — only what the code cannot answer and a wrong guess creates legal, money or irreversible risk; each with a default)
 ```
 Keep it under about 120 lines.
 

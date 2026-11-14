@@ -14,7 +14,7 @@ verification_types: [unit-test, automated-play-test, performance-check, playtest
 Video games of any size: web, mobile, PC or console; premium, free-to-play or ad-supported; single or multiplayer.
 
 ## Shape prompts
-Sources of assumptions. Ask one only when a wrong guess would invalidate the brief.
+Sources of assumptions, answered from the description, the repository or a lookup. Never asked as a list: only the questions of `rules/interaction.md` §3 reach the owner.
 - What is the core loop the player repeats, in one sentence? What makes it fun in the first 5 minutes?
 - Which platforms and stores at launch? Which engine or framework?
 - How does it make money: paid, in-app purchases, ads, subscriptions, none?
