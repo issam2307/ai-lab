@@ -59,7 +59,7 @@ Reply "ok" to accept the defaults, apply the fixes and approve this step.
 
 1. **One challenge per step**: the `challenger` agent runs once (the build step: the acceptance check, once per item).
 2. **At most 3 objections shown**, ranked by severity (`high`, `medium`, `low`). Each one is one or two plain sentences: the problem, what it puts at risk, a suggested fix.
-3. **Nothing is dropped.** Further findings are written to `docs/lab/challenges.md` and shown as `+N more logged in docs/lab/challenges.md`. If together they mean the step itself is wrong, objection 1 says so.
+3. **Nothing is dropped.** Further findings are written to `docs/lab/challenges.md` (status `logged`) and shown as `+N more logged in docs/lab/challenges.md`. The owner can ask to see them at any time. If together they mean the step itself is wrong, objection 1 says so.
 4. **The default answer to an objection is its suggested fix.** "ok" applies the fixes.
 5. **"noted, continue"** is logged in `docs/lab/challenges.md` with the owner's words and the flow moves on. No agent raises that point again, in any later step.
 6. A check that later fails because of a noted point is still reported, once, as a result: "the check for X failed — this is the point you noted in Shape." It is never argued again.

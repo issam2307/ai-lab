@@ -2,6 +2,37 @@
 
 All notable changes to AI LAB. Versions follow `plugins/ai-lab/.claude-plugin/plugin.json`; installed copies update only when that version changes. Artifact-format changes carry a **Migration** section.
 
+## [0.2.0] — unreleased
+
+A usability rework from [AUDIT.md](AUDIT.md): the same rigour in the files, far fewer questions in the conversation. Quick mode only; deep mode is deferred ([docs/deferred.md](docs/deferred.md)).
+
+### Changed
+- **One interaction rule file** (`rules/interaction.md`), loaded by every skill and agent:
+  - every message starts with `Step <n> of 4 · <step> · Deciding: …`;
+  - at most 3 questions per step, asked together, each with a default; "ok" accepts them all;
+  - missing information becomes an assumption logged in `docs/lab/assumptions.md`;
+  - outside facts (prices, laws, licence and platform terms, API limits) are looked up or logged as unverified, never assumed;
+  - one challenge per step, with at most 3 ranked objections; the rest are logged, never dropped;
+  - "noted, continue" closes a point for good;
+  - the default for anything that cannot be taken back is "no";
+  - plain words, and no IDs in messages.
+  It replaces `question-protocol.md`, including the question budgets, round limits and one-answer-per-finding rule.
+- **13 commands become 5**:
+  - `/lab` replaces start, status and onboard;
+  - `/lab:shape` replaces discover and define;
+  - `/lab:plan` replaces design, plan, check-readiness and generate-team;
+  - `/lab:build` replaces the generated `/<project>-deliver` skill and review-acceptance, and ends with Ship (release-readiness and a short retrospective);
+  - `/lab:change` replaces change-request.
+- **7 agents become 5.** `challenger` merges idea-challenger, gap-auditor and readiness-reviewer, and runs once per step with no second pass. `solution-architect`, `backlog-planner`, `acceptance-reviewer` and `codebase-analyst` stay, rewired to the new files.
+- **Project profile** = type (`saas`, `game`, `digital-product`, `automation`, `other`; one or two) + stage (`new`, `ongoing`), set by `/lab`. It replaces profiles + tiers + greenfield/brownfield. The `processing-pipeline` profile is folded into `automation`. `game` and `other` are new.
+- **Files**: `brief.md` · `plan.md` (solution, decisions, done rules, shared rules, item order with hours, coverage) · `items/` · `evidence/` (checks run and the acceptance verdict, in one record) · `assumptions.md` · `challenges.md` · `changes/` · `release-<v>.md`. Gate summaries, review records, discovery, challenge, NFR, risks, design, UX, threat-model, ADR, quality and backlog files are gone. `rules/step-procedure.md` and `rules/steps.json` replace `gate-procedure.md` and `tiers.json`.
+- The plugin is renamed `ai-lab` → `lab` (the marketplace keeps its name `ai-lab`).
+
+### Migration
+- Reinstall: `claude plugin uninstall ai-lab@ai-lab --scope project`, then `claude plugin install lab@ai-lab --scope project`.
+- A 0.1 lab (`docs/lab/` with `00-intake/` … `07-delivery/`) is not converted automatically. Finish it with 0.1.1, or start a new lab with `/lab` on the next change (stage `ongoing`).
+- Delete the old generated `/<project>-deliver` skill; `/lab:plan` regenerates the builder agents.
+
 ## [0.1.1] — 2026-10-17
 
 Fixes from two more dry-runs: a Standard local multi-stage pipeline (`tests/fixtures/pipeline-standard`) and the Full SaaS plan (`saas-full`). No artifact-format change; no migration.

@@ -4,7 +4,7 @@ How every step (Shape, Plan, Ship, a change) ends. Build ends each item the same
 
 1. **Check.** `LAB check`. Fix every error in the files this step owns. An error in an approved file of an earlier step goes into the objections as a fix (step 6).
 2. **Challenge once.** Invoke `lab:challenger` (Agent tool, foreground) with the mode for this step (`rules/steps.json` → `challenge`), the files, the types and the stage. It reads `docs/lab/challenges.md` and never repeats a point already logged as noted or fixed. There is no second pass.
-3. **Log.** Write every objection the challenger returned to `docs/lab/challenges.md`: the 3 it ranked first, plus all of "More", each with status `open`. Write the assumptions every agent made to `docs/lab/assumptions.md`.
+3. **Log.** Write every objection the challenger returned to `docs/lab/challenges.md`: the 3 shown, with status `open`, and every row of "More", with status `logged` (not shown, not fixed by "ok"; the owner can ask to see them). Write the assumptions every agent made, and the challenger's **Unverified** facts, to `docs/lab/assumptions.md`. In Shape, add the challenger's **Evidence found** rows to the brief's Evidence.
 4. **Choose what to show.** Take the questions from this step and from every agent, and keep at most 3 in total: those where a wrong guess would invalidate the step (`interaction.md` §3). Every other candidate becomes a logged assumption. Show at most 3 objections, in the challenger's order, with `+N more logged in docs/lab/challenges.md` for the rest.
 5. **Message.** Send one message in the layout of `interaction.md` §2, ending with: `Reply "ok" to accept the defaults, apply the fixes and approve <the step's files, in plain words>.` End the turn.
 6. **Apply the reply.**
