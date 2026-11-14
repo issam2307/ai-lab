@@ -24,6 +24,10 @@ WI1 = f"{LAB}/items/WI-001-read-paid-orders.md"
 WI2 = f"{LAB}/items/WI-002-send-confirmations-once.md"
 
 
+sys.path.insert(0, str(REPO / "tests" / "dryrun"))
+import headers  # noqa: E402  the step-header rule, shared with drive.py
+
+
 def run(cwd, *args):
     p = subprocess.run([sys.executable, str(SCRIPT), *args], cwd=cwd, capture_output=True, text=True)
     return p.returncode, p.stdout, p.stderr
@@ -447,6 +451,42 @@ class PluginStructure(unittest.TestCase):
         for p in self.SKILLS:
             text = p.read_text()
             self.assertNotRegex(text, r"(?<!Never use the )`AskUserQuestion`", p)
+
+
+class StepHeader(unittest.TestCase):
+    """rules/interaction.md §1: every message starts with the step header, nothing before it."""
+
+    def test_valid_headers(self):
+        for h in ("Step 1 of 4 · Shape · Deciding: what the first version builds",
+                  "Step 3 of 4 · Build · Item 2 of 7: Send confirmations once · Deciding: accept it or not",
+                  "Step 2 of 4 · Plan · Change: six hours a week · Deciding: whether to approve the change",
+                  "Step 3 of 4 · Build · Deciding: nothing — stopped before building, as you asked"):
+            self.assertIsNone(headers.header_problem(h + "\n\nbody"), h)
+
+    def test_broken_headers(self):
+        cases = {"Done. Sending the message now.\n\nStep 2 of 4 · Plan · Deciding: x": "text before the header",
+                 "The plan is approved.\n\nWhat was approved: …": "no header",
+                 "Step 2 of 4 · Plan · Approved": "malformed header",
+                 "Step 2 of 4 · Shape · Deciding: x": "step 2 is Plan",
+                 "": "empty message"}
+        for msg, why in cases.items():
+            self.assertIn(why, headers.header_problem(msg) or "", msg)
+
+    def test_saved_dry_runs(self):
+        fx = REPO / "tests" / "fixtures"
+        self.assertEqual(headers.check_log(fx / "comfy-standard-0.2" / "dryrun-log.md"), [])
+        # REPORT-2 point 5: the two Plan replies of this run broke the rule; the detector must see both.
+        self.assertEqual([n for n, _ in headers.check_log(fx / "pipeline-standard-0.2-r2" / "dryrun-log.md")], [3, 4])
+
+    def test_every_sample_message_in_the_plugin_starts_with_a_header(self):
+        files = sorted((PLUGIN / "skills").glob("*/SKILL.md")) + [PLUGIN / "rules" / "interaction.md"]
+        seen = 0
+        for p in files:
+            for block in re.findall(r"```[a-z]*\n(.*?)```", p.read_text(), re.S):
+                if block.lstrip().startswith("Step "):
+                    seen += 1
+                    self.assertIsNone(headers.header_problem(block.replace("<n>", "1").replace("<step name>", "Shape")), f"{p}: {block[:80]}")
+        self.assertGreater(seen, 0)
 
 
 if __name__ == "__main__":

@@ -17,6 +17,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from headers import header_problem  # noqa: E402
+
 PLUGIN = Path(__file__).resolve().parents[2] / "plugins" / "ai-lab"
 ALLOWED = ["Skill", "Agent", "WebSearch", "WebFetch", "Read", "Glob", "Grep",
            "Bash(python3:*)", "Bash(git log:*)", "Bash(git rev-parse:*)", "Bash(ls:*)",
@@ -100,12 +103,17 @@ def main():
         if denials:
             log.write("### Permission denials\n\n" + "\n".join(f"- {d.get('tool_name')}: {json.dumps(d.get('tool_input'))[:200]}" for d in denials) + "\n\n")
         log.write("### Reply\n\n" + final.strip() + "\n")
+        bad_header = header_problem(final)
+        if bad_header:
+            log.write(f"\n_HEADER RULE BROKEN: {bad_header}_\n")
         tok = {k: usage.get(k, 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")}
         log.write(f"\n_session {session} · turn ${turn:.2f} · cost ${cost:.2f} · exit {proc.returncode}_\n")
         log.write(f"_time {duration_ms / 1000:.0f} s · tokens in {tok['input_tokens']} · cache write {tok['cache_creation_input_tokens']} "
                   f"· cache read {tok['cache_read_input_tokens']} · out {tok['output_tokens']}_\n")
 
     print(final)
+    if header_problem(final):
+        print(f"\n[WARNING header rule broken: {header_problem(final)}]")
     print(f"\n[session={session} turn_cost=${turn:.2f} session_cost=${cost:.2f} exit={proc.returncode} calls={len(calls)} denials={len(denials)}]")
     if proc.returncode != 0:
         print(proc.stderr[-2000:], file=sys.stderr)

@@ -12,6 +12,8 @@ The first line of every message to the owner:
 Step <n> of 4 · <step name> · Deciding: <what the owner decides in this message>
 ```
 
+- **Nothing comes before it**: no status sentence ("The plan is written…", "I'm sending the message now"), no greeting, no heading. Progress notes belong after the header, in the "what was done" lines.
+- It holds for every message, including the one after an approval and the one that ends the session. When the owner has nothing to decide, write `Deciding: nothing — <why>` (for example `Deciding: nothing — stopped before building, as you asked`).
 - Steps: **1 Shape** (what to build first and whether it is worth it) · **2 Plan** (how, and in which pieces) · **3 Build** (one piece at a time) · **4 Ship** (release).
 - Building adds the item: `Step 3 of 4 · Build · Item 2 of 7: <item title> · Deciding: …`
 - A change to something already approved keeps the step it happens in: `Step 3 of 4 · Change: <what changes, in 5 words> · Deciding: …`
