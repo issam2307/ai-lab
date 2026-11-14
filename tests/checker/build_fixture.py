@@ -267,14 +267,14 @@ def main():
     sub("state.md", '"{{command — reason}}"', '"/lab:shape — write the brief"')
     for f in ("state", "assumptions", "challenges", "deferred", "lessons"):
         sub(f"{f}.md", "{{project name}}", "Order mailer")
-    sub("assumptions.md", "|---|---|---|---|---|---|\n",
-        "|---|---|---|---|---|---|\n"
-        "| A-001 | 1-shape | Type automation, stage new | The description is an unattended job; no code exists | Shape's first message | confirmed |\n"
-        "| A-002 | 1-shape | About 40 orders a day | The description says \"a few dozen a day\" | Count last month's orders | open |\n")
+    sub("assumptions.md", "|---|---|---|---|---|---|---|\n",
+        "|---|---|---|---|---|---|---|\n"
+        "| A-001 | 1-shape | Type automation, stage new | The description is an unattended job; no code exists | Shape's first message | medium | confirmed |\n"
+        "| A-002 | 1-shape | About 40 orders a day | The description says \"a few dozen a day\" | Count last month's orders | low | open |\n")
     p = LAB / "assumptions.md"
     s = p.read_text(encoding="utf-8")
     p.write_text(s.rstrip("\n") + "\n| A-003 | 1-shape | The mail service's free tier allows 100 messages a day "
-                 "| Its pricing page (timed out) | WI-002 | unverified |\n", encoding="utf-8")
+                 "| Its pricing page (timed out) | WI-002 | high | unverified |\n", encoding="utf-8")
     p = LAB / "challenges.md"
     p.write_text(p.read_text(encoding="utf-8").rstrip("\n") + "\n"
                  "| O-001 | 1-shape | high | A confirmation for an unpaid order reaches the customer. Puts trust at risk. "

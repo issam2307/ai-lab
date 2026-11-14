@@ -747,6 +747,8 @@ class Lab:
             if len(cells) >= 6 and cells[0] and not cells[0].startswith("{{"):
                 if cells[-1].lower() not in ASSUMPTION_STATUSES:
                     self.add("warning", d, "log", f"assumption status '{cells[-1]}' must be one of {ASSUMPTION_STATUSES}", i)
+                if len(cells) >= 7 and cells[-2].lower() not in ("high", "medium", "low"):
+                    self.add("warning", d, "log", f"harm if wrong '{cells[-2]}' must be high, medium or low", i)
 
     def unverified(self):
         """(id, fact, check-before) rows of assumptions.md still unverified."""

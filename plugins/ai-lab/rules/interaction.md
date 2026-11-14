@@ -26,7 +26,7 @@ Step 2 of 4 · Plan · Deciding: what the first version builds
 
 <What was done, in at most 5 short lines.>
 
-Assumed (logged in docs/lab/assumptions.md):
+Assumed — the 3 that would do most harm if wrong (all in docs/lab/assumptions.md):
   1. <assumption> — <why it is reasonable>
 Questions — reply "ok" to accept every default:
   1. <plain question> — default: <answer>, because <one line>
@@ -36,7 +36,7 @@ Objections — reply "noted, continue" to any:
 Reply "ok" to accept the defaults, apply the fixes and approve this step.
 ```
 
-- Show at most 5 assumptions; more → `+N more in docs/lab/assumptions.md`.
+- Show exactly the **3 assumptions that would cause the most harm if wrong**, ranked like objections (§5.2): those whose failure means data loss, irreversible harm, legal or licence exposure or loss of money first, then the rest by how much work they would undo. The others stay in the log: `+N more in docs/lab/assumptions.md`.
 - The owner may answer by number: `2: no, monthly` or `1: noted, continue`. Everything not answered takes its default.
 - Ask in plain text and end the turn. Never use the `AskUserQuestion` tool: the owner must be able to reply "ok".
 
@@ -60,7 +60,7 @@ Reply "ok" to accept the defaults, apply the fixes and approve this step.
 
 1. When information is missing, make a reasonable assumption, write it in `docs/lab/assumptions.md` (what, why it is reasonable, the step, how it could be checked) and continue.
 2. Prefer what the project already shows (the description, the repo, earlier answers, the profile) over a generic default.
-3. Show the assumptions in the message. The owner corrects one by replying; nothing else is needed.
+3. Give each one a **harm if wrong** — `high` (the §5.2 categories), `medium` or `low` — in the log. Show the 3 most harmful in the message (§2). The owner corrects one by replying; nothing else is needed.
 4. **Never assume an outside fact**: prices, fees, laws, licence or platform terms, API limits. Look it up on the official source and cite it. If that fails, log it as **unverified** with "check before <the item or step that depends on it>" — do not ask the owner, and do not build the dependent item until it is checked.
 
 ## 5. Objections
@@ -105,7 +105,7 @@ No IDs and no method words in messages. IDs (`R-004`, `WI-003`) stay inside the 
 
 Agents never talk to the owner. They return to the calling skill, in these formats:
 - objections: `[severity] problem. Puts X at risk. Fix: Y.` — ranked, the 3 most severe first, the rest under "More";
-- assumptions they made: one line each, with the reason;
+- assumptions they made: one line each, with the reason and the harm if wrong (`high`, `medium`, `low`);
 - at most 3 candidate questions, each with a default, that pass §3.2: why only the owner knows, and the legal, money or irreversible risk of a wrong guess.
 
 The skill merges what every agent returned and keeps the 3 questions and 3 objections that matter most across all of them.

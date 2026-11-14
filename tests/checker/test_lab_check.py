@@ -240,7 +240,7 @@ class Commands(Base):
         rc, out, _ = self.lab("start-item")
         self.assertEqual(rc, 1)
         self.assertIn("unverified fact A-003", out)
-        self.edit(f"{LAB}/assumptions.md", "| WI-002 | unverified |", "| WI-002 | verified |")
+        self.edit(f"{LAB}/assumptions.md", "| WI-002 | high | unverified |", "| WI-002 | high | verified |")
         rc, out, _ = self.lab("start-item")
         self.assertEqual(rc, 0, out)
         self.assertTrue(out.startswith("STARTED WI-002 "))
@@ -248,7 +248,7 @@ class Commands(Base):
         self.assertIn("resumed", out)
 
     def test_start_item_blocked_by_open_change(self):
-        self.edit(f"{LAB}/assumptions.md", "| WI-002 | unverified |", "| WI-002 | verified |")
+        self.edit(f"{LAB}/assumptions.md", "| WI-002 | high | unverified |", "| WI-002 | high | verified |")
         rc, _, err = self.lab("render", "change", "--types", "automation", "--stage", "new",
                               "--out", f"{LAB}/changes/CR-001-split-sending.md")
         self.assertEqual(rc, 0, err)
@@ -260,7 +260,7 @@ class Commands(Base):
         self.assertIn("open change", out)
 
     def test_accept_item_rules(self):
-        self.edit(f"{LAB}/assumptions.md", "| WI-002 | unverified |", "| WI-002 | verified |")
+        self.edit(f"{LAB}/assumptions.md", "| WI-002 | high | unverified |", "| WI-002 | high | verified |")
         self.assertEqual(self.lab("accept-item", "WI-002", "--decision", "accepted", "--words", "ok")[0], 1)
         self.lab("start-item")
         self.lab("set", WI2, "execution=delivered")
