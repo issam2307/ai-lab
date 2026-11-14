@@ -277,11 +277,11 @@ def main():
                  "| Its pricing page (timed out) | WI-002 | high | unverified |\n", encoding="utf-8")
     p = LAB / "challenges.md"
     p.write_text(p.read_text(encoding="utf-8").rstrip("\n") + "\n"
-                 "| O-001 | 1-shape | high | A confirmation for an unpaid order reaches the customer. Puts trust at risk. "
+                 "| O-001 | 1-shape | high | other | A confirmation for an unpaid order reaches the customer. Puts trust at risk. "
                  "Fix: send only after the order is marked paid. | yes | fixed | |\n"
-                 "| O-002 | 1-shape | medium | No plan for a mail outage. Puts confirmations at risk. "
+                 "| O-002 | 1-shape | medium | other | No plan for a mail outage. Puts confirmations at risk. "
                  "Fix: retry for one hour, then alert. | yes | noted | \"noted, continue\" |\n"
-                 "| O-003 | 1-shape | low | The email wording is not decided. | no | logged | |\n", encoding="utf-8")
+                 "| O-003 | 1-shape | low | other | The email wording is not decided. | no | logged | |\n", encoding="utf-8")
     write("brief.md", BRIEF.format(d=DATE))
     lab("approve", "shape", "--files", "brief", "--words", "ok", "--next", "/lab:plan — design and split the work")
 

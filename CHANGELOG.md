@@ -35,6 +35,9 @@ A usability rework from [AUDIT.md](AUDIT.md): the same rigour in the files, far 
 - **Dry run** ([REPORT.md](REPORT.md)): the `pipeline-standard` idea rerun from `/lab` to Plan approval in `tests/fixtures/pipeline-standard-0.2`: 6 questions instead of 74, $14.67 instead of $29, 57 instead of 111 model-minutes. 36 of the old run's findings caught, 9 logged, 10 missed (3 of them serious; next fixes in REPORT.md §4). The harness now logs time and tokens per turn and takes `--allow`.
 - Tests: 53 checker and plugin-structure tests (every skill and agent loads the interaction rules; nothing project-specific in the plugin). The fixture is built by `tests/checker/build_fixture.py`. The 0.1 dry-run fixtures moved, unchanged, to `tests/fixtures/archive-0.1/`.
 
+### Fixes from REPORT-2
+- **Category tags.** Every objection carries one category — legal, money, data loss, irreversible, stop rule (the owner's own) or other. The first five are always high; `lab_check` refuses a log row in one of them that is not high. `challenges.md` gains a Category column (older logs without it are still read).
+
 ### Migration
 - Reinstall: `claude plugin uninstall ai-lab@ai-lab --scope project`, then `claude plugin install lab@ai-lab --scope project`.
 - A 0.1 lab (`docs/lab/` with `00-intake/` … `07-delivery/`) is not converted automatically. Finish it with 0.1.1, or start a new lab with `/lab` on the next change (stage `ongoing`).

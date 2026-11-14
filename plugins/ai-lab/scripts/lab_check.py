@@ -50,6 +50,9 @@ RECORD_TYPES = ("evidence",)
 DECISIONS = ("approved", "rejected", "stopped", "changed")
 EVIDENCE_VERDICTS = ("pending", "accepted", "rejected")
 CHALLENGE_STATUSES = ("open", "fixed", "noted", "logged")
+# Finding categories (interaction.md §5.2). Every category but "other" is always high.
+CATEGORIES = ("legal", "money", "data loss", "irreversible", "stop rule", "other")
+SERIOUS = CATEGORIES[:-1]
 ASSUMPTION_STATUSES = ("open", "answered", "confirmed", "wrong", "unverified", "verified")
 APPROVE_STEPS = {"shape": "1-shape", "1-shape": "1-shape", "plan": "2-plan", "2-plan": "2-plan",
                  "ship": "4-ship", "4-ship": "4-ship", "change": "change"}
@@ -383,6 +386,28 @@ class Lab:
                 if i + 1 < len(d.lines) and TABLE_SEP_RE.match(d.lines[i + 1].strip()):
                     continue
                 out.append((d, i, split_row(s)))
+        return out
+
+    def log_dicts(self, name):
+        """(doc, line index, {header word: cell}) for every row of every table in a log.
+        The key is the header's first word, lower-cased ('id', 'severity', 'category', 'status' …)."""
+        d = self.doc_at(name)
+        if not d:
+            return []
+        out, head = [], None
+        for i, line in enumerate(d.lines):
+            s = line.strip()
+            if not s.startswith("|"):
+                head = None
+                continue
+            if TABLE_SEP_RE.match(s):
+                continue
+            if i + 1 < len(d.lines) and TABLE_SEP_RE.match(d.lines[i + 1].strip()):
+                head = [re.split(r"[\s(]", h.strip().lower(), maxsplit=1)[0] for h in split_row(s)]
+                continue
+            if head:
+                cells = split_row(s)
+                out.append((d, i, dict(zip(head, cells))))
         return out
 
     # -- load
@@ -738,15 +763,22 @@ class Lab:
 
     # -- logs
     def check_logs(self):
-        for d, i, cells in self.log_rows("challenges.md"):
-            if len(cells) >= 6 and cells[0] and not cells[0].startswith("{{"):
-                st = cells[5].lower()
-                if st not in CHALLENGE_STATUSES:
-                    self.add("error", d, "log", f"objection status '{cells[5]}' must be one of {CHALLENGE_STATUSES}", i)
-                elif st == "noted" and (len(cells) < 7 or not cells[6].strip()):
-                    self.add("error", d, "log", "a noted objection records the owner's words", i)
-                if cells[2].lower() == "high" and (st == "logged" or cells[4].lower() == "no"):
-                    self.add("error", d, "hidden-high", "a high objection is always shown to the owner, never only logged", i)
+        for d, i, row in self.log_dicts("challenges.md"):
+            oid = row.get("id", "")
+            if not oid or oid.startswith("{{"):
+                continue
+            st, sev = row.get("status", "").lower(), row.get("severity", "").lower()
+            cat = row.get("category", "").lower().replace("owner's ", "")
+            if st not in CHALLENGE_STATUSES:
+                self.add("error", d, "log", f"objection status '{row.get('status', '')}' must be one of {CHALLENGE_STATUSES}", i)
+            elif st == "noted" and not row.get("owner's", "").strip():
+                self.add("error", d, "log", "a noted objection records the owner's words", i)
+            if "category" in row and cat not in CATEGORIES:
+                self.add("error", d, "category", f"objection category '{row['category']}' must be one of {CATEGORIES}", i)
+            elif cat in SERIOUS and sev != "high":
+                self.add("error", d, "category", f"a '{cat}' objection is always high, not '{sev}'", i)
+            if sev == "high" and (st == "logged" or row.get("shown", "").lower() == "no"):
+                self.add("error", d, "hidden-high", "a high objection is always shown to the owner, never only logged", i)
         for d, i, cells in self.log_rows("assumptions.md"):
             if len(cells) >= 6 and cells[0] and not cells[0].startswith("{{"):
                 if cells[-1].lower() not in ASSUMPTION_STATUSES:
@@ -1347,10 +1379,11 @@ def cmd_summary(args):
         print(f"... {len(errors) - 20} more")
     for f in warnings[:10]:
         print(f"WARNING {f.where} [{f.code}] {f.message}")
-    open_obj = [c for _, _, c in lab.log_rows("challenges.md") if len(c) >= 6 and c[5].lower() == "open"]
+    open_obj = [r for _, _, r in lab.log_dicts("challenges.md") if r.get("status", "").lower() == "open"]
     print(f"\n## Open objections: {len(open_obj)}")
-    for c in open_obj[:5]:
-        print(f"- {c[0]} ({c[1]}, {c[2]}): {c[3][:100]}")
+    for r in open_obj[:5]:
+        tag = ", ".join(x for x in (r.get("step"), r.get("severity"), r.get("category")) if x)
+        print(f"- {r.get('id')} ({tag}): {r.get('objection', '')[:100]}")
     unver = lab.unverified()
     print(f"\n## Unverified outside facts: {len(unver)}")
     for aid, fact, before in unver:

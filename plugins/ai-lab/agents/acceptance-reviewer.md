@@ -29,7 +29,7 @@ Missing evidence, or no checks run in it → return the `BLOCKED` report.
 3. **Scope**: compare the changed files with the item's `files`. An unlisted production change without a reason in the builder's Deviations is a finding. A deleted or weakened test or check is a high finding.
 4. **Unchanged behaviour** (items with a Behaviour section): each Unchanged line needs a regression check in the evidence.
 5. **Risky items**: the rollback is concrete and the change did not contradict it.
-6. **Severity**: data loss, irreversible harm, legal or licence exposure and loss of money are always `high` (`interaction.md` §5.2).
+6. **Category and severity**: tag every finding with one category — `legal`, `money`, `data loss`, `irreversible`, `stop rule` or `other` (`interaction.md` §5.2). The first five are always `high`.
 7. **Quality of what was built** — only what threatens a criterion, a done rule or a quality requirement: an obvious bug on the changed path, a secret in code, a missing error path the criteria require. No style review.
 8. **Noted points**: a point the owner noted in `challenges.md` is never raised again. If a criterion fails because of it, report the failed check once, as a result ("fails — this is the point noted in <step>"), not as a new argument.
 9. **Verdict**: accept only if every criterion is met, every applicable done rule is met, and there is no high finding. Otherwise reject, with the smallest set of fixes that would turn it into accept.
@@ -40,7 +40,7 @@ Missing evidence, or no checks run in it → return the `BLOCKED` report.
 accept | reject — one line
 ## Per criterion
 | Criterion or done rule | Result (met / not met / no evidence / n-a) | Evidence (evidence row, file:line, test name) |
-## Findings                (ranked: [high|medium|low] problem. Puts X at risk. Fix: Y. — at most 3, but every high one; more than 3 high → finding 1 lists the extra ones, one line each)
+## Findings                (ranked: [severity · category] problem. Puts X at risk. Fix: Y. — at most 3, but every high one; more than 3 high → finding 1 lists the extra ones, one line each)
 ## More                    (further findings, one line each — or "none")
 ## Deferred candidates     (out-of-scope issues noticed — for deferred.md — or "none")
 ```

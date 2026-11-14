@@ -194,6 +194,21 @@ class Mutations(Base):
                   "Fix: send only after the order is marked paid. | no | logged |")
         self.assertError("hidden-high")
 
+    def test_serious_category_is_always_high(self):
+        for cat in ("legal", "money", "data loss", "irreversible", "stop rule", "owner's stop rule"):
+            with self.subTest(cat=cat):
+                row = f"| O-002 | 1-shape | medium | {cat} |"
+                self.edit(f"{LAB}/challenges.md", "| O-002 | 1-shape | medium | other |", row)
+                self.assertError("category")
+                self.edit(f"{LAB}/challenges.md", row, "| O-002 | 1-shape | medium | other |")
+
+    def test_other_category_may_be_medium(self):
+        self.assertNotIn("category", self.codes())
+
+    def test_unknown_category(self):
+        self.edit(f"{LAB}/challenges.md", "| O-003 | 1-shape | low | other |", "| O-003 | 1-shape | low | style |")
+        self.assertError("category")
+
     def test_missing_log(self):
         (self.tmp / LAB / "challenges.md").unlink()
         self.assertError("log")

@@ -31,12 +31,12 @@ Assumed — the 3 that would do most harm if wrong (all in docs/lab/assumptions.
 Questions — reply "ok" to accept every default:
   1. <plain question> — default: <answer>, because <one line>
 Objections — reply "noted, continue" to any:
-  1. [high] <problem>. Puts <what> at risk. Fix: <suggestion>.
+  1. [high · legal] <problem>. Puts <what> at risk. Fix: <suggestion>.
 
 Reply "ok" to accept the defaults, apply the fixes and approve this step.
 ```
 
-- Show exactly the **3 assumptions that would cause the most harm if wrong**, ranked like objections (§5.2): those whose failure means data loss, irreversible harm, legal or licence exposure or loss of money first, then the rest by how much work they would undo. The others stay in the log: `+N more in docs/lab/assumptions.md`.
+- Show exactly the **3 assumptions that would cause the most harm if wrong**, ranked like objections (§5.2): those in a §5.2 high category (legal, money, data loss, irreversible, the owner's stop rule) first, then the rest by how much work they would undo. The others stay in the log: `+N more in docs/lab/assumptions.md`.
 - The owner may answer by number: `2: no, monthly` or `1: noted, continue`. Everything not answered takes its default.
 - Ask in plain text and end the turn. Never use the `AskUserQuestion` tool: the owner must be able to reply "ok".
 
@@ -66,9 +66,17 @@ Reply "ok" to accept the defaults, apply the fixes and approve this step.
 ## 5. Objections
 
 1. **One challenge per step**: the `challenger` agent runs once (the build step: the acceptance check, once per item).
-2. **Severity.** **Always `high`:** data loss, irreversible harm, legal or licence exposure, loss of money. Otherwise `medium` (likely rework) or `low` (an improvement).
+2. **Category and severity.** Every finding carries exactly one **category**:
+   - `legal` — rights, licences, platform terms, laws and legal duties;
+   - `money` — money spent, lost or not earned;
+   - `data loss` — data lost, leaked or reachable by people who should not reach it;
+   - `irreversible` — anything that cannot be undone once done;
+   - `stop rule` — the owner's own stop rule: missing, not measurable, not tested by anything, or the work would carry on past it;
+   - `other` — everything else.
+
+   **The first five are always `high`**, however unlikely or cheap to fix they look; `lab_check` refuses a log row in one of them that is not `high`. A finding that fits one of them is never tagged `other`. An `other` finding is `high` when the step would be wrong or would ship something broken, else `medium` (likely rework) or `low` (an improvement). The tag is shown with the severity: `[high · legal]`.
 3. **At most 3 objections shown**, most severe first. Each one is one or two plain sentences: the problem, what it puts at risk, a suggested fix.
-4. **A high finding is always shown, never only logged.** When there are more than 3, objection 1 ends with how many more remain, then names each in one line — `1b. [high] <problem>. Fix: <fix>.` — and the owner can answer those lines like any objection (`1b: noted, continue`).
+4. **A high finding is always shown, never only logged.** When there are more than 3, objection 1 ends with how many more remain, then names each in one line — `1b. [high · <category>] <problem>. Fix: <fix>.` — and the owner can answer those lines like any objection (`1b: noted, continue`).
 5. **Nothing is dropped.** Further findings are written to `docs/lab/challenges.md` (status `logged`) and shown as `+N more logged in docs/lab/challenges.md`. The owner can ask to see them at any time. If together they mean the step itself is wrong, objection 1 says so.
 6. **The default answer to an objection is its suggested fix.** "ok" applies the fixes.
 7. **"noted, continue"** is logged in `docs/lab/challenges.md` with the owner's words and the flow moves on. No agent raises that point again, in any later step.
@@ -113,7 +121,7 @@ No IDs and no method words in messages. IDs (`R-004`, `WI-003`) stay inside the 
 ## 9. Agents
 
 Agents never talk to the owner. They return to the calling skill, in these formats:
-- objections: `[severity] problem. Puts X at risk. Fix: Y.` — ranked, the 3 most severe first, the rest under "More";
+- objections: `[severity · category] problem. Puts X at risk. Fix: Y.` — category per §5.2 — ranked, the 3 most severe first, the rest under "More";
 - assumptions they made: one line each, with the reason and the harm if wrong (`high`, `medium`, `low`);
 - at most 3 candidate questions, each with a default, that pass §3.2: why only the owner knows, and the legal, money or irreversible risk of a wrong guess.
 

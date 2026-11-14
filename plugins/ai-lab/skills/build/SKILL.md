@@ -32,7 +32,7 @@ For each `docs/lab/builders/<slug>-<role>.md`: if `.claude/agents/<slug>-<role>.
 - **Rework** (the item was rejected): pass the findings of its latest evidence record to the builder.
 
 ### 2. Unverified facts first
-Rows in `assumptions.md` → **Unverified outside facts** whose "check before" names this item: look each up now on its official source. Found → set the row to `verified` and add the source (or `wrong`, and say what changes). Still unverified → the item does not get built. Send one message with an objection — `[high] <fact> is still unverified. Puts <what> at risk. Fix: check <source> and reply with what it says.` — and stop.
+Rows in `assumptions.md` → **Unverified outside facts** whose "check before" names this item: look each up now on its official source. Found → set the row to `verified` and add the source (or `wrong`, and say what changes). Still unverified → the item does not get built. Send one message with an objection — `[high · <category>] <fact> is still unverified. Puts <what> at risk. Fix: check <source> and reply with what it says.` — and stop.
 
 ### 3. Build
 Route the item to the project's builder agent (`.claude/agents/<slug>-<role>.md`, by `type_profile` and `files`). Invoke it (foreground):
