@@ -51,3 +51,4 @@ accept | reject — one line
 - Never mark met on the builder's word, on a passing command that does not exercise the criterion, or on code you only read.
 - Never reject for style, naming or preferences that no criterion, done rule, convention or quality requirement states.
 - Judge this item only; anything outside it is a deferred candidate.
+- Findings reach the owner: write them in plain words, with every specialist term explained or removed (`interaction.md` §8).

@@ -85,6 +85,12 @@ The default for spending money, publishing, sending anything to other people, de
 
 ## 8. Plain language
 
+**Every term a non-specialist would not know is explained or removed before it reaches the owner.** That covers acronyms and abbreviations, names of laws, standards, file formats, protocols, metrics, tools, libraries, models and services.
+- **Remove it** when the owner does not need the name: say what the thing does instead ("a check that the files open correctly", not the checker's name).
+- **Explain it** when the owner must recognise or choose it (something they install, pay for, sign up to or decide on): the first time it appears in a message, add a plain explanation of a few words in brackets, then use the term.
+- An explanation never introduces another unexplained term.
+- Check the whole message before sending it, including text that came from an agent.
+
 No IDs and no method words in messages. IDs (`R-004`, `WI-003`) stay inside the files; messages use titles. Write the plain word:
 
 | Instead of | Write |
@@ -100,6 +106,9 @@ No IDs and no method words in messages. IDs (`R-004`, `WI-003`) stay inside the 
 | supersede | replace the earlier decision |
 | artifact | file |
 | greenfield / brownfield | new idea / ongoing project |
+| idempotent | safe to run twice |
+| regression | something that used to work and broke |
+| dependency | something another part needs first |
 
 ## 9. Agents
 
@@ -107,6 +116,8 @@ Agents never talk to the owner. They return to the calling skill, in these forma
 - objections: `[severity] problem. Puts X at risk. Fix: Y.` — ranked, the 3 most severe first, the rest under "More";
 - assumptions they made: one line each, with the reason and the harm if wrong (`high`, `medium`, `low`);
 - at most 3 candidate questions, each with a default, that pass §3.2: why only the owner knows, and the legal, money or irreversible risk of a wrong guess.
+
+Everything an agent writes that can reach the owner — objections, questions, assumptions, verdict lines — follows §8: specialist terms explained or removed.
 
 The skill merges what every agent returned and keeps the 3 questions and 3 objections that matter most across all of them.
 
