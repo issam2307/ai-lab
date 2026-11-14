@@ -741,6 +741,8 @@ class Lab:
                     self.add("error", d, "log", f"objection status '{cells[5]}' must be one of {CHALLENGE_STATUSES}", i)
                 elif st == "noted" and (len(cells) < 7 or not cells[6].strip()):
                     self.add("error", d, "log", "a noted objection records the owner's words", i)
+                if cells[2].lower() == "high" and (st == "logged" or cells[4].lower() == "no"):
+                    self.add("error", d, "hidden-high", "a high objection is always shown to the owner, never only logged", i)
         for d, i, cells in self.log_rows("assumptions.md"):
             if len(cells) >= 6 and cells[0] and not cells[0].startswith("{{"):
                 if cells[-1].lower() not in ASSUMPTION_STATUSES:

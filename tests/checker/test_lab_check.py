@@ -189,6 +189,11 @@ class Mutations(Base):
         self.edit(f"{LAB}/challenges.md", "| no | logged |", "| no | ignored |")
         self.assertError("log")
 
+    def test_high_objection_is_never_only_logged(self):
+        self.edit(f"{LAB}/challenges.md", "Fix: send only after the order is marked paid. | yes | fixed |",
+                  "Fix: send only after the order is marked paid. | no | logged |")
+        self.assertError("hidden-high")
+
     def test_missing_log(self):
         (self.tmp / LAB / "challenges.md").unlink()
         self.assertError("log")

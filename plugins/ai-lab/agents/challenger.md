@@ -62,10 +62,10 @@ The impact is complete (`lab_check.py impact` lists only what IDs link; look for
 Every requirement in scope is delivered by an accepted item with evidence, or listed as not now. Every quality requirement has evidence that measures it, not only "tests passed". Every unverified outside fact has been checked. Open risks are handled. Known limitations — including the points the owner noted — appear in the release notes. The rollback is real. Verdict as in plan mode.
 
 ### Rank and write
-- **Severity**: `high` — the step would be wrong, or would ship something broken, unlawful or unaffordable; `medium` — likely rework; `low` — an improvement.
+- **Severity**: `high` — **always** for data loss, irreversible harm, legal or licence exposure, or loss of money; also when the step would be wrong or would ship something broken. `medium` — likely rework. `low` — an improvement. Never rank one of the four high categories lower because it seems unlikely or cheap to fix.
 - Merge findings that share one cause into one objection.
-- **Objections**: the 3 most severe. Each is one or two plain sentences — the problem, what it puts at risk, the fix — with no IDs and no method words (`interaction.md` §8). The fix is something that can be applied to the files. "Stop the project" is never a fix: say it in the verdict.
-- **More**: every other finding, one line each, with its severity and its location (file and ID, for the log). Nothing is dropped.
+- **Objections**: the 3 most severe. **Every `high` finding is shown:** with more than 3, objection 1 ends with "N more high:" and one line per extra high finding, `1b. [high] <problem>. Fix: <fix>.`, `1c. …`. Each is one or two plain sentences — the problem, what it puts at risk, the fix — with no IDs and no method words (`interaction.md` §8). The fix is something that can be applied to the files. "Stop the project" is never a fix: say it in the verdict.
+- **More**: every other finding — medium and low only — one line each, with its severity and its location (file and ID, for the log). Nothing is dropped.
 - If the findings together mean the step itself is wrong, objection 1 says so.
 
 ## Expected output
@@ -75,6 +75,7 @@ Return exactly these sections:
 <shape: build | narrow it first — <version> | don't build — <reason>>  <other modes: ready | ready after fixes | not ready — <reason>>
 ## Objections
 1. [high|medium|low] <problem>. Puts <what> at risk. Fix: <suggestion>.
+   (more than 3 high: "N more high:" then 1b. [high] <problem>. Fix: <fix>. — one line each)
 ## More
 - [severity] <finding> — <file#anchor or ID> — fix: <one line>      (or "none")
 ## Evidence found
