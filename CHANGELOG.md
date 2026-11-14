@@ -32,6 +32,7 @@ A usability rework from [AUDIT.md](AUDIT.md): the same rigour in the files, far 
   - `start-item` picks or resumes the next item, and refuses one that an open change touches or that depends on an unverified outside fact. `basis`, `jit` and the readiness records are removed.
   - `accept-item --with-gaps` records an acceptance after the owner noted every blocking finding.
   - New checks for the logs (objection statuses, noted points need the owner's words) and for item order and coverage in `plan.md`. Clarification markers are now an error.
+- **Dry run** ([REPORT.md](REPORT.md)): the `pipeline-standard` idea rerun from `/lab` to Plan approval in `tests/fixtures/pipeline-standard-0.2`: 6 questions instead of 74, $14.67 instead of $29, 57 instead of 111 model-minutes. 36 of the old run's findings caught, 9 logged, 10 missed (3 of them serious; next fixes in REPORT.md §4). The harness now logs time and tokens per turn and takes `--allow`.
 - Tests: 53 checker and plugin-structure tests (every skill and agent loads the interaction rules; nothing project-specific in the plugin). The fixture is built by `tests/checker/build_fixture.py`. The 0.1 dry-run fixtures moved, unchanged, to `tests/fixtures/archive-0.1/`.
 
 ### Migration
